@@ -27,16 +27,16 @@ export default function EnquiryForm({ waBase, cta }) {
   )
   return (
     <form className="form" onSubmit={submit}>
-      <input placeholder="Parent name *" value={f.name} onChange={set('name')} required maxLength={100} />
+      <input name="name" autoComplete="name" aria-label="Parent name" placeholder="Parent name *" value={f.name} onChange={set('name')} required maxLength={100} />
       <div className="two">
-        <input placeholder="Phone / WhatsApp" value={f.phone} onChange={set('phone')} maxLength={30} inputMode="tel" />
-        <input placeholder="Email" type="email" value={f.email} onChange={set('email')} maxLength={120} />
+        <input name="phone" autoComplete="tel" aria-label="Phone or WhatsApp number" placeholder="Phone / WhatsApp" value={f.phone} onChange={set('phone')} maxLength={30} inputMode="tel" />
+        <input name="email" autoComplete="email" aria-label="Email" placeholder="Email" type="email" value={f.email} onChange={set('email')} maxLength={120} />
       </div>
       <div className="two">
-        <input placeholder="Child's age" value={f.childAge} onChange={set('childAge')} maxLength={30} />
-        <input placeholder="Country" value={f.country} onChange={set('country')} maxLength={60} />
+        <input name="childAge" aria-label="Child's age" placeholder="Child's age" value={f.childAge} onChange={set('childAge')} maxLength={30} />
+        <input name="country" autoComplete="country-name" aria-label="Country" placeholder="Country" value={f.country} onChange={set('country')} maxLength={60} />
       </div>
-      <textarea placeholder="Anything you'd like to tell us? (optional)" rows={3} value={f.message} onChange={set('message')} maxLength={1000} />
+      <textarea name="message" aria-label="Message" placeholder="Anything you'd like to tell us? (optional)" rows={3} value={f.message} onChange={set('message')} maxLength={1000} />
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
       {err && <p className="err">{err}</p>}
       <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>

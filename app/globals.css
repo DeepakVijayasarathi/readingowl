@@ -783,3 +783,8 @@ a.powered{text-decoration:none;transition:transform .2s,box-shadow .2s}a.powered
   .band .imgslot,.band .feature-img{max-width:480px;margin-inline:auto}
   #teacher .imgslot,#teacher img{aspect-ratio:1/1;max-height:420px;object-fit:cover;width:100%}
 }
+
+/* ===== robustness: grid children may shrink, images never overflow ===== */
+.grid>*,.article-wrap>*,.split>*,.band>*,.contact-grid>*,.loc-grid>*{min-width:0}
+img{max-width:100%}
+.growth-image img{max-width:none}
