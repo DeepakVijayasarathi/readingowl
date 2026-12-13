@@ -788,3 +788,12 @@ a.powered{text-decoration:none;transition:transform .2s,box-shadow .2s}a.powered
 .grid>*,.article-wrap>*,.split>*,.band>*,.contact-grid>*,.loc-grid>*{min-width:0}
 img{max-width:100%}
 .growth-image img{max-width:none}
+
+/* ===== PROFESSIONAL TYPE: Poppins headings + Inter body ===== */
+body{word-spacing:0;letter-spacing:0;font-size:16.5px}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.hero h1,.page-hero h1{font-weight:700;letter-spacing:-.03em}
+.btn,.eyebrow,.tag,.flow-no{font-family:var(--font-head),system-ui,sans-serif}
+.btn{font-weight:600;letter-spacing:0}
+.eyebrow{font-weight:600}
+@media(max-width:700px){.hero h1{font-size:2rem;letter-spacing:-.03em}h2.t{font-size:1.7rem}}

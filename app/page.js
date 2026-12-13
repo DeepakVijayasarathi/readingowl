@@ -54,7 +54,7 @@ export default async function Home() {
             <p className="sub">{s.heroText}</p>
             <div className="row">
               <a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a>
-              <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> <span className="hide-m">Enquire on </span>WhatsApp</a>
+              <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> <span><span className="hide-m">Enquire on </span>WhatsApp</span></a>
             </div>
             <div className="glass-stats">
               <div><Icon name="monitor" size={22} /><b>1:1 classes</b><span>Live, from 3.5 years</span></div>

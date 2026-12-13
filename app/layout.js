@@ -1,11 +1,11 @@
 import './globals.css'
-import { Fredoka, Plus_Jakarta_Sans } from 'next/font/google'
+import { Poppins, Inter } from 'next/font/google'
 import { getSettings } from '@/lib/db'
 import Script from 'next/script'
 import { SITE_URL } from '@/lib/format'
 
-const head = Fredoka({ subsets: ['latin'], variable: '--font-head', display: 'swap' })
-const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const head = Poppins({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-head', display: 'swap' })
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 export const viewport = { themeColor: '#ff7a1a', width: 'device-width', initialScale: 1 }
 
