@@ -105,7 +105,8 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
   )
 }
 
-export default function Blog({ posts, settings, siteUrl, reload }) {
+export default function Blog({ posts, settings, siteUrl, reload, analytics }) {
+  const views = useMemo(() => Object.fromEntries((analytics?.pages || []).map(p => [p.k, p.views])), [analytics])
   const [editing, setEditing] = useState(null)
   const [q, setQ] = useState('')
   const [status, setStatus] = useState('all')
@@ -147,12 +148,13 @@ export default function Blog({ posts, settings, siteUrl, reload }) {
         </div>
         {!posts.length ? <Empty>No posts yet. Click “New post” to write your first one.</Empty> : !rows.length ? <Empty>No posts match.</Empty> : (
           <div className="tbl-wrap"><table className="tbl">
-            <thead><tr><th>Post</th><th>Status</th><th>Words</th><th>SEO</th><th>Keyword</th><th>Updated</th><th /></tr></thead>
+            <thead><tr><th>Post</th><th>Status</th><th>Words</th><th>Views 30d</th><th>SEO</th><th>Keyword</th><th>Updated</th><th /></tr></thead>
             <tbody>{rows.map(p => (
               <tr key={p.id}>
                 <td><button className="link-btn" onClick={() => setEditing({ ...blank(), ...p })}><b>{p.title}</b></button><small>/blog/{p.slug} · {p.category}</small></td>
                 <td><Pill tone={p.published ? 'green' : 'gray'}>{p.published ? 'published' : 'draft'}</Pill>{p.noindex && <Pill tone="amber">noindex</Pill>}</td>
                 <td>{p._s.wc}</td>
+                <td>{analytics ? (views[`/blog/${p.slug}`] || 0) : '—'}</td>
                 <td><Pill tone={TONE[grade(p._s.score)]}>{p._s.score}</Pill></td>
                 <td>{p.focusKeyword || <small className="late">not set</small>}</td>
                 <td>{fmt(p.updatedAt || p.date)}</td>

@@ -2,6 +2,7 @@ import './globals.css'
 import { Poppins, Inter } from 'next/font/google'
 import { getSettings } from '@/lib/db'
 import Script from 'next/script'
+import Track from '@/components/Track'
 import { SITE_URL } from '@/lib/format'
 
 const head = Poppins({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-head', display: 'swap' })
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }) {
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
         {children}
+        <Track />
         {ga && <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
           <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`}</Script>

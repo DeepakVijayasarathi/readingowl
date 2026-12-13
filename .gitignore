@@ -4,3 +4,4 @@ node_modules
 .next-stale
 data/leads.json
 *.log
+data/visits.ndjson

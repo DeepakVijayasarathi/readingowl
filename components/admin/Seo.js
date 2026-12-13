@@ -1,12 +1,13 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
-import { Card, Pill, Ring, Stat, Empty } from './ui'
+import { Card, Pill, Ring, Stat, Empty, HBars, ago } from './ui'
+import { countryName } from './Analytics'
 import Settings from './Settings'
 import { scorePost, scoreMeta, grade } from '@/lib/seoScore'
 
 const TONE = { good: 'green', warn: 'amber', bad: 'red' }
 
-export default function Seo({ settings, posts, programs, staticPages, locations, siteUrl, seoFields, reloadSettings, goto }) {
+export default function Seo({ analytics, settings, posts, programs, staticPages, locations, siteUrl, seoFields, reloadSettings, goto }) {
   const [view, setView] = useState('audit')
   const [sitemapCount, setSitemapCount] = useState(null)
   const [filter, setFilter] = useState('issues')
@@ -55,7 +56,7 @@ export default function Seo({ settings, posts, programs, staticPages, locations,
   return (
     <div>
       <div className="chips" role="tablist">
-        {[['audit', 'Site audit'], ['settings', 'Search appearance & tools'], ['tech', 'Technical checklist']].map(([k, l]) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>)}
+        {[['audit', 'Site audit'], ['traffic', 'Search traffic'], ['settings', 'Search appearance & tools'], ['tech', 'Technical checklist']].map(([k, l]) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>)}
       </div>
 
       {view === 'audit' && <>
@@ -85,6 +86,8 @@ export default function Seo({ settings, posts, programs, staticPages, locations,
         </Card>
       </>}
 
+      {view === 'traffic' && <Traffic a={analytics} posts={posts} suffix={` | ${settings.businessName}`} goto={goto} />}
+
       {view === 'settings' && <Settings fields={seoFields} title="Search appearance & tools" seo siteUrl={siteUrl} onSaved={reloadSettings} />}
 
       {view === 'tech' && (
@@ -99,6 +102,46 @@ export default function Seo({ settings, posts, programs, staticPages, locations,
           </div>
         </Card>
       )}
+    </div>
+  )
+}
+
+function Traffic({ a, posts, suffix, goto }) {
+  if (!a) return <Empty>Analytics is unavailable right now.</Empty>
+  const entr = a.sources.reduce((x, s) => x + s.v, 0)
+  const org = a.sources.find(s => s.k === 'organic')?.v || 0
+  const pv = Object.fromEntries(a.pages.map(p => [p.k, p]))
+  const scored = posts.filter(p => p.published).map(p => ({ p, views: pv[`/blog/${p.slug}`]?.views || 0, score: scorePost(p, suffix).score })).sort((x, y) => y.views - x.views)
+  const opps = scored.filter(x => x.score < 70).slice(0, 8)
+  const scoreOf = path => { const m = /^\/blog\/(.+)$/.exec(path); const x = m && scored.find(y => y.p.slug === m[1]); return x ? x.score : null }
+  return (
+    <div>
+      <div className="stats">
+        <Stat label="Organic search visitors" value={org} sub="last 30 days" tone={org ? '' : 'hot'} />
+        <Stat label="Share of arrivals" value={entr ? Math.round((org / entr) * 100) + '%' : '0%'} sub="from Google, Bing & others" />
+        <Stat label="Top search engine" value={a.engines[0]?.k || '—'} sub={a.engines[0] ? `${a.engines[0].v} visitors` : 'none yet'} />
+        <Stat label="Broken-link hits (404)" value={a.notFound.reduce((x, n) => x + n.v, 0)} tone={a.notFound.length ? 'hot' : ''} sub={`${a.notFound.length} missing pages`} />
+      </div>
+      <div className="cols">
+        <Card title="Search engines sending visitors">
+          {a.engines.length ? <HBars data={a.engines.map(e => ({ label: e.k, value: e.v }))} /> : <Empty>No search visitors recorded yet. New pages usually take weeks to rank. Submit the sitemap in Google Search Console to speed this up.</Empty>}
+        </Card>
+        <Card title="Organic visitors by country"><HBars data={a.organicCountries.map(c => ({ label: countryName(c.k), value: c.v }))} color="var(--t)" /></Card>
+      </div>
+      <Card title="Top organic landing pages">
+        {a.organicLanding.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Page</th><th>Search visitors</th><th>SEO score</th></tr></thead>
+          <tbody>{a.organicLanding.map(l => <tr key={l.k}><td><a href={l.k} target="_blank" rel="noreferrer">{l.k}</a></td><td>{l.v}</td><td>{scoreOf(l.k) === null ? '—' : <Pill tone={scoreOf(l.k) >= 80 ? 'green' : scoreOf(l.k) >= 55 ? 'amber' : 'red'}>{scoreOf(l.k)}</Pill>}</td></tr>)}</tbody></table></div> : <Empty>Nothing yet.</Empty>}
+      </Card>
+      <Card title="Content opportunities" action={<button className="link-btn" onClick={() => goto('posts')}>Open blog →</button>}>
+        <p className="help">Posts with an SEO score under 70, most-viewed first. Improving these gives the best return.</p>
+        {opps.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Post</th><th>Views (30d)</th><th>SEO score</th><th>Biggest problems</th></tr></thead>
+          <tbody>{opps.map(({ p, views, score }) => { const r = scorePost(p, suffix); const miss = r.checks.filter(c => c.level === 'bad').slice(0, 2).map(c => c.label); return (
+            <tr key={p.id}><td><b>{p.title}</b><small>/blog/{p.slug}</small></td><td>{views}</td><td><Pill tone={TONE[grade(score)]}>{score}</Pill></td><td>{miss.map(m => <Pill key={m} tone="red">{m}</Pill>)}</td></tr>) })}</tbody></table></div> : <Empty>All published posts score 70 or higher.</Empty>}
+      </Card>
+      <Card title="Broken links people hit (404)">
+        {a.notFound.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Missing page</th><th>Hits</th><th>Last seen</th></tr></thead>
+          <tbody>{a.notFound.map(n => <tr key={n.k}><td>{n.k}</td><td>{n.v}</td><td>{ago(n.last)}</td></tr>)}</tbody></table></div> : <Empty>No broken-link visits recorded. 404 hits appear here so you can fix or redirect them.</Empty>}
+      </Card>
     </div>
   )
 }

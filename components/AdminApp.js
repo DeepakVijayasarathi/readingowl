@@ -7,6 +7,7 @@ import Dashboard from './admin/Dashboard'
 import Enquiries from './admin/Enquiries'
 import Blog from './admin/Blog'
 import Seo from './admin/Seo'
+import Analytics from './admin/Analytics'
 import Collection from './admin/Collection'
 import Settings from './admin/Settings'
 
@@ -14,9 +15,10 @@ const NAV = [
   [null, [['dashboard', 'Dashboard', 'trend']]],
   ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video']]],
   ['CRM', [['leads', 'Enquiries', 'inbox']]],
-  ['Website', [['seo', 'SEO center', 'target'], ['settings', 'Settings', 'settings']]],
+  ['Website', [['analytics', 'Analytics', 'globe'], ['seo', 'SEO center', 'target'], ['settings', 'Settings', 'settings']]],
 ]
 const TITLES = { dashboard: ['Dashboard', 'Enquiries, content and search performance at a glance.'], leads: ['Enquiries', 'Everyone who filled in the website form. Click a row for details and follow-up.'],
+  analytics: ['Analytics', 'Who visits your website, from which countries and how they found you.'],
   posts: ['Blog', 'Write, score and publish articles.'], seo: ['SEO center', 'Audit every page, fix issues and manage search tools.'], settings: ['Settings', 'Homepage text, contact details and social links.'] }
 
 export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages, locations }) {
@@ -28,8 +30,8 @@ export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages
 
   const load = useCallback(async () => {
     try {
-      const [leads, posts, programs, settings] = await Promise.all([api('/api/admin/leads'), api('/api/admin/posts'), api('/api/admin/programs'), api('/api/admin/settings')])
-      setData({ leads, posts, programs, settings }); setErr('')
+      const [leads, posts, programs, settings, analytics] = await Promise.all([api('/api/admin/leads'), api('/api/admin/posts'), api('/api/admin/programs'), api('/api/admin/settings'), api('/api/admin/analytics?days=30').catch(() => null)])
+      setData({ leads, posts, programs, settings, analytics }); setErr('')
     } catch (e) { setErr(e.message) }
   }, [])
   useEffect(() => { load() }, [load])
@@ -66,8 +68,9 @@ export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages
         {err && <p className="err">{err}</p>}
         {wait ? <p>Loading…</p> : data && (
           tab === 'dashboard' ? <Dashboard {...data} goto={go} />
+          : tab === 'analytics' ? <Analytics leads={data.leads} />
           : tab === 'leads' ? <Enquiries leads={data.leads} reload={load} />
-          : tab === 'posts' ? <Blog posts={data.posts} settings={data.settings} siteUrl={siteUrl} reload={load} />
+          : tab === 'posts' ? <Blog posts={data.posts} settings={data.settings} siteUrl={siteUrl} reload={load} analytics={data.analytics} />
           : tab === 'seo' ? <Seo {...data} staticPages={staticPages} locations={locations} siteUrl={siteUrl} seoFields={seoFields} reloadSettings={load} goto={go} />
           : tab === 'settings' ? <Settings fields={generalFields} title="Website settings" onSaved={load} />
           : schemas[tab] ? <Collection key={tab} name={tab} schema={schemas[tab]} /> : <p>Not found.</p>

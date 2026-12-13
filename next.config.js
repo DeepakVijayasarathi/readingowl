@@ -1,1 +1,1 @@
-module.exports = { poweredByHeader: false }
+module.exports = { poweredByHeader: false, experimental: { serverComponentsExternalPackages: ['geoip-country'] } }

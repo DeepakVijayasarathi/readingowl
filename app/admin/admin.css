@@ -155,3 +155,12 @@
 .adm .brand img { height:40px; width:auto }
 .hbars li { grid-template-columns:112px 1fr 28px }
 .cols { align-items:start }
+
+/* analytics */
+.wmap { width:100%; height:auto; display:block; background:#fbf6ef; border-radius:12px }
+.legend { display:flex; align-items:center; gap:4px; justify-content:flex-end; font-size:.74rem; color:var(--muted); margin-top:6px } .legend i { width:26px; height:10px; display:inline-block }
+.share { display:flex; align-items:center; gap:8px; min-width:110px } .share i { display:block; height:8px; background:var(--o); border-radius:99px; min-width:2px; max-width:80px } .share span { font-size:.8rem; color:var(--muted) }
+.muted { color:var(--muted) } .note { background:#fff6e0; border:1px solid #f1dca0; padding:10px 14px; border-radius:12px; color:#6b4e00 } .help code { background:#f5ebdf; padding:0 5px; border-radius:5px }
+.chip-x { border:0; background:var(--navy); color:#fff; border-radius:99px; padding:5px 14px; font-weight:700; font-size:.85rem }
+.tbl td .share { height:22px }
+.tbl td:has(.share) { vertical-align:middle }
