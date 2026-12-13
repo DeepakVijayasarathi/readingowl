@@ -1,0 +1,21 @@
+import { NextResponse } from 'next/server'
+import { isAuthed } from '@/lib/auth'
+import { list, create, COLLECTIONS } from '@/lib/db'
+import { SCHEMAS, sanitize, missingRequired } from '@/lib/schema'
+
+export const dynamic = 'force-dynamic'
+
+export async function GET(_req, { params }) {
+  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!COLLECTIONS.includes(params.collection)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  return NextResponse.json(await list(params.collection))
+}
+export async function POST(req, { params }) {
+  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const schema = SCHEMAS[params.collection]
+  if (!schema) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  const data = sanitize(schema.fields, await req.json().catch(() => ({})))
+  const miss = missingRequired(schema.fields, data)
+  if (miss.length) return NextResponse.json({ error: 'Required: ' + miss.join(', ') }, { status: 400 })
+  return NextResponse.json(await create(params.collection, data))
+}

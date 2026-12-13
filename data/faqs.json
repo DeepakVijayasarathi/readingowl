@@ -1,0 +1,74 @@
+[
+  {
+    "id": "f1",
+    "createdAt": "2026-12-14T00:00:00.000Z",
+    "question": "Which age is the programme for?",
+    "answer": "Our programme starts from 3.5 years.",
+    "order": 1,
+    "published": true
+  },
+  {
+    "id": "f2",
+    "createdAt": "2026-12-14T00:00:01.000Z",
+    "question": "Are the classes one-to-one?",
+    "answer": "Yes. Classes are live, online and one-to-one (1:1), so your child gets the teacher's full attention. We offer 2-3 classes per week and follow your child's pace.",
+    "order": 2,
+    "published": true
+  },
+  {
+    "id": "f3",
+    "createdAt": "2026-12-14T00:00:02.000Z",
+    "question": "How many classes are there?",
+    "answer": "Alphabet Adventure has 30 classes, Reading Rangers has 40 and Book Buddies has 35. The time taken to finish each level depends on your child's learning pace.",
+    "order": 3,
+    "published": true
+  },
+  {
+    "id": "f4",
+    "createdAt": "2026-12-14T00:00:03.000Z",
+    "question": "What is phonics and why does it matter?",
+    "answer": "Phonics teaches how letters and sounds work together. Instead of memorising words, children learn to decode unfamiliar words, understand spelling patterns and become confident, independent readers.",
+    "order": 4,
+    "published": true
+  },
+  {
+    "id": "f5",
+    "createdAt": "2026-12-14T00:00:04.000Z",
+    "question": "Which countries do you teach in?",
+    "answer": "We teach children across India, Singapore, Australia, Dubai, USA and the UK.",
+    "order": 5,
+    "published": true
+  },
+  {
+    "id": "f6",
+    "createdAt": "2026-12-14T00:00:05.000Z",
+    "question": "How do I find out about fees and timings?",
+    "answer": "Send us a message on WhatsApp or use the enquiry form and we will share the current details with you.",
+    "order": 6,
+    "published": true
+  },
+  {
+    "id": "f7",
+    "createdAt": "2026-12-14T01:00:00.000Z",
+    "question": "My child is shy. Will 1:1 classes help?",
+    "answer": "Yes. Because each class is one teacher with one child, your child is not competing with a group, and lessons follow their pace with gentle, encouraging practice.",
+    "order": 7,
+    "published": true
+  },
+  {
+    "id": "f8",
+    "createdAt": "2026-12-14T01:00:01.000Z",
+    "question": "Is my child ready for phonics?",
+    "answer": "Our programme starts from 3.5 years. If your child is just beginning, Level 1 starts with letter sounds. Book a demo and the teacher will suggest the right level.",
+    "order": 8,
+    "published": true
+  },
+  {
+    "id": "f9",
+    "createdAt": "2026-12-14T01:00:02.000Z",
+    "question": "How much screen time is involved?",
+    "answer": "Classes are live and interactive, with 2-3 classes a week. Games, activities and worksheets keep your child actively learning rather than just watching.",
+    "order": 9,
+    "published": true
+  }
+]

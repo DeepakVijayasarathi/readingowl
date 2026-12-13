@@ -1,0 +1,38 @@
+import Link from 'next/link'
+import { LOCATIONS } from '@/lib/locations'
+import Icon from '@/components/Icon'
+import Flag from './Flag'
+import PoweredBy from './PoweredBy'
+
+export default function Footer({ s, programs = [] }) {
+  return (
+    <footer className="ftr">
+      <div className="ftr-in">
+        <div>
+          <img src="/logo/reading-owl-orange.png" alt="The Reading Owl" height="64" width="75" />
+          <p>{s.heroTitle}. Live online phonics classes for kids.</p>
+        </div>
+        <nav aria-label="Classes">
+          <h4>Classes</h4>
+          {programs.map(p => <Link key={p.id} href={`/classes/${p.slug}`}>{p.name}</Link>)}
+          <Link href="/classes">All classes</Link>
+        </nav>
+        <nav aria-label="Where we teach">
+          <h4>Where we teach</h4>
+          {LOCATIONS.map(l => <Link key={l.slug} className="fl" href={`/online-phonics-classes/${l.slug}`}><Flag code={l.code} size={20} />Phonics in {l.name}</Link>)}
+        </nav>
+        <div>
+          <h4>Contact</h4>
+          {s.phone && <a className="fl" href={`tel:${s.phone}`}><Icon name="phone" size={17} /> {s.phone}</a>}
+          {s.email && <a className="fl" href={`mailto:${s.email}`}><Icon name="mail" size={17} /> {s.email}</a>}
+          {s.instagram && <a className="fl" href={s.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> Instagram</a>}
+          {s.facebook && <a href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>}
+          {s.youtube && <a href={s.youtube} target="_blank" rel="noreferrer">YouTube</a>}
+          <Link className="fl" href="/blog"><Icon name="file" size={17} /> Blog</Link>
+        </div>
+      </div>
+      <PoweredBy className="in-ftr" />
+      <p className="copy">© {new Date().getFullYear()} {s.businessName}. All rights reserved.</p>
+    </footer>
+  )
+}
