@@ -768,3 +768,18 @@ a.powered{text-decoration:none;transition:transform .2s,box-shadow .2s}a.powered
 .game-picture{width:240px}
 .game-picture img{aspect-ratio:1/1;object-fit:contain;background:#fff7ee}
 @media(max-width:620px){.game-picture{width:220px}}
+
+/* ===== ALIGNMENT PASS ===== */
+.demo-step>div{min-width:0}
+.demo-step{align-items:center}
+@media(max-width:800px){
+  .sec{padding-top:56px;padding-bottom:56px}
+  .band .eyebrow{margin-left:auto;margin-right:auto}
+  .band .t{text-align:center}
+  .band>.rv:first-child>.lead,.band .ab-p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+  .band>.rv:first-child>.row,.band>.rv:first-child>.powered{justify-content:center;margin-left:auto;margin-right:auto}
+  .band>.rv:first-child>.powered{display:flex;width:max-content;max-width:100%}
+  .band ul{max-width:30rem;margin-left:auto;margin-right:auto}
+  .band .imgslot,.band .feature-img{max-width:480px;margin-inline:auto}
+  #teacher .imgslot,#teacher img{aspect-ratio:1/1;max-height:420px;object-fit:cover;width:100%}
+}

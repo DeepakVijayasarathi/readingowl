@@ -103,7 +103,7 @@ export default async function Home() {
             <p className="lead">Answer one quick question and we will suggest a starting level.</p></Reveal>
           <Reveal delay={100}><LevelQuiz waBase={`https://wa.me/${s.whatsapp}`} /></Reveal>
           <div className="demo-steps">
-            {[['message', 'Message us', 'Tell us your child\'s age and where they are with reading.'], ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'], ['target', 'Get a level recommendation', 'We suggest the right starting level and class timings for your family.']].map(([ic, t, d], i) => (
+            {[['message', 'Message us', 'Tell us your child\'s age and where they are with reading.'], ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'], ['target', 'Get your level', 'We suggest the right starting level and class timings for your family.']].map(([ic, t, d], i) => (
               <Reveal key={t} delay={i * 90}><div className={`demo-step c${i}`}><span className="ico"><Icon name={ic} size={24} /></span><div><b>{t}</b><p>{d}</p></div></div></Reveal>
             ))}
           </div>
@@ -151,7 +151,7 @@ export default async function Home() {
             <span className="eyebrow">What we offer</span>
             <h2 className="t">One teacher. One child. Full attention.</h2>
             <ul>
-              <li>One-to-one (1:1) live online classes, 2-3 per week</li><li>Your child gets the teacher&apos;s full, personalised attention</li><li>Digital worksheets</li>
+              <li>One-to-one (1:1) live online classes, two to three per week</li><li>Your child gets the teacher&apos;s full, personalised attention</li><li>Digital worksheets</li>
               <li>Interactive games and activities</li><li>Regular updates to parents</li>
             </ul>
           </Reveal>
