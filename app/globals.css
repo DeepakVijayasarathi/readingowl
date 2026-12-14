@@ -958,3 +958,25 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .pl-card li svg{flex:none;color:#fff;background:#14b8a6;border-radius:50%;padding:3px;box-sizing:content-box}
 .pl-card .btn{margin-top:auto;justify-content:center}
 .pl-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:26px;max-width:620px;margin-inline:auto}
+
+/* discount code popup */
+.pl-dc{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--o2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pl-old{color:var(--muted);font-size:1.1rem;margin-right:8px}
+.pl-code{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.88rem;font-weight:700;color:#0f8a7e}
+.dc-back{position:fixed;inset:0;z-index:90;background:rgba(20,26,44,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+.dc-box{position:relative;background:#fff;border-radius:28px;padding:34px 30px 28px;width:100%;max-width:440px;box-shadow:0 40px 80px -20px rgba(20,26,44,.5);text-align:center}
+.dc-x{position:absolute;right:14px;top:14px;border:0;background:var(--peach);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.dc-ico{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#fff3e8,#f3eeff);color:var(--o2);margin-bottom:10px}
+.dc-box h3{font-size:1.5rem}
+.dc-sub{color:var(--muted);margin:6px 0 18px}
+.dc-form{display:flex;gap:10px}
+.dc-form input{flex:1;min-width:0;border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.dc-form input:focus{outline:none;border-color:var(--o2)}
+.dc-form .btn{padding:12px 20px}
+.dc-form .btn[disabled]{opacity:.6;cursor:default}
+.dc-msg.bad{margin:14px 0 0;color:#b42318;background:#fef3f2;border-radius:12px;padding:10px 12px;font-weight:600}
+.dc-ok{margin-top:18px;background:#effaf3;border-radius:18px;padding:16px;text-align:left;display:grid;gap:12px}
+.dc-ok>b{display:flex;gap:8px;align-items:center;color:#157347}
+.dc-rows{display:grid;grid-template-columns:1fr auto;gap:6px 12px;color:var(--navy)}
+.dc-rows .tot{font-weight:800;font-size:1.1rem;border-top:1px solid rgba(21,115,71,.25);padding-top:8px}
+.dc-ok .btn{justify-content:center}
