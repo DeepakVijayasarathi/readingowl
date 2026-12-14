@@ -40,7 +40,7 @@ export default async function Post({ params }) {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.seoDescription || p.excerpt,
     '@id': `${url}#article`, datePublished: p.date, dateModified: (p.updatedAt || p.date || '').slice(0, 10), ...(p.focusKeyword ? { keywords: p.focusKeyword } : {}), articleSection: p.category, image: { '@type': 'ImageObject', url: SITE_URL + cover.replace(/\.webp$/, '.png'), caption: p.title }, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'en',
     wordCount: articleText.split(/\s+/).length,
-    author: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: s.businessName, url: SITE_URL },
+    author: { '@type': 'Person', name: s.authorName || s.businessName, jobTitle: s.authorRole || 'Phonics educator', url: `${SITE_URL}/about`, ...(s.authorImage ? { image: SITE_URL + s.authorImage } : {}), ...(s.authorQualifications ? { description: s.authorQualifications } : {}) },
     publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: s.businessName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo/reading-owl-orange.png` } },
   }
   return (
@@ -57,7 +57,7 @@ export default async function Post({ params }) {
           <img className="cover" src={cover} alt={`${p.title} – The Reading Owl`} width="720" height="405" />
           <p className="article-deck">{p.excerpt}</p>
           <div className="prose"><Content text={articleText} /></div>
-          <div className="proof-note"><Icon name="shield" size={24} /><div><b>Our guidance comes from real teaching</b><p>See our <Link href="/#reviews">parent reviews</Link>, <Link href="/#classroom">live-class experience</Link> and <Link href="/classes">structured learning levels</Link>.</p></div></div>
+          <div className="proof-note"><Icon name="shield" size={24} /><div><b>Our guidance comes from real teaching</b><p>See our <Link href="/#reviews">parent reviews</Link>, <Link href="/#owl-phonics">live-class experience</Link> and <Link href="/classes">structured learning levels</Link>.</p></div></div>
           <div className="author-box"><img src={s.authorImage || '/images/teacher-portrait-v2.webp'} alt={s.authorName || s.businessName} width="72" height="72" /><div><span>Written and reviewed by</span><h3>{s.authorName || s.businessName}</h3><b className="author-role">{s.authorRole}</b>{s.authorQualifications && <p className="author-quals">{s.authorQualifications}</p>}<p>{s.authorBio}</p><Link href="/about">About our teaching approach →</Link> · <Link href="/classes">Explore our classes →</Link></div></div>
           <div className="share">Share:
             <a href={`https://wa.me/?text=${encodeURIComponent(p.title + ' ' + url)}`} target="_blank" rel="noreferrer">WhatsApp</a>

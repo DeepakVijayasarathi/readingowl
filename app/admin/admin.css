@@ -164,3 +164,4 @@
 .chip-x { border:0; background:var(--navy); color:#fff; border-radius:99px; padding:5px 14px; font-weight:700; font-size:.85rem }
 .tbl td .share { height:22px }
 .tbl td:has(.share) { vertical-align:middle }
+.schedule-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.schedule-guide>div{padding:14px;border-radius:12px;background:#f8fafc}.schedule-guide b,.schedule-guide span{display:block}.schedule-guide span{color:var(--muted);font-size:.86rem;margin-top:3px}@media(max-width:700px){.schedule-guide{grid-template-columns:1fr}}

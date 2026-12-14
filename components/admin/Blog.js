@@ -144,6 +144,9 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics, pres
         <Stat label="Average SEO score" value={avg} tone={grade(avg) === 'good' ? '' : 'hot'} sub="out of 100" />
         <Stat label="Need SEO work" value={weak} tone={weak ? 'hot' : ''} sub="score under 55" />
       </div>
+      <Card title="Recommended publishing rhythm">
+        <div className="schedule-guide"><div><b>Weekly</b><span>Publish one detailed search guide</span></div><div><b>Every 2 weeks</b><span>Publish one short activity post</span></div><div><b>Monthly</b><span>Refresh one older article and its links</span></div></div>
+      </Card>
       <Card title="Blog posts">
         <div className="filters">
           <input type="search" placeholder="Search title, slug or keyword…" value={q} onChange={e => setQ(e.target.value)} aria-label="Search posts" />
