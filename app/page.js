@@ -13,6 +13,7 @@ import DemoSide from '@/components/DemoSide'
 import LevelQuiz from '@/components/LevelQuiz'
 import Reveal from '@/components/Reveal'
 import Reels from '@/components/Reels'
+import ReviewsRoll from '@/components/ReviewsRoll'
 import Faq from '@/components/Faq'
 import EnquiryForm from '@/components/EnquiryForm'
 import Playground from '@/components/Playground'
@@ -255,8 +256,8 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={120}>
             <div className="phones">
-              <div className="phone p1"><img src="/images/app-home.webp" alt="Parent app home screen showing the next class and a Join class button" width="390" height="844" loading="lazy" /></div>
-              <div className="phone p2"><img src="/images/app-classes.webp" alt="Parent app class schedule with upcoming classes" width="390" height="844" loading="lazy" /></div>
+              <div className="phone p1"><img src="/images/app-home-v2.webp" alt="Parent app home screen showing the next class and a Join class button" width="390" height="844" loading="lazy" /></div>
+              <div className="phone p2"><img src="/images/app-classes-v2.webp" alt="Parent app class schedule with upcoming classes" width="390" height="844" loading="lazy" /></div>
             </div>
           </Reveal>
         </div>
@@ -311,18 +312,9 @@ export default async function Home() {
       {reviews.length > 0 && (
         <section id="reviews" className="sec">
           <div className="wrap">
-            <Reveal><span className="eyebrow">Testimonials</span><h2 className="t">What parents say</h2></Reveal>
-            <div className="rev-grid" style={{ marginTop: 40 }}>
-              {reviews.map((r, i) => (
-                <Reveal key={r.id} delay={i * 80}>
-                  <blockquote className="review" style={{ height: '100%' }}>
-                    <div className="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{[1, 2, 3, 4, 5].map(n => <Icon key={n} name={n <= (r.rating || 5) ? 'star' : 'star-o'} size={18} />)}</div>
-                    <p>{r.text}</p>
-                    <footer><span className="avatar">{r.name[0]}</span><span><b>{r.name}</b>{r.location && <><br /><small>{r.location}</small></>}</span>{r.source && <span className="src">{r.source}</span>}</footer>
-                  </blockquote>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal><span className="eyebrow">Testimonials</span><h2 className="t">What parents say</h2>
+            <p className="lead">Real feedback shared by Reading Owl parents.</p></Reveal>
+            <div style={{ marginTop: 40 }}><ReviewsRoll reviews={reviews} /></div>
           </div>
         </section>
       )}

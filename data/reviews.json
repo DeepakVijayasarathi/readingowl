@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "id": "rev-1",
+    "name": "Poorna",
+    "location": "Singapore",
+    "rating": 0,
+    "text": "My boy started reading confidently and fluently through consistent practice, along with the teacher's little tricks of sounds and, most importantly, her incredible patience and encouragement. Her guidance went beyond just choosing the right books, she also introduced fun word games that made learning enjoyable and helped him build his confidence. We are truly grateful for all her efforts and dedication in making him a confident reader.",
+    "source": "WhatsApp",
+    "order": 1,
+    "published": true
+  },
+  {
+    "id": "rev-2",
+    "name": "Parent",
+    "location": "Parent of a 5-year-old",
+    "rating": 0,
+    "text": "My son is only 5 years old, and I am extremely happy with the progress he has made through these classes. He has become much more confident in reading, writing, and speaking. He can read words and sentences confidently, and whenever we go outside, he tries to read signboards and other things around him. What makes me happiest is the confidence he has developed.",
+    "source": "WhatsApp",
+    "order": 2,
+    "published": true
+  },
+  {
+    "id": "rev-3",
+    "name": "Parent",
+    "location": "Parent of a shy learner",
+    "rating": 0,
+    "text": "A big thanks to the teacher. My kid is too shy and took a few classes to open up to the teacher, and she patiently comforted her and started the lesson. Now she is good in lessons as well as she never hesitates to speak with people also.",
+    "source": "WhatsApp",
+    "order": 3,
+    "published": true
+  },
+  {
+    "id": "rev-4",
+    "name": "Swati",
+    "location": "",
+    "rating": 0,
+    "text": "The teacher's teaching skills and approach are truly outstanding. My child absolutely loves attending the phonics classes and looks forward to every session. We have seen a remarkable improvement in his reading skills. Highly recommended!",
+    "source": "WhatsApp",
+    "order": 4,
+    "published": true
+  },
+  {
+    "id": "rev-5",
+    "name": "Ankita",
+    "location": "",
+    "rating": 0,
+    "text": "It's been just a month since we started our phonics journey with you, and I must say, my son is learning so well in such a fun way! He loves interacting with the teacher and happily shares his new drawings, which truly shows how comfortable and connected he has become with her. I really appreciate how you and your team are always open to feedback and quick to adapt.",
+    "source": "WhatsApp",
+    "order": 5,
+    "published": true
+  },
+  {
+    "id": "rev-6",
+    "name": "Anuja",
+    "location": "",
+    "rating": 0,
+    "text": "After joining your phonics class, my son's reading skills have improved remarkably. He can now read words fluently and with great confidence. Earlier he used to have difficulty reading, but now his spelling and pronunciation have improved a lot. He now loves to read on his own.",
+    "source": "WhatsApp",
+    "order": 6,
+    "published": true
+  },
+  {
+    "id": "rev-7",
+    "name": "Parent",
+    "location": "UAE",
+    "rating": 0,
+    "text": "The teacher is amazing! We are seeing very good progress and he is reading very nice when he is with the teacher.",
+    "source": "WhatsApp",
+    "order": 7,
+    "published": true
+  },
+  {
+    "id": "rev-8",
+    "name": "Parent",
+    "location": "",
+    "rating": 0,
+    "text": "I'm very happy with my daughter's progress in phonics. I truly appreciate the teacher's patience, dedication, and the effort she puts into making phonics easy and enjoyable. Her guidance has helped her become more confident with her reading.",
+    "source": "WhatsApp",
+    "order": 8,
+    "published": true
+  },
+  {
+    "id": "rev-9",
+    "name": "Prajakta",
+    "location": "",
+    "rating": 0,
+    "text": "The sessions are always engaging and she creates a very comfortable environment for my son to learn and understand. After every session she calls me and updates me, so as a parent I am also aware how he is doing in class. I have seen significant improvements in vocabulary and writing composition, and he has the confidence that he can easily write on any topic now.",
+    "source": "WhatsApp",
+    "order": 9,
+    "published": true
+  },
+  {
+    "id": "rev-10",
+    "name": "Gayatri",
+    "location": "",
+    "rating": 0,
+    "text": "I was super concerned about my child when I approached Reading Owl a few months back. She couldn't read properly, she just knew the sounds. Even though it's an online class, the teacher has been such a wonderful teacher. She has always been so accommodating with our schedule and has never made us feel pressured or uncomfortable.",
+    "source": "WhatsApp",
+    "order": 10,
+    "published": true
+  },
+  {
+    "id": "rev-11",
+    "name": "Parent",
+    "location": "",
+    "rating": 0,
+    "text": "There is a lot of improvement in his spelling and understanding of the sounds, and why certain letters go missing when we add a suffix. Reading has also improved. Thank you for the constant support and for adjusting the classes as per my convenience.",
+    "source": "WhatsApp",
+    "order": 11,
+    "published": true
+  },
+  {
+    "id": "rev-12",
+    "name": "Iram",
+    "location": "",
+    "rating": 0,
+    "text": "Thank you for giving my son such a wonderful foundation in phonics and grammar. Being his first teacher, you played a very important role in developing his reading skills and confidence. I truly appreciate your efforts, patience, and guidance.",
+    "source": "WhatsApp",
+    "order": 12,
+    "published": true
+  },
+  {
+    "id": "rev-13",
+    "name": "Deepa",
+    "location": "",
+    "rating": 0,
+    "text": "You are teaching very well. With your guidance, my son is now able to read much better. We are very happy to see his progress. Thank you so much for all your efforts, patience, and support.",
+    "source": "WhatsApp",
+    "order": 13,
+    "published": true
+  }
+]
