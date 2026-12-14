@@ -44,7 +44,7 @@ export default async function Program({ params }) {
         <article className="prose"><div style={{ marginBottom: 28 }}><img className="feature-img banner" src={`/images/${p.slug}-realistic.webp`} alt={`${p.name} phonics class`} /></div><Content text={p.details || p.description} /></article>
         <aside className="side">
           {toc.length > 1 && <div className="toc"><h4>On this page</h4>{toc.map(t => <a key={t.id} href={`#${t.id}`}>{t.title}</a>)}</div>}
-          <div className="sidecta"><h4>Have questions?</h4><p>We are happy to help you choose the right class.</p><a className="btn small wa" href={waLink(s)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a></div>
+          <div className="sidecta"><h4>Have questions?</h4><p>We are happy to help you choose the right class.</p><a className="btn small" href="/book-demo"><Icon name="calendar" size={17} /> Book a demo</a><a className="btn small wa" href={waLink(s)} target="_blank" rel="noreferrer"><Icon name="message" size={17} /> {s.ctaText}</a></div>
         </aside>
       </div>
       {others.length > 0 && (

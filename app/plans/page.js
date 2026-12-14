@@ -10,7 +10,7 @@ import CtaBand from '@/components/CtaBand'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Plans and Fees | One-to-One Online Phonics',
+  title: 'Courses and Fees | One-to-One Online Phonics',
   description: 'Plans and fees for Reading Owl one-to-one live online phonics classes, shown in your local currency.',
   alternates: { canonical: '/plans' },
 }
@@ -22,10 +22,10 @@ export default async function Plans() {
   const initial = MARKETS.some(m => m.code === guess) ? guess : 'IN'
   return (
     <Shell>
-      <JsonLd data={breadcrumbLd([['Home', '/'], ['Plans', '/plans']])} />
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Courses', '/plans']])} />
       <div className="page-hero">
-        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Plans</nav>
-        <h1>Plans <span className="grad">and fees</span></h1>
+        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Courses</nav>
+        <h1>Courses <span className="grad">and fees</span></h1>
         <p>One-to-one live online phonics. Choose your country to see prices in your currency.</p>
       </div>
       <section className="sec">
@@ -34,7 +34,7 @@ export default async function Plans() {
             <PlansView plans={plans} rates={rates} markets={MARKETS} initial={initial} demo="/book-demo" />
           ) : (
             <div className="center" style={{ maxWidth: 560, margin: '0 auto' }}>
-              <h2 className="t">Plans coming soon</h2>
+              <h2 className="t">Courses coming soon</h2>
               <p className="lead">Message us for current fees, or book a free demo class to get started.</p>
               <div className="row" style={{ justifyContent: 'center', marginTop: 20 }}>
                 <Link className="btn" href="/book-demo">Book a demo</Link>

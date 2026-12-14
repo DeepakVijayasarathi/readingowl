@@ -16,7 +16,7 @@ export default function Footer({ s, programs = [] }) {
           <h4>Classes</h4>
           {programs.map(p => <Link key={p.id} href={`/classes/${p.slug}`}>{p.name}</Link>)}
           <Link href="/classes">All classes</Link>
-          <Link href="/plans">Plans and fees</Link>
+          <Link href="/plans">Courses and fees</Link>
           <Link href="/book-demo">Book a demo</Link>
         </nav>
         <nav aria-label="Where we teach">
