@@ -9,6 +9,7 @@ import { JsonLd, orgLd, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import PoweredBy from '@/components/PoweredBy'
 import DemoEmbed from '@/components/DemoEmbed'
+import DemoSide from '@/components/DemoSide'
 import LevelQuiz from '@/components/LevelQuiz'
 import Reveal from '@/components/Reveal'
 import Reels from '@/components/Reels'
@@ -130,11 +131,7 @@ export default async function Home() {
           <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a one-to-one demo</h2>
             <p className="lead">Choose a time that suits your family. Your child joins a live demo class and we suggest the right starting level.</p></Reveal>
           <div className="book-grid">
-            <div className="book-side">
-              {[['calendar', 'Choose a time', 'Pick a slot that suits your family and time zone.'], ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'], ['target', 'Get your level', 'We suggest the right starting level and class timings.']].map(([ic, t, d], i) => (
-                <Reveal key={t} delay={i * 90}><div className={`demo-step c${i}`}><span className="ico"><Icon name={ic} size={24} /></span><div><b>{t}</b><p>{d}</p></div></div></Reveal>
-              ))}
-            </div>
+            <DemoSide s={s} wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} />
             <Reveal delay={120}><DemoEmbed wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} /></Reveal>
           </div>
         </div>

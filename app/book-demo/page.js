@@ -4,6 +4,7 @@ import { waLink } from '@/lib/format'
 import { JsonLd, breadcrumbLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import DemoEmbed from '@/components/DemoEmbed'
+import DemoSide from '@/components/DemoSide'
 import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
@@ -31,13 +32,7 @@ export default async function BookDemo() {
       </div>
       <section className="sec">
         <div className="wrap book-grid">
-          <div className="book-side">
-            <h2 className="t" style={{ textAlign: 'left' }}>What happens next</h2>
-            {STEPS.map(([ic, t, d], i) => (
-              <div key={t} className={`demo-step c${i}`}><span className="ico"><Icon name={ic} size={24} /></span><div><b>{t}</b><p>{d}</p></div></div>
-            ))}
-            <p className="ab-p">Not sure which level? <Link className="link" href="/#find-level">Take the quick level guide</Link>.</p>
-          </div>
+          <DemoSide s={s} wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} heading={<h2 className="t" style={{ textAlign: 'left' }}>What happens next</h2>} />
           <DemoEmbed wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} />
         </div>
       </section>
