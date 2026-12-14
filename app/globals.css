@@ -853,3 +853,10 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .reels-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:#fff;color:var(--o2);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s}
 .reels-nav button:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 @media(max-width:600px){.reel-slide{flex-basis:72vw;max-width:280px}}
+
+/* real reel thumbnails */
+.reel-play{position:relative;overflow:hidden}
+.reel-play img.reel-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-play:has(.reel-thumb)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55))}
+.reel-play:has(.reel-thumb) .play,.reel-play:has(.reel-thumb) small{position:relative;z-index:1}
+.reel-play:has(.reel-thumb) small{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
