@@ -2,8 +2,14 @@
 import { useState } from 'react'
 import Icon from '@/components/Icon'
 
-export default function EnquiryForm({ waBase, cta }) {
-  const [f, setF] = useState({ name: '', phone: '', email: '', childAge: '', country: '', message: '', website: '' })
+function entry() {
+  let e = {}
+  try { e = JSON.parse(sessionStorage.getItem('ro_entry') || '{}') } catch {}
+  return { page: location.pathname, landing: e.landing || '', ref: e.ref || '', m: e.m || '' }
+}
+
+export default function EnquiryForm({ waBase, cta, defaultCountry = '' }) {
+  const [f, setF] = useState({ name: '', phone: '', email: '', childAge: '', country: defaultCountry, message: '', website: '' })
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
   const set = k => e => setF({ ...f, [k]: e.target.value })
@@ -11,7 +17,7 @@ export default function EnquiryForm({ waBase, cta }) {
   async function submit(e) {
     e.preventDefault()
     setState('sending'); setErr('')
-    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) })
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, ...entry() }) })
     const d = await r.json().catch(() => ({}))
     if (r.ok) setState('done'); else { setState('idle'); setErr(d.error || 'Something went wrong.') }
   }

@@ -6,6 +6,7 @@ import { waLink, demoLink, fmtDate, SITE_URL } from '@/lib/format'
 import { Content, headings } from '@/lib/content'
 import { JsonLd, breadcrumbLd, readingTime } from '@/lib/seo'
 import Shell from '@/components/Shell'
+import EnquiryForm from '@/components/EnquiryForm'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,6 +57,11 @@ export default async function Post({ params }) {
             <h3>Want help with your child&apos;s reading?</h3>
             <p>Message us and we&apos;ll tell you about our online phonics classes. New to the terms? See our <Link href="/phonics-glossary">phonics glossary</Link>.</p>
             <a className="btn" href="/book-demo"><Icon name="calendar" size={19} /> Book a demo</a> <a className="btn wa" href={waLink(s, `Hi Reading Owl! I read "${p.title}" and would like to know more about your classes.`)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
+          </div>
+          <div id="enquire" style={{ marginTop: 28 }}>
+            <h3 style={{ marginBottom: 6 }}>Get a free callback</h3>
+            <p style={{ color: 'var(--muted)', marginBottom: 14 }}>Leave your details and we will message you about a demo class for your child.</p>
+            <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
           </div>
         </article>
         <aside className="side">

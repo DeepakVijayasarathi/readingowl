@@ -27,6 +27,7 @@ export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages
   const [data, setData] = useState(null)
   const [err, setErr] = useState('')
   const [navOpen, setNavOpen] = useState(false)
+  const [preset, setPreset] = useState(null)
 
   const load = useCallback(async () => {
     try {
@@ -70,8 +71,8 @@ export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages
           tab === 'dashboard' ? <Dashboard {...data} goto={go} />
           : tab === 'analytics' ? <Analytics leads={data.leads} />
           : tab === 'leads' ? <Enquiries leads={data.leads} reload={load} />
-          : tab === 'posts' ? <Blog posts={data.posts} settings={data.settings} siteUrl={siteUrl} reload={load} analytics={data.analytics} />
-          : tab === 'seo' ? <Seo {...data} staticPages={staticPages} locations={locations} siteUrl={siteUrl} seoFields={seoFields} reloadSettings={load} goto={go} />
+          : tab === 'posts' ? <Blog posts={data.posts} settings={data.settings} siteUrl={siteUrl} reload={load} analytics={data.analytics} preset={preset} clearPreset={() => setPreset(null)} />
+          : tab === 'seo' ? <Seo {...data} staticPages={staticPages} locations={locations} siteUrl={siteUrl} seoFields={seoFields} reloadSettings={load} goto={go} startDraft={d => { setPreset(d); go('posts') }} />
           : tab === 'settings' ? <Settings fields={generalFields} title="Website settings" onSaved={load} />
           : schemas[tab] ? <Collection key={tab} name={tab} schema={schemas[tab]} /> : <p>Not found.</p>
         )}

@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, fmt, Card, Empty, Pill, Ring, Stat, Field } from './ui'
 import { SCHEMAS } from '@/lib/schema'
 import { scorePost, grade, words, readMins } from '@/lib/seoScore'
@@ -92,7 +92,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
             <Field f={F.seoTitle} value={p.seoTitle} onChange={v => set('seoTitle', v)} hint={<Meter value={title.length} min={30} max={60} label="chars incl. site name" />} />
             <Field f={F.seoDescription} value={p.seoDescription} onChange={v => set('seoDescription', v)} hint={<Meter value={desc.length} min={90} max={160} label="chars" />} />
             <h5>Checklist</h5>
-            <ul className="checks">{result.checks.map((c, i) => <li key={i} className={c.level}><span aria-hidden>{c.level === 'good' ? '✓' : c.level === 'warn' ? '!' : '✕'}</span><div>{c.label}{c.level !== 'good' && <small>{c.tip}</small>}</div></li>)}</ul>
+            <ul className="ck-list">{result.checks.map((c, i) => <li key={i} className={c.level}><span aria-hidden>{c.level === 'good' ? '✓' : c.level === 'warn' ? '!' : '✕'}</span><div>{c.label}{c.level !== 'good' && <small>{c.tip}</small>}</div></li>)}</ul>
             <h5>Advanced</h5>
             <Field f={F.canonical} value={p.canonical} onChange={v => set('canonical', v)} />
             <Field f={F.noindex} value={p.noindex} onChange={v => set('noindex', v)} />
@@ -105,7 +105,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
   )
 }
 
-export default function Blog({ posts, settings, siteUrl, reload, analytics }) {
+export default function Blog({ posts, settings, siteUrl, reload, analytics, preset, clearPreset }) {
   const views = useMemo(() => Object.fromEntries((analytics?.pages || []).map(p => [p.k, p.views])), [analytics])
   const [editing, setEditing] = useState(null)
   const [q, setQ] = useState('')
@@ -125,6 +125,7 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics }) {
     return r.sort(sort === 'seo' ? (a, b) => a._s.score - b._s.score : sort === 'words' ? (a, b) => b._s.wc - a._s.wc : (a, b) => (b.updatedAt || b.date || '').localeCompare(a.updatedAt || a.date || ''))
   }, [scored, q, status, cat, sort])
 
+  useEffect(() => { if (preset) { setEditing({ ...blank(), ...preset }); clearPreset() } }) // eslint-disable-line
   const blank = () => ({ title: '', slug: '', category: 'Phonics Tips', date: new Date().toISOString().slice(0, 10), coverImage: '', excerpt: '', content: '', seoTitle: '', seoDescription: '', focusKeyword: '', canonical: '', noindex: false, published: false })
   async function del(p) { if (confirm(`Delete "${p.title}"? This cannot be undone.`)) { await api(`/api/admin/posts/${p.id}`, 'DELETE'); reload() } }
   async function toggle(p) { const { id, createdAt, updatedAt, _s, ...d } = p; await api(`/api/admin/posts/${id}`, 'PUT', { ...d, published: !p.published }); reload() }

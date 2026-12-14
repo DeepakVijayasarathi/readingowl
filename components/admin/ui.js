@@ -58,7 +58,7 @@ export function Bars({ data, height = 150, color = 'var(--o)' }) {
 export function HBars({ data, color = 'var(--o)' }) {
   const max = Math.max(1, ...data.map(d => d.value))
   if (!data.length) return <Empty>No data yet.</Empty>
-  return <ul className="hbars">{data.map(d => <li key={d.label}><span>{d.label}</span><i><u style={{ width: `${(d.value / max) * 100}%`, background: color }} /></i><b>{d.value}</b></li>)}</ul>
+  return <ul className="hbars">{data.map(d => <li key={d.label}><span title={d.label}>{d.label}</span><i><u style={{ width: `${(d.value / max) * 100}%`, background: color }} /></i><b>{d.value}</b></li>)}</ul>
 }
 
 export function Ring({ value, size = 64 }) {

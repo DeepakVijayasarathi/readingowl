@@ -20,7 +20,7 @@ export default function DemoEmbed({ wa }) {
   }, [])
   return (
     <div className="embed-card">
-      <iframe ref={frame} src={SRC} title="Book a demo class" loading="lazy" allow="clipboard-write" style={{ width: '100%', height: 760, border: 0, display: 'block' }} />
+      <iframe ref={frame} src={SRC} title="Book a demo class" loading="lazy" allow="clipboard-write" style={{ width: '100%', height: 680, border: 0, display: 'block' }} />
       {booked && <p className="embed-ok" role="status">Thank you! Your demo request is in. We will confirm your class time shortly.</p>}
       <p className="embed-alt">Prefer to chat? <a href={wa} target="_blank" rel="noreferrer">Message us on WhatsApp</a></p>
     </div>

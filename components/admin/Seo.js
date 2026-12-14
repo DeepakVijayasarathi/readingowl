@@ -2,12 +2,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Card, Pill, Ring, Stat, Empty, HBars, ago } from './ui'
 import { countryName } from './Analytics'
+import { KEYWORDS, coverage, draftFor } from '@/lib/keywords'
 import Settings from './Settings'
 import { scorePost, scoreMeta, grade } from '@/lib/seoScore'
 
 const TONE = { good: 'green', warn: 'amber', bad: 'red' }
 
-export default function Seo({ analytics, settings, posts, programs, staticPages, locations, siteUrl, seoFields, reloadSettings, goto }) {
+export default function Seo({ analytics, settings, posts, programs, staticPages, locations, siteUrl, seoFields, reloadSettings, goto, startDraft }) {
   const [view, setView] = useState('audit')
   const [sitemapCount, setSitemapCount] = useState(null)
   const [filter, setFilter] = useState('issues')
@@ -56,7 +57,7 @@ export default function Seo({ analytics, settings, posts, programs, staticPages,
   return (
     <div>
       <div className="chips" role="tablist">
-        {[['audit', 'Site audit'], ['traffic', 'Search traffic'], ['settings', 'Search appearance & tools'], ['tech', 'Technical checklist']].map(([k, l]) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>)}
+        {[['audit', 'Site audit'], ['traffic', 'Search traffic'], ['keywords', 'Keyword ideas'], ['settings', 'Search appearance & tools'], ['tech', 'Technical checklist']].map(([k, l]) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>)}
       </div>
 
       {view === 'audit' && <>
@@ -86,13 +87,15 @@ export default function Seo({ analytics, settings, posts, programs, staticPages,
         </Card>
       </>}
 
+      {view === 'keywords' && <Keywords posts={posts} startDraft={startDraft} />}
+
       {view === 'traffic' && <Traffic a={analytics} posts={posts} suffix={` | ${settings.businessName}`} goto={goto} />}
 
       {view === 'settings' && <Settings fields={seoFields} title="Search appearance & tools" seo siteUrl={siteUrl} onSaved={reloadSettings} />}
 
       {view === 'tech' && (
         <Card title={`Technical checklist · ${techOk}/${tech.length} passing`}>
-          <ul className="checks big">{tech.map(([ok, label, tip], i) => <li key={i} className={ok ? 'good' : 'warn'}><span aria-hidden>{ok ? '✓' : '!'}</span><div>{label}{!ok && <small>{tip}</small>}</div></li>)}</ul>
+          <ul className="ck-list big">{tech.map(([ok, label, tip], i) => <li key={i} className={ok ? 'good' : 'warn'}><span aria-hidden>{ok ? '✓' : '!'}</span><div>{label}{!ok && <small>{tip}</small>}</div></li>)}</ul>
           <div className="row" style={{ marginTop: 16, flexWrap: 'wrap' }}>
             <a className="btn small ghost" href="/sitemap.xml" target="_blank" rel="noreferrer">View sitemap.xml</a>
             <a className="btn small ghost" href="/robots.txt" target="_blank" rel="noreferrer">View robots.txt</a>
@@ -141,6 +144,35 @@ function Traffic({ a, posts, suffix, goto }) {
       <Card title="Broken links people hit (404)">
         {a.notFound.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Missing page</th><th>Hits</th><th>Last seen</th></tr></thead>
           <tbody>{a.notFound.map(n => <tr key={n.k}><td>{n.k}</td><td>{n.v}</td><td>{ago(n.last)}</td></tr>)}</tbody></table></div> : <Empty>No broken-link visits recorded. 404 hits appear here so you can fix or redirect them.</Empty>}
+      </Card>
+    </div>
+  )
+}
+
+function Keywords({ posts, startDraft }) {
+  const [filter, setFilter] = useState('gap')
+  const rows = useMemo(() => KEYWORDS.map(k => ({ ...k, cov: coverage(k, posts) })), [posts])
+  const gaps = rows.filter(r => r.cov.state === 'gap').length
+  const shown = filter === 'gap' ? rows.filter(r => r.cov.state === 'gap') : rows
+  const groups = [...new Set(shown.map(r => r.g))]
+  return (
+    <div>
+      <div className="stats">
+        <Stat label="Keyword ideas" value={KEYWORDS.length} sub="long-tail phrases" />
+        <Stat label="Already covered" value={KEYWORDS.length - gaps} sub="by a post or country page" />
+        <Stat label="Not covered yet" value={gaps} tone={gaps ? 'hot' : ''} sub="your biggest chances" />
+      </div>
+      <Card title="Easy-to-rank keyword ideas" action={<div className="chips tight"><button className={filter === 'gap' ? 'on' : ''} onClick={() => setFilter('gap')}>Not covered ({gaps})</button><button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>All ({KEYWORDS.length})</button></div>}>
+        <p className="help">Long, specific phrases are far easier to rank for than “phonics”. One page per keyword. These are ideas, not search volumes: after a few weeks, check which ones show impressions in Google Search Console. “Start draft” opens a new post with the keyword set and an outline to fill in.</p>
+        {!shown.length ? <Empty>Every idea is covered. Add your own focus keywords to new posts.</Empty> : groups.map(g => (
+          <div key={g}>
+            <h5>{g}</h5>
+            <ul className="mini">{shown.filter(r => r.g === g).map(r => (
+              <li key={r.kw}>
+                <div><b>{r.kw}</b><small>{r.cov.state === 'gap' ? r.note : <>Covered by <a href={r.cov.where} target="_blank" rel="noreferrer">{r.cov.title || r.cov.where}</a></>}</small></div>
+                <div className="r">{r.cov.state === 'gap' ? (r.g === 'By country' ? <Pill tone="amber">needs a page</Pill> : <button className="btn small" onClick={() => startDraft(draftFor(r))}>Start draft</button>) : <Pill tone="green">{r.cov.state === 'page' ? 'page' : 'covered'}</Pill>}</div>
+              </li>))}</ul>
+          </div>))}
       </Card>
     </div>
   )

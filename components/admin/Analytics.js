@@ -89,6 +89,10 @@ export default function Analytics({ leads }) {
         </table></div>
       </Card>}
 
+      {d.leads > 0 && <div className="cols">
+        <Card title="Which pages produce enquiries">{d.leadPages.length ? <HBars data={d.leadPages.map(x => ({ label: x.k, value: x.v }))} /> : <Empty>New enquiries will record the page they came from.</Empty>}</Card>
+        <Card title="Enquiries by source"><HBars data={d.leadSources.map(x => ({ label: x.k === 'unknown' ? 'Before tracking' : srcLabel(x.k), value: x.v }))} color="var(--t)" /></Card>
+      </div>}
       <div className="cols three">
         <Card title="Top pages">{d.pages.length ? <ul className="mini">{d.pages.slice(0, 8).map(p => <li key={p.k}><div><b>{p.k}</b></div><div className="r"><b>{p.views}</b><small>{p.visitors} visitors</small></div></li>)}</ul> : <Empty>No data yet.</Empty>}</Card>
         <Card title="Where people land">{d.landing.length ? <ul className="mini">{d.landing.slice(0, 8).map(p => <li key={p.k}><div><b>{p.k}</b></div><div className="r"><b>{p.v}</b></div></li>)}</ul> : <Empty>No data yet.</Empty>}</Card>

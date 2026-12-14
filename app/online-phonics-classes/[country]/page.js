@@ -9,6 +9,7 @@ import { JsonLd, breadcrumbLd, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import Faq from '@/components/Faq'
 import CtaBand from '@/components/CtaBand'
+import EnquiryForm from '@/components/EnquiryForm'
 
 export const dynamic = 'force-dynamic'
 
@@ -63,6 +64,11 @@ export default async function Country({ params }) {
       </div></section>
       <section className="sec"><div className="wrap"><h2 className="t">Frequently asked questions</h2><div style={{ marginTop: 30 }}><Faq items={faqs} /></div>
         <p className="center" style={{ marginTop: 30 }}>Also teaching in: {LOCATIONS.filter(x => x.slug !== l.slug).map((x, i) => <span key={x.slug}>{i > 0 && ' · '}<Link className="link" href={`/online-phonics-classes/${x.slug}`}><Flag code={x.code} size={20} />{x.name}</Link></span>)}</p>
+      </div></section>
+      <section className="sec alt" id="enquire"><div className="wrap">
+        <h2 className="t">Ask about classes in {l.name}</h2>
+        <p className="center" style={{ margin: '10px auto 26px', maxWidth: 560, color: 'var(--muted)' }}>Tell us your child&apos;s age and we will suggest a class time in {l.tz.split(' (')[0]}. We reply as soon as we can.</p>
+        <div style={{ maxWidth: 640, margin: '0 auto' }}><EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} defaultCountry={l.name.replace(' & UAE', '')} /></div>
       </div></section>
       <CtaBand demo="/book-demo" wa={waLink(s, `Hi Reading Owl! I'm in ${l.name}.`)} cta={s.ctaText} title={`Start phonics from home in ${l.name}`} />
     </Shell>

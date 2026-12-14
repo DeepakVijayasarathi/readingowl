@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import Icon from '../Icon'
 import { api, ago, fmt, fmtTime, day, Card, Drawer, Empty, Pill, Stat, toCsv, download } from './ui'
 import { LEAD_STATUSES } from '@/lib/schema'
+import { srcLabel, countryName } from './Analytics'
 
 export const STATUS_TONE = { new: 'orange', contacted: 'blue', 'demo booked': 'purple', enrolled: 'green', lost: 'gray' }
 const today = () => day(new Date())
@@ -32,6 +33,10 @@ function Detail({ lead, onSaved, onDeleted }) {
         <dt>Email</dt><dd>{lead.email || '—'}</dd>
         <dt>Country</dt><dd>{lead.country || '—'}</dd>
         <dt>Child age</dt><dd>{lead.childAge || '—'}</dd>
+        {lead.geo && <><dt>Detected</dt><dd>{countryName(lead.geo)} <small>(from visit, not typed)</small></dd></>}
+        {lead.src && <><dt>Found us via</dt><dd>{srcLabel(lead.src)}{lead.eng ? ` (${lead.eng})` : ''}{lead.ref ? ` · ${lead.ref}` : ''}</dd></>}
+        {lead.landing && <><dt>Arrived on</dt><dd>{lead.landing}</dd></>}
+        {lead.page && <><dt>Enquired on</dt><dd>{lead.page}</dd></>}
       </dl>
       <h4>Their message</h4>
       <p className="quote">{lead.message || <i>No message left.</i>}</p>
@@ -89,12 +94,12 @@ export default function Enquiries({ leads, reload }) {
         {!leads.length ? <Empty>No enquiries yet. They appear here when someone submits the form on your website.</Empty>
           : !rows.length ? <Empty>No enquiries match these filters.</Empty> : (
           <div className="tbl-wrap"><table className="tbl">
-            <thead><tr><th>Parent</th><th>Contact</th><th>Country</th><th>Child</th><th>Status</th><th>Follow-up</th><th>Received</th></tr></thead>
+            <thead><tr><th>Parent</th><th>Contact</th><th>Country</th><th>Source</th><th>Status</th><th>Follow-up</th><th>Received</th></tr></thead>
             <tbody>{rows.map(l => (
               <tr key={l.id} tabIndex={0} onClick={() => setOpen(l.id)} onKeyDown={e => e.key === 'Enter' && setOpen(l.id)} className={(l.status || 'new') === 'new' ? 'unread' : ''}>
                 <td><b>{l.name}</b>{l.message && <small>{l.message.slice(0, 60)}{l.message.length > 60 ? '…' : ''}</small>}</td>
                 <td>{l.phone || '—'}<small>{l.email}</small></td>
-                <td>{l.country || '—'}</td><td>{l.childAge || '—'}</td>
+                <td>{l.country || (l.geo ? countryName(l.geo) : '—')}</td><td>{l.src ? srcLabel(l.src) : '—'}{(l.page || l.landing) && <small>{l.page || l.landing}</small>}</td>
                 <td><Pill tone={STATUS_TONE[l.status || 'new']}>{l.status || 'new'}</Pill></td>
                 <td className={isOverdue(l) ? 'late' : ''}>{l.followUp ? fmt(l.followUp) : '—'}{isOverdue(l) && <small>overdue</small>}</td>
                 <td title={fmtTime(l.createdAt)}>{ago(l.createdAt)}</td>
