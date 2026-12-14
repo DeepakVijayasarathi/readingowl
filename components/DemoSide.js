@@ -3,10 +3,10 @@ import Reveal from '@/components/Reveal'
 
 const STEPS = [
   ['calendar', 'Choose a time', 'Pick a slot that suits your family and time zone.'],
-  ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'],
+  ['smile', 'Meet the teacher', 'Your child joins a live demo class.'],
   ['target', 'Get your level', 'We suggest the right starting level and class timings.'],
 ]
-const EXPECT = ['Free demo, no payment needed', 'One teacher, one child, live online', 'Works on phone, tablet or laptop', 'For children from 3.5 years']
+const EXPECT = ['Free demo, no payment needed', 'One-to-one or small groups of 2 to 4, live online', 'Works on phone, tablet or laptop', 'For children from 3.5 years']
 
 // Left column beside the booking form: steps, what to expect, and a help card. Sticky so it never leaves a gap.
 export default function DemoSide({ s, wa, heading }) {

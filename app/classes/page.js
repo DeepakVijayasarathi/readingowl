@@ -10,7 +10,7 @@ import CtaBand from '@/components/CtaBand'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Online Phonics Classes for Kids: 3 Levels',
-  description: 'Explore our three-level online phonics programme: Alphabet Adventure, Reading Rangers and Book Buddies. One-to-one live classes for children from 3.5 years.',
+  description: 'Explore our three-level online phonics programme: Alphabet Adventure, Reading Rangers and Book Buddies. Live online classes, one-to-one or in small groups, for children from 3.5 years.',
   alternates: { canonical: '/classes' },
 }
 

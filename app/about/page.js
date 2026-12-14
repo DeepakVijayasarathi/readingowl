@@ -10,7 +10,7 @@ import Icon from '@/components/Icon'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'About Our Online Phonics Programme',
-  description: 'Reading Owl is a structured, one-to-one online phonics programme that helps children read English independently, step by step.',
+  description: 'Reading Owl is a structured online phonics programme with one-to-one and small-group classes that helps children read English independently, step by step.',
   alternates: { canonical: '/about' },
 }
 
@@ -26,7 +26,7 @@ const VALUES = [
   ['Confidence and independence', 'Helping children confidently apply their skills on their own.', 'shield'],
 ]
 const OFFER = [
-  ['1:1 live online classes', 'monitor'], ['2-3 classes per week', 'calendar'], ['Personalised attention', 'smile'],
+  ['One-to-one or small-group classes (2 to 4 kids)', 'monitor'], ['2-3 classes per week', 'calendar'], ['Personalised attention', 'smile'],
   ['Digital worksheets', 'pencil'], ['Interactive games and activities', 'play'], ['Regular updates to parents', 'message'],
 ]
 

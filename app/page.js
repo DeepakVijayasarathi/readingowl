@@ -52,7 +52,7 @@ export default async function Home() {
         {LETTERS.map(([c, l, t, d, fs]) => <span key={c + l} className="letter" aria-hidden="true" style={{ left: l, top: t, animationDelay: d, fontSize: fs }}>{c}</span>)}
         <div className="hero-in">
           <div>
-            <span className="pill"><Icon name="owl" size={18} /> 1:1 Online Phonics. Learn Sounds. Read Words.</span>
+            <span className="pill"><Icon name="owl" size={18} /> Live Online Phonics. Learn Sounds. Read Words.</span>
             <h1>{head} <span className="grad">{tail}</span></h1>
             <p className="sub">{s.heroText}</p>
             <div className="row">
@@ -60,7 +60,7 @@ export default async function Home() {
               <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> <span><span className="hide-m">Enquire on </span>WhatsApp</span></a>
             </div>
             <div className="glass-stats">
-              <div><Icon name="monitor" size={22} /><b>1:1 classes</b><span>Live, from 3.5 years</span></div>
+              <div><Icon name="monitor" size={22} /><b>Live classes</b><span>1:1 or small group</span></div>
               <div><Icon name="target" size={22} /><b>3 levels</b><span>105 structured classes</span></div>
               <div><Icon name="globe" size={22} /><b>6 countries</b><span>One global classroom</span></div>
             </div>
@@ -79,7 +79,7 @@ export default async function Home() {
       </div>
 
       <div className="trust" aria-label="Why families choose Reading Owl">
-        {[['users', '1:1 live classes', 'One teacher, one child'], ['target', '3 structured levels', '105 classes in total'], ['smile', 'From 3.5 years', 'Gentle, playful start'], ['calendar', 'Free demo class', 'No payment needed']].map(([ic, t, d]) => (
+        {[['users', 'Live online classes', 'One-to-one or small group'], ['target', '3 structured levels', '105 classes in total'], ['smile', 'From 3.5 years', 'Gentle, playful start'], ['calendar', 'Free demo class', 'No payment needed']].map(([ic, t, d]) => (
           <div key={t} className="trust-i"><Icon name={ic} size={22} /><span><b>{t}</b><small>{d}</small></span></div>
         ))}
       </div>
@@ -129,7 +129,7 @@ export default async function Home() {
 
       <section id="book-demo" className="sec">
         <div className="wrap">
-          <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a one-to-one demo</h2>
+          <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a live demo class</h2>
             <p className="lead">Choose a time that suits your family. Your child joins a live demo class and we suggest the right starting level.</p></Reveal>
           <div className="book-grid">
             <DemoSide s={s} wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} />
@@ -144,7 +144,7 @@ export default async function Home() {
             <p className="lead">Every child&apos;s journey unfolds one joyful step at a time—with patient, personal guidance in every class.</p></Reveal>
           <div className="flow">
             {[
-              ['speaker', 'Discover every sound', 'Your child learns to recognise letters and say their sounds through playful, one-to-one activities.'],
+              ['speaker', 'Discover every sound', 'Your child learns to recognise letters and say their sounds through playful, interactive activities.'],
               ['sparkles', 'Blend sounds into words', 'With gentle practice, separate sounds begin to click together into words, sentences and little stories.'],
               ['book', 'Read with confidence', 'Your child grows into a happy, independent reader—ready to explore books and express bright ideas.'],
             ].map(([ic, t, d], i) => (
@@ -173,12 +173,12 @@ export default async function Home() {
 
       <section className="sec">
         <div className="wrap band rev">
-          <Reveal><img className="feature-img live-class-img" src="/images/live-online-class-realtime.webp" alt="Teacher and child enjoying a real-time one-to-one online phonics class" loading="lazy" /></Reveal>
+          <Reveal><img className="feature-img live-class-img" src="/images/live-online-class-realtime.webp" alt="Teacher and child enjoying a real-time online phonics class" loading="lazy" /></Reveal>
           <Reveal delay={120}>
             <span className="eyebrow">What we offer</span>
-            <h2 className="t">One teacher. One child. Full attention.</h2>
+            <h2 className="t">Personal attention in every class</h2>
             <ul>
-              <li>One-to-one (1:1) live online classes, two to three per week</li><li>Your child gets the teacher&apos;s full, personalised attention</li><li>Digital worksheets</li>
+              <li>Live online classes, one-to-one or in small groups of 2 to 4 children, two to three per week</li><li>Your child gets the teacher&apos;s focused attention</li><li>Digital worksheets</li>
               <li>Interactive games and activities</li><li>Regular updates to parents</li>
             </ul>
           </Reveal>
@@ -190,8 +190,8 @@ export default async function Home() {
           <Reveal><img className="feature-img teacher-home" src="/images/teacher-portrait-v2.webp" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards and books" loading="lazy" /></Reveal>
           <Reveal delay={120}>
             <span className="eyebrow">Your child&apos;s teacher</span>
-            <h2 className="t">Patient, personal, one child at a time</h2>
-            <p className="ab-p">Every class is one teacher with one child, so lessons move at your child&apos;s pace and no one gets left behind.</p>
+            <h2 className="t">Patient, personal, at your child&apos;s pace</h2>
+            <p className="ab-p">Classes are one-to-one or in small groups of 2 to 4 children, so lessons move at your child&apos;s pace and no one gets left behind.</p>
             <ul>
               <li>Structured phonics curriculum, built step by step</li>
               <li>Regular practice and revision</li>
@@ -220,7 +220,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <div className="shots" style={{ marginTop: 20, marginBottom: 20 }}>
-            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live one-to-one phonics class with the teacher showing a letter card and the child learning" width="1448" height="1086" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
+            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live online phonics class with the teacher showing a letter card and the child learning" width="1448" height="1086" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
             <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.webp" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1448" height="1086" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
           </div>
           <div className="feat">
@@ -292,8 +292,8 @@ export default async function Home() {
           <Reveal><span className="eyebrow">Why Reading Owl</span><h2 className="t">Why parents choose us</h2></Reveal>
           <div className="bento" style={{ marginTop: 40 }}>
             <div className="bx w2 hl"><div className="ico"><Icon name="target" size={30} /></div><h3>Structured phonics curriculum</h3><p>Children learn how letters and sounds work together, so they can decode unfamiliar words instead of memorising them.</p></div>
-            <div className="bx"><div className="ico"><Icon name="monitor" size={30} /></div><h3>1:1 live classes</h3><p>Every class is one teacher with one child, 2-3 times a week.</p></div>
-            <div className="bx"><div className="ico"><Icon name="smile" size={30} /></div><h3>Paced to your child</h3><p>Because it is one-to-one, lessons follow your child&apos;s progress, with regular parent updates.</p></div>
+            <div className="bx"><div className="ico"><Icon name="monitor" size={30} /></div><h3>1:1 or small groups</h3><p>One-to-one, or small groups of 2 to 4 children, 2-3 times a week.</p></div>
+            <div className="bx"><div className="ico"><Icon name="smile" size={30} /></div><h3>Paced to your child</h3><p>Because classes are small, lessons follow your child&apos;s progress, with regular parent updates.</p></div>
             <div className="bx w2"><div className="ico"><Icon name="globe" size={30} /></div><h3>Global classroom</h3><p>Families across six regions learn with us.</p></div>
             <div className="bx w2"><div className="ico"><Icon name="trend" size={30} /></div><h3>Practice and revision</h3><p>Regular practice with a focus on reading and spelling skills, one step at a time.</p></div>
           </div>

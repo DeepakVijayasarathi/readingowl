@@ -10,8 +10,8 @@ import CtaBand from '@/components/CtaBand'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Courses and Fees | One-to-One Online Phonics',
-  description: 'Plans and fees for Reading Owl one-to-one live online phonics classes, shown in your local currency.',
+  title: 'Courses and Fees | Live Online Phonics',
+  description: 'Plans and fees for Reading Owl live online phonics classes (one-to-one or small group), shown in your local currency.',
   alternates: { canonical: '/plans' },
 }
 
@@ -26,7 +26,7 @@ export default async function Plans() {
       <div className="page-hero">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Courses</nav>
         <h1>Courses <span className="grad">and fees</span></h1>
-        <p>One-to-one live online phonics. Choose your country to see prices in your currency.</p>
+        <p>Live online phonics, one-to-one or in small groups. Choose your country to see prices in your currency.</p>
       </div>
       <section className="sec">
         <div className="wrap">

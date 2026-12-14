@@ -10,8 +10,8 @@
   {
     "id": "f2",
     "createdAt": "2026-12-14T00:00:01.000Z",
-    "question": "Are the classes one-to-one?",
-    "answer": "Yes. Classes are live, online and one-to-one (1:1), so your child gets the teacher's full attention. We offer 2-3 classes per week and follow your child's pace.",
+    "question": "Are the classes one-to-one or in a group?",
+    "answer": "We offer both. Classes are live and online, one-to-one or in small groups of 2 to 4 children. We plan 2-3 classes per week and follow your child's pace.",
     "order": 2,
     "published": true
   },
@@ -50,8 +50,8 @@
   {
     "id": "f7",
     "createdAt": "2026-12-14T01:00:00.000Z",
-    "question": "My child is shy. Will 1:1 classes help?",
-    "answer": "Yes. Because each class is one teacher with one child, your child is not competing with a group, and lessons follow their pace with gentle, encouraging practice.",
+    "question": "My child is shy. Will small classes help?",
+    "answer": "Yes. With one-to-one or a small group of 2 to 4 children, your child is never lost in a crowd, and lessons follow their pace with gentle, encouraging practice.",
     "order": 7,
     "published": true
   },

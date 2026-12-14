@@ -93,7 +93,7 @@ export default function PlansView({ plans, rates, markets, initial, demo }) {
                 <div className="pl-price"><b>{m.cur !== 'INR' && rates[m.cur] ? '≈ ' : ''}{price}</b>{per && <small> / {per === 'monthly' ? 'month' : per}</small>}</div>
               )}
               <ul>
-                {p.sessionsIncluded > 0 && <li><Icon name="check" size={16} /> {p.sessionsIncluded} one-to-one live classes</li>}
+                {p.sessionsIncluded > 0 && <li><Icon name="check" size={16} /> {p.sessionsIncluded} live classes</li>}
                 {p.billingType && <li><Icon name="check" size={16} /> {p.billingType === 'Subscription' ? 'Monthly subscription' : p.billingType}</li>}
                 <li><Icon name="check" size={16} /> Online, from phone, tablet or laptop</li>
               </ul>
