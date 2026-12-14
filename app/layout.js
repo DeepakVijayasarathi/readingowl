@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import { getSettings } from '@/lib/db'
 import Script from 'next/script'
 import Track from '@/components/Track'
+import Gtm from '@/components/Gtm'
 import { SITE_URL } from '@/lib/format'
 
 const head = localFont({ src: [
@@ -37,6 +38,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
+        <Gtm />
         {children}
         <Track />
         {ga && <>
