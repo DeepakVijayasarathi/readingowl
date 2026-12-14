@@ -860,3 +860,14 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .reel-play:has(.reel-thumb)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55))}
 .reel-play:has(.reel-thumb) .play,.reel-play:has(.reel-thumb) small{position:relative;z-index:1}
 .reel-play:has(.reel-thumb) small{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+
+/* tighter vertical rhythm: no double gaps between neighbouring sections */
+.sec{padding-top:78px;padding-bottom:78px}
+.sec.alt+.sec.alt{padding-top:6px}
+.sec.dark+.sec.dark{padding-top:6px}
+@media(max-width:700px){.sec{padding-top:52px;padding-bottom:52px}.sec.alt+.sec.alt{padding-top:4px}}
+
+/* reels: stop the card shadow being clipped into a grey band */
+.reels-track{padding:12px 10px 46px;margin-bottom:-24px}
+.reels-roll .reel{box-shadow:0 14px 26px -16px rgba(31,42,68,.4)}
+.reels-roll .reels-nav{position:relative;z-index:1}
