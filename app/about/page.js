@@ -18,6 +18,13 @@ const APPROACH = [
   ['Learn letter sounds', 'speaker'], ['Blend and segment words', 'sparkles'], ['Read and spell words', 'pencil'],
   ['Understand spelling rules and patterns', 'target'], ['Read sentences, paragraphs and stories', 'book'], ['Build fluency and independence', 'trend'],
 ]
+const VALUES = [
+  ['Quality education', 'Structured and meaningful phonics instruction.', 'book'],
+  ['Individual attention', 'Every child learns differently, so every lesson is personal.', 'smile'],
+  ['Consistent progress', 'Building skills step by step.', 'trend'],
+  ['Parent partnership', 'Parents stay informed and involved in their child\'s learning journey.', 'users'],
+  ['Confidence and independence', 'Helping children confidently apply their skills on their own.', 'shield'],
+]
 const OFFER = [
   ['1:1 live online classes', 'monitor'], ['2-3 classes per week', 'calendar'], ['Personalised attention', 'smile'],
   ['Digital worksheets', 'pencil'], ['Interactive games and activities', 'play'], ['Regular updates to parents', 'message'],
@@ -41,6 +48,7 @@ export default async function About() {
             <h2 className="t">Understanding sounds, not memorising words</h2>
             <p className="ab-p">Reading Owl was started with the aim of helping children develop strong reading skills through phonics. We believe children should understand how words are formed and how sounds work, instead of depending only on memorisation.</p>
             <p className="ab-p">Our programme introduces concepts step by step. Children begin with letter sounds, move on to blending and word reading, and gradually learn spelling patterns and independent reading. Lessons are interactive, engaging and easy to follow.</p>
+            <p className="ab-p">Over the years, we have worked with children from different learning backgrounds and seen many make wonderful progress. Children who once struggled with words now read sentences, stories and books with much greater confidence. Our focus is not just teaching children to read, but making sure they understand what they read and can read independently.</p>
           </Reveal>
           <Reveal delay={120}><img className="feature-img" src="/images/teacher-portrait-v2.webp" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards" /></Reveal>
         </div>
@@ -48,13 +56,22 @@ export default async function About() {
 
       <section className="sec dark">
         <div className="wrap">
-          <Reveal>
-            <div className="mission">
-              <span className="mission-ic"><Icon name="target" size={32} /></span>
-              <div><span className="eyebrow" style={{ margin: '0 0 8px', color: 'var(--y)' }}>Our mission</span>
-                <p>To help children become confident and independent readers through structured, effective and engaging phonics instruction.</p></div>
-            </div>
-          </Reveal>
+          <div className="mv">
+            <Reveal>
+              <div className="mission">
+                <span className="mission-ic"><Icon name="target" size={32} /></span>
+                <div><span className="eyebrow" style={{ margin: '0 0 8px', color: 'var(--y)' }}>Our mission</span>
+                  <p>To make learning to read simple, structured and enjoyable. We give every child a strong foundation through systematic phonics, individual attention and consistent practice, so they understand the sounds behind words and become confident readers.</p></div>
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="mission">
+                <span className="mission-ic"><Icon name="sparkles" size={32} /></span>
+                <div><span className="eyebrow" style={{ margin: '0 0 8px', color: 'var(--y)' }}>Our vision</span>
+                  <p>To help more children discover the joy of reading and develop a lifelong love for books and learning, with the confidence to read independently.</p></div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -66,6 +83,19 @@ export default async function About() {
             {APPROACH.map(([t, ic], i) => (
               <Reveal key={t} delay={i * 70}>
                 <div className={`ab-step c${i % 6}`}><span className="ab-no">{i + 1}</span><span className="ico"><Icon name={ic} size={26} /></span><h3>{t}</h3></div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <Reveal><span className="eyebrow">Our core values</span><h2 className="t">What we stand for</h2></Reveal>
+          <div className="ab-values">
+            {VALUES.map(([t, d, ic], i) => (
+              <Reveal key={t} delay={i * 70}>
+                <div className={`ab-step c${i % 6}`}><span className="ico"><Icon name={ic} size={26} /></span><h3>{t}</h3><p>{d}</p></div>
               </Reveal>
             ))}
           </div>
