@@ -29,6 +29,7 @@ export default function Footer({ s, programs = [] }) {
           {s.instagram && <a className="fl" href={s.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> Instagram</a>}
           {s.facebook && <a href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>}
           {s.youtube && <a href={s.youtube} target="_blank" rel="noreferrer">YouTube</a>}
+          <a className="fl" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={17} /> Student login</a>
           <Link className="fl" href="/blog"><Icon name="file" size={17} /> Blog</Link>
           <Link className="fl" href="/phonics-glossary"><Icon name="book" size={17} /> Phonics glossary</Link>
         </div>

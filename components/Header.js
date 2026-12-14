@@ -6,6 +6,8 @@ import Icon from '@/components/Icon'
 
 const LINKS = [['/', 'Home'], ['/classes', 'Classes'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']]
 
+const LOGIN = 'https://meettomanage.cloud/login'
+
 export default function Header({ wa, cta }) {
   const [open, setOpen] = useState(false)
   const path = usePathname()
@@ -25,6 +27,7 @@ export default function Header({ wa, cta }) {
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'x' : 'menu'} size={26} /></button>
         <nav aria-label="Main" className={open ? 'open' : ''}>
           {LINKS.map(([h, t]) => <Link key={h} href={h} className={act(h) ? 'act' : ''} onClick={() => setOpen(false)}>{t}</Link>)}
+          <a className="login-link" href={LOGIN} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><Icon name="user" size={17} /> <span className="ll-long">Student login</span><span className="ll-short">Login</span></a>
           <a className="btn small" href={wa}>{cta}</a>
         </nav>
       </div>

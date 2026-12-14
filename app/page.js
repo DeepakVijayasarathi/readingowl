@@ -251,7 +251,7 @@ export default async function Home() {
               <li>Assignments, learning resources and online fee payment</li>
               <li>Instant help with doubts between classes</li>
             </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></div>
+            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a><a className="btn ghost" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={19} /> Student login</a></div>
             <PoweredBy />
           </Reveal>
           <Reveal delay={120}>

@@ -920,3 +920,12 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .rv-more{align-self:flex-start;border:0;background:none;padding:0 0 4px;color:var(--a,#e8590c);font-weight:700;font-size:.9rem;cursor:pointer;margin-bottom:6px}
 .rv-more:hover{text-decoration:underline}
 @media(max-width:700px){.rv-slide{flex-basis:84vw;max-width:360px}.rv-track{-webkit-mask-image:none;mask-image:none}}
+
+/* student portal login */
+.hdr nav a.login-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;color:var(--navy);border:1.5px solid var(--bd);background:#fff;transition:border-color .2s,color .2s}
+.hdr nav a.login-link:hover{border-color:var(--o2);color:var(--o2)}
+@media(max-width:900px){.hdr nav a.login-link{justify-content:center;padding:12px 14px}}
+@media(max-width:1060px) and (min-width:901px){.hdr nav a.login-link{padding:8px 10px}}
+.hdr nav a.login-link,.hdr nav .btn.small{white-space:nowrap}
+.ll-short{display:none}
+@media(min-width:901px) and (max-width:1120px){.ll-long{display:none}.ll-short{display:inline}}
