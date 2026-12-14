@@ -26,7 +26,7 @@ export function Field({ f, value, onChange, hint }) {
       <label htmlFor={id}>{f.l}{f.req && ' *'}</label>
       {f.t === 'textarea' ? <textarea id={id} rows={f.big ? 16 : 4} value={value ?? ''} onChange={e => onChange(e.target.value)} />
         : f.t === 'select' ? <select id={id} value={value ?? ''} onChange={e => onChange(e.target.value)}>{f.opts.map(o => <option key={o}>{o}</option>)}</select>
-        : <input id={id} type={f.t === 'number' ? 'number' : f.t === 'date' ? 'date' : 'text'} placeholder={f.ph || ''} value={value ?? ''} onChange={e => onChange(e.target.value)} />}
+        : <input id={id} type={f.t === 'number' ? 'number' : f.t === 'date' ? 'date' : f.t === 'datetime-local' ? 'datetime-local' : f.t === 'url' ? 'url' : 'text'} placeholder={f.ph || ''} value={value ?? ''} onChange={e => onChange(e.target.value)} />}
       {hint}
     </div>
   )

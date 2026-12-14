@@ -9,7 +9,7 @@ import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'About Reading Owl | Structured Phonics for Kids',
+  title: 'About Our Online Phonics Programme',
   description: 'Reading Owl is a structured, one-to-one online phonics programme that helps children read English independently, step by step.',
   alternates: { canonical: '/about' },
 }

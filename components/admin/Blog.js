@@ -25,7 +25,7 @@ export function Meter({ value, min, max, label }) {
 }
 
 function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
-  const [p, setP] = useState(initial)
+  const [p, setP] = useState(() => ({ ...initial, scheduledAt: initial.scheduledAt ? new Date(initial.scheduledAt).toISOString().slice(0, 16) : '' }))
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const ta = useRef(null)
@@ -48,6 +48,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
     try {
       const { id, createdAt, updatedAt, ...data } = p
       data.published = publish ?? p.published
+      data.scheduledAt = data.scheduledAt ? new Date(data.scheduledAt).toISOString() : ''
       data.slug = slug
       if (id) await api(`/api/admin/posts/${id}`, 'PUT', data); else await api('/api/admin/posts', 'POST', data)
       onSaved(); onClose()
@@ -63,7 +64,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
         <div className="row">
           {msg && <span className="err">{msg}</span>}
           <button className="btn small ghost" disabled={busy} onClick={() => save(false)}>Save as draft</button>
-          <button className="btn small" disabled={busy} onClick={() => save(true)}>{p.published ? 'Update' : 'Publish'}</button>
+          <button className="btn small" disabled={busy} onClick={() => save(true)}>{p.scheduledAt && new Date(p.scheduledAt) > new Date() ? 'Schedule post' : p.published ? 'Update' : 'Publish now'}</button>
         </div>
       </div>
       <div className="editor-grid">
@@ -71,6 +72,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
           <Field f={F.title} value={p.title} onChange={v => set('title', v)} />
           <Field f={F.slug} value={p.slug} onChange={v => set('slug', v)} hint={<small className="hint">URL: /blog/{slug}</small>} />
           <div className="two"><Field f={F.category} value={p.category} onChange={v => set('category', v)} /><Field f={F.date} value={p.date} onChange={v => set('date', v)} /></div>
+          <Field f={F.scheduledAt} value={p.scheduledAt} onChange={v => set('scheduledAt', v)} hint={<small className="hint">Leave empty to publish immediately. The time uses your local timezone.</small>} />
           <Field f={F.coverImage} value={p.coverImage} onChange={v => set('coverImage', v)} />
           <Field f={F.excerpt} value={p.excerpt} onChange={v => set('excerpt', v)} />
           <div className="fld">
@@ -83,6 +85,7 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
             </div>
             <textarea id="f_content" ref={ta} rows={22} value={p.content || ''} onChange={e => set('content', e.target.value)} />
           </div>
+          <Field f={F.contentAppendix} value={p.contentAppendix} onChange={v => set('contentAppendix', v)} hint={<small className="hint">Use ## sections and ### questions. Questions ending in ? automatically receive FAQ schema.</small>} />
         </div>
         <aside className="seo-panel">
           <Card title="SEO analysis" action={<Ring value={result.score} />}>
@@ -115,7 +118,8 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics, pres
   const suffix = ` | ${settings.businessName}`
   const scored = useMemo(() => posts.map(p => ({ ...p, _s: scorePost(p, suffix) })), [posts, suffix])
   const cats = useMemo(() => [...new Set(posts.map(p => p.category).filter(Boolean))].sort(), [posts])
-  const pub = posts.filter(p => p.published).length
+  const scheduled = posts.filter(p => p.published && p.scheduledAt && new Date(p.scheduledAt) > new Date()).length
+  const pub = posts.filter(p => p.published).length - scheduled
   const avg = scored.length ? Math.round(scored.reduce((a, p) => a + p._s.score, 0) / scored.length) : 0
   const weak = scored.filter(p => p._s.score < 55).length
   const totalWords = scored.reduce((a, p) => a + p._s.wc, 0)
@@ -126,7 +130,7 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics, pres
   }, [scored, q, status, cat, sort])
 
   useEffect(() => { if (preset) { setEditing({ ...blank(), ...preset }); clearPreset() } }) // eslint-disable-line
-  const blank = () => ({ title: '', slug: '', category: 'Phonics Tips', date: new Date().toISOString().slice(0, 10), coverImage: '', excerpt: '', content: '', seoTitle: '', seoDescription: '', focusKeyword: '', canonical: '', noindex: false, published: false })
+  const blank = () => ({ title: '', slug: '', category: 'Phonics Tips', date: new Date().toISOString().slice(0, 10), scheduledAt: '', coverImage: '', excerpt: '', content: '', contentAppendix: '', seoTitle: '', seoDescription: '', focusKeyword: '', canonical: '', noindex: false, published: false })
   async function del(p) { if (confirm(`Delete "${p.title}"? This cannot be undone.`)) { await api(`/api/admin/posts/${p.id}`, 'DELETE'); reload() } }
   async function toggle(p) { const { id, createdAt, updatedAt, _s, ...d } = p; await api(`/api/admin/posts/${id}`, 'PUT', { ...d, published: !p.published }); reload() }
 
@@ -136,7 +140,7 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics, pres
       <div className="adm-bar"><div /><button className="btn small" onClick={() => setEditing(blank())}>+ New post</button></div>
       <div className="stats">
         <Stat label="Total posts" value={posts.length} sub={`${totalWords.toLocaleString()} words written`} />
-        <Stat label="Published" value={pub} sub={`${posts.length - pub} draft${posts.length - pub === 1 ? '' : 's'}`} />
+        <Stat label="Published" value={pub} sub={`${scheduled} scheduled · ${posts.length - pub - scheduled} drafts`} />
         <Stat label="Average SEO score" value={avg} tone={grade(avg) === 'good' ? '' : 'hot'} sub="out of 100" />
         <Stat label="Need SEO work" value={weak} tone={weak ? 'hot' : ''} sub="score under 55" />
       </div>
@@ -153,7 +157,7 @@ export default function Blog({ posts, settings, siteUrl, reload, analytics, pres
             <tbody>{rows.map(p => (
               <tr key={p.id}>
                 <td><button className="link-btn" onClick={() => setEditing({ ...blank(), ...p })}><b>{p.title}</b></button><small>/blog/{p.slug} · {p.category}</small></td>
-                <td><Pill tone={p.published ? 'green' : 'gray'}>{p.published ? 'published' : 'draft'}</Pill>{p.noindex && <Pill tone="amber">noindex</Pill>}</td>
+                <td><Pill tone={p.published ? (p.scheduledAt && new Date(p.scheduledAt) > new Date() ? 'amber' : 'green') : 'gray'}>{p.published ? (p.scheduledAt && new Date(p.scheduledAt) > new Date() ? 'scheduled' : 'published') : 'draft'}</Pill>{p.noindex && <Pill tone="amber">noindex</Pill>}</td>
                 <td>{p._s.wc}</td>
                 <td>{analytics ? (views[`/blog/${p.slug}`] || 0) : '—'}</td>
                 <td><Pill tone={TONE[grade(p._s.score)]}>{p._s.score}</Pill></td>

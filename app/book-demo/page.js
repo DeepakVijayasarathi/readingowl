@@ -9,7 +9,7 @@ import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Book a Demo Class: One-to-One Online Phonics',
+  title: 'Book a One-to-One Phonics Demo',
   description: 'Book a demo class for your child. Meet the teacher in a one-to-one live online phonics lesson and get a starting level recommendation.',
   alternates: { canonical: '/book-demo' },
 }

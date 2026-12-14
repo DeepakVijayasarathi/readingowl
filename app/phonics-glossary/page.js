@@ -7,7 +7,7 @@ import CtaBand from '@/components/CtaBand'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Phonics Glossary: Simple Definitions for Parents',
+  title: 'Phonics Glossary for Parents',
   description: 'Plain-English definitions of common phonics terms: phoneme, grapheme, blending, segmenting, digraph, consonant blend, tricky words, magic e and more.',
   alternates: { canonical: '/phonics-glossary' },
 }

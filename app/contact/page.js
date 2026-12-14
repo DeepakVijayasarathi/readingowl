@@ -8,7 +8,7 @@ import EnquiryForm from '@/components/EnquiryForm'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Contact Us',
+  title: 'Contact Our Phonics Teachers',
   description: 'Contact The Reading Owl by WhatsApp, phone, email or our contact form to ask about our online phonics classes.',
   alternates: { canonical: '/contact' },
 }
