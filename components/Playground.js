@@ -76,7 +76,7 @@ export default function Playground() {
       {finished ? <div className="game-finish"><span className="finish-star"><Icon name="star" size={44} /></span><h3>Fantastic reading!</h3><p>You scored <b>{score} out of {ROUNDS.length}</b>. You are becoming a brilliant word builder.</p><button className="btn" onClick={restart}>Play again</button></div> :
       <div className="game-stage">
         <span className="game-kicker">Letter–sound mapping</span><h3>Which letter completes the word?</h3>
-        <div className="game-picture"><img src={`/images/phonics/${item.image}.png`} alt={item.word} /><strong>{item.clue}</strong></div>
+        <div className="game-picture"><img src={`/images/phonics/${item.image}.webp`} alt={item.word} /><strong>{item.clue}</strong></div>
         <button className="listen-btn" onClick={() => speak(item.word)}><Icon name="speaker" size={18} /> Listen</button>
         <div className="answer-grid">{item.options.map(letter => { const state = answer ? letter === correct ? 'correct' : letter === answer ? 'wrong' : 'muted' : ''; return <button key={letter} className={state} onClick={() => choose(letter)}>{letter}</button> })}</div>
         <div className={`game-feedback ${answer === correct ? 'good' : answer ? 'bad' : ''}`} aria-live="polite">{answer === correct ? `Great! ${correct} makes ${item.word}.` : answer ? `Almost! Listen and look again—the answer is ${correct}.` : 'Choose one letter to complete the word.'}</div>

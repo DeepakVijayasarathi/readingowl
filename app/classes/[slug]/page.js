@@ -23,8 +23,10 @@ export default async function Program({ params }) {
   const others = all.filter(x => x.id !== p.id)
   const course = {
     '@context': 'https://schema.org', '@type': 'Course', name: p.name, description: p.seoDescription || p.description,
-    url: `${SITE_URL}/classes/${p.slug}`, provider: { '@type': 'Organization', name: s.businessName, sameAs: SITE_URL },
-    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
+    url: `${SITE_URL}/classes/${p.slug}`, provider: { '@type': 'EducationalOrganization', name: s.businessName, url: SITE_URL },
+    inLanguage: 'en', educationalLevel: 'Beginner', teaches: 'Phonics, reading and spelling',
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 3.5 },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', instructor: { '@type': 'Organization', name: s.businessName } },
   }
   const toc = headings(p.details)
   return (
@@ -35,11 +37,11 @@ export default async function Program({ params }) {
         <h1><Icon name={p.icon} size={38} className="h1i" /> {p.name}</h1>
         <p>{p.description}</p>
         <div className="row" style={{ justifyContent: 'center', marginTop: 24 }}>
-          <a className="btn wa" href={waLink(s, `Hi Reading Owl! I'd like to know more about the ${p.name}.`)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> Enquire about this class</a>
+          <a className="btn" href="/book-demo"><Icon name="calendar" size={19} /> Book a demo</a>
         </div>
       </div>
       <div className="article-wrap">
-        <article className="prose"><div style={{ marginBottom: 28 }}><img className="feature-img banner" src={`/images/${p.slug}-realistic.png`} alt={`${p.name} phonics class`} /></div><Content text={p.details || p.description} /></article>
+        <article className="prose"><div style={{ marginBottom: 28 }}><img className="feature-img banner" src={`/images/${p.slug}-realistic.webp`} alt={`${p.name} phonics class`} /></div><Content text={p.details || p.description} /></article>
         <aside className="side">
           {toc.length > 1 && <div className="toc"><h4>On this page</h4>{toc.map(t => <a key={t.id} href={`#${t.id}`}>{t.title}</a>)}</div>}
           <div className="sidecta"><h4>Have questions?</h4><p>We are happy to help you choose the right class.</p><a className="btn small wa" href={waLink(s)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a></div>
@@ -50,7 +52,7 @@ export default async function Program({ params }) {
           {others.map(o => <article className="card" key={o.id}><div className="ico"><Icon name={o.icon} size={30} /></div><h3>{o.name}</h3><p>{o.description}</p><Link className="link" href={`/classes/${o.slug}`}>Learn more <Icon name="arrow" size={16} /></Link></article>)}
         </div></div></section>
       )}
-      <CtaBand demo={demoLink(s)} wa={waLink(s)} cta={s.ctaText} />
+      <CtaBand demo="/book-demo" wa={waLink(s)} cta={s.ctaText} />
     </Shell>
   )
 }

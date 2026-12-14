@@ -3,11 +3,12 @@ import Icon from '@/components/Icon'
 import Flag from '@/components/Flag'
 import WorldMap from '@/components/WorldMap'
 import { getSettings, list } from '@/lib/db'
-import { demoLink, reelEmbed, waLink, fmtDate, SITE_URL } from '@/lib/format'
+import { reelEmbed, waLink, fmtDate, SITE_URL } from '@/lib/format'
 import { LOCATIONS } from '@/lib/locations'
 import { JsonLd, orgLd, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import PoweredBy from '@/components/PoweredBy'
+import DemoEmbed from '@/components/DemoEmbed'
 import LevelQuiz from '@/components/LevelQuiz'
 import Reveal from '@/components/Reveal'
 import Reels from '@/components/Reels'
@@ -34,7 +35,7 @@ export default async function Home() {
   ])
   const reels = reelsRaw.map(r => ({ ...r, embed: reelEmbed(r.url) })).filter(r => r.embed)
   const wa = waLink(s)
-  const demo = demoLink(s)
+  const demo = '#book-demo'
   const marquee = [...LOCATIONS, ...LOCATIONS]
   const words = s.heroTitle.split(' ')
   const head = words.slice(0, -2).join(' ')
@@ -53,7 +54,7 @@ export default async function Home() {
             <h1>{head} <span className="grad">{tail}</span></h1>
             <p className="sub">{s.heroText}</p>
             <div className="row">
-              <a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a>
+              <a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a>
               <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> <span><span className="hide-m">Enquire on </span>WhatsApp</span></a>
             </div>
             <div className="glass-stats">
@@ -63,7 +64,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="hero-art">
-            <img className="hero-owl" src="/logo/reading-owl-orange.png" alt="The Reading Owl – an owl with glasses reading a book" width="380" height="324" fetchPriority="high" />
+            <img className="hero-owl" src="/logo/reading-owl-orange.webp" alt="The Reading Owl – an owl with glasses reading a book" width="380" height="324" fetchPriority="high" />
             <span className="badge-float bf1"><Icon name="book" size={18} /> Sounds to Words</span>
             <span className="badge-float bf2"><Icon name="smile" size={18} /> Happy readers</span>
           </div>
@@ -83,7 +84,7 @@ export default async function Home() {
             {programs.map((p, i) => (
               <Reveal key={p.id} delay={i * 100}>
                 <article className="card" style={{ height: '100%' }}>
-                  <img className="feature-img sm" src={`/images/${p.slug}-realistic.png`} alt={`${p.name} phonics programme`} loading="lazy" />
+                  <img className="feature-img sm" src={`/images/${p.slug}-realistic.webp`} alt={`${p.name} phonics programme`} loading="lazy" />
                   <div className="ico"><Icon name={p.icon} size={30} /></div>
                   <h3>{p.name}</h3>
                   {p.age && <span className="tag">Ages {p.age}</span>}
@@ -93,7 +94,7 @@ export default async function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a></p>
+          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></p>
         </div>
       </section>
 
@@ -102,12 +103,21 @@ export default async function Home() {
           <Reveal><span className="eyebrow">Find your level</span><h2 className="t">Not sure where your child should start?</h2>
             <p className="lead">Answer one quick question and we will suggest a starting level.</p></Reveal>
           <Reveal delay={100}><LevelQuiz waBase={`https://wa.me/${s.whatsapp}`} /></Reveal>
-          <div className="demo-steps">
-            {[['message', 'Message us', 'Tell us your child\'s age and where they are with reading.'], ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'], ['target', 'Get your level', 'We suggest the right starting level and class timings for your family.']].map(([ic, t, d], i) => (
-              <Reveal key={t} delay={i * 90}><div className={`demo-step c${i}`}><span className="ico"><Icon name={ic} size={24} /></span><div><b>{t}</b><p>{d}</p></div></div></Reveal>
-            ))}
+        </div>
+      </section>
+
+      <section id="book-demo" className="sec">
+        <div className="wrap">
+          <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a one-to-one demo</h2>
+            <p className="lead">Choose a time that suits your family. Your child joins a live demo class and we suggest the right starting level.</p></Reveal>
+          <div className="book-grid">
+            <div className="book-side">
+              {[['calendar', 'Choose a time', 'Pick a slot that suits your family and time zone.'], ['smile', 'Meet the teacher', 'Your child joins a one-to-one live demo class.'], ['target', 'Get your level', 'We suggest the right starting level and class timings.']].map(([ic, t, d], i) => (
+                <Reveal key={t} delay={i * 90}><div className={`demo-step c${i}`}><span className="ico"><Icon name={ic} size={24} /></span><div><b>{t}</b><p>{d}</p></div></div></Reveal>
+              ))}
+            </div>
+            <Reveal delay={120}><DemoEmbed wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} /></Reveal>
           </div>
-          <p className="center" style={{ marginTop: 28 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a></p>
         </div>
       </section>
 
@@ -124,7 +134,7 @@ export default async function Home() {
               <Reveal key={t} delay={i * 140} className="flow-item">
                 <div className="flow-card">
                   <div className="growth-image" aria-hidden="true">
-                    <img src="/images/reading-growth-story-realistic.png" alt="" loading="lazy" />
+                    <img src="/images/reading-growth-story-realistic.webp" alt="" loading="lazy" />
                     <span className="flow-no">Step 0{i + 1}</span>
                   </div>
                   <div className="flow-body">
@@ -138,15 +148,15 @@ export default async function Home() {
           </div>
           <div className="story-finish"><Icon name="star" size={18} /> The happy ending: a confident, independent reader</div>
           <div className="flow-cta">
-            <a className="btn" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> Start your child&apos;s story</a>
-            <span>or <a href="#contact">tell us about your child</a></span>
+            <a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a>
+            <span>or <a href="#contact">send us a message</a></span>
           </div>
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap band rev">
-          <Reveal><img className="feature-img live-class-img" src="/images/live-online-class-realtime.png" alt="Teacher and child enjoying a real-time one-to-one online phonics class" loading="lazy" /></Reveal>
+          <Reveal><img className="feature-img live-class-img" src="/images/live-online-class-realtime.webp" alt="Teacher and child enjoying a real-time one-to-one online phonics class" loading="lazy" /></Reveal>
           <Reveal delay={120}>
             <span className="eyebrow">What we offer</span>
             <h2 className="t">One teacher. One child. Full attention.</h2>
@@ -160,7 +170,7 @@ export default async function Home() {
 
       <section id="teacher" className="sec alt">
         <div className="wrap band">
-          <Reveal><img className="feature-img teacher-home" src="/images/teacher-portrait-v2.png" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards and books" loading="lazy" /></Reveal>
+          <Reveal><img className="feature-img teacher-home" src="/images/teacher-portrait-v2.webp" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards and books" loading="lazy" /></Reveal>
           <Reveal delay={120}>
             <span className="eyebrow">Your child&apos;s teacher</span>
             <h2 className="t">Patient, personal, one child at a time</h2>
@@ -171,7 +181,7 @@ export default async function Home() {
               <li>Focus on reading and spelling skills</li>
               <li>Regular updates to parents</li>
             </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Meet the teacher in a demo</a></div>
+            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Meet the teacher in a demo</a></div>
           </Reveal>
         </div>
       </section>
@@ -193,8 +203,8 @@ export default async function Home() {
             </div>
           </Reveal>
           <div className="shots" style={{ marginTop: 20, marginBottom: 20 }}>
-            <Reveal><figure className="shot"><img src="/images/classroom-live.png" alt="Live one-to-one phonics class with the teacher showing a letter card and the child learning" width="1448" height="1086" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
-            <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.png" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1448" height="1086" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
+            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live one-to-one phonics class with the teacher showing a letter card and the child learning" width="1448" height="1086" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
+            <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.webp" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1448" height="1086" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
           </div>
           <div className="feat">
             {FEATURES.map(([ic, t, items], i) => (
@@ -207,7 +217,7 @@ export default async function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a></p>
+          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></p>
         </div>
       </section>
 
@@ -224,13 +234,13 @@ export default async function Home() {
               <li>Assignments, learning resources and online fee payment</li>
               <li>Instant help with doubts between classes</li>
             </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a></div>
+            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></div>
             <PoweredBy />
           </Reveal>
           <Reveal delay={120}>
             <div className="phones">
-              <div className="phone p1"><img src="/images/app-home.png" alt="Parent app home screen showing the next class and a Join class button" width="390" height="844" loading="lazy" /></div>
-              <div className="phone p2"><img src="/images/app-classes.png" alt="Parent app class schedule with upcoming classes" width="390" height="844" loading="lazy" /></div>
+              <div className="phone p1"><img src="/images/app-home.webp" alt="Parent app home screen showing the next class and a Join class button" width="390" height="844" loading="lazy" /></div>
+              <div className="phone p2"><img src="/images/app-classes.webp" alt="Parent app class schedule with upcoming classes" width="390" height="844" loading="lazy" /></div>
             </div>
           </Reveal>
         </div>
@@ -256,7 +266,7 @@ export default async function Home() {
               <li>Understand spelling patterns and rules</li><li>Read unfamiliar words independently</li><li>Develop reading accuracy and fluency</li>
             </ul>
           </Reveal>
-          <Reveal delay={120}><img className="feature-img" src="/images/why-phonics-realistic.png" alt="Child sounding out cat with letter tiles" loading="lazy" /></Reveal>
+          <Reveal delay={120}><img className="feature-img" src="/images/why-phonics-realistic.webp" alt="Child sounding out cat with letter tiles" loading="lazy" /></Reveal>
         </div>
       </section>
 
@@ -270,7 +280,7 @@ export default async function Home() {
             <div className="bx w2"><div className="ico"><Icon name="globe" size={30} /></div><h3>Global classroom</h3><p>Families across six regions learn with us.</p></div>
             <div className="bx w2"><div className="ico"><Icon name="trend" size={30} /></div><h3>Practice and revision</h3><p>Regular practice with a focus on reading and spelling skills, one step at a time.</p></div>
           </div>
-          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a></p>
+          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></p>
         </div>
       </section>
 
@@ -338,13 +348,13 @@ export default async function Home() {
 
       <section id="contact" className="sec">
         <div className="wrap">
-          <Reveal><span className="eyebrow">Say hello</span><h2 className="t">Enquire about classes</h2>
+          <Reveal><span className="eyebrow">Contact us</span><h2 className="t">Get in touch</h2>
             <p className="lead">Tell us a little about your child and we will get in touch.</p></Reveal>
           <div className="contact-grid">
             <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
             <div className="contact-info">
               <h3>Prefer to talk?</h3>
-              <a className="btn" href={demo} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a>
+              <a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a>
               <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
               {s.phone && <a className="line" href={`tel:${s.phone}`}><Icon name="phone" size={18} /> {s.phone}</a>}
               {s.email && <a className="line" href={`mailto:${s.email}`}><Icon name="mail" size={18} /> {s.email}</a>}

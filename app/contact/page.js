@@ -9,7 +9,7 @@ import EnquiryForm from '@/components/EnquiryForm'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Contact Us',
-  description: 'Contact The Reading Owl by WhatsApp, phone, email or the enquiry form to ask about our online phonics classes.',
+  description: 'Contact The Reading Owl by WhatsApp, phone, email or our contact form to ask about our online phonics classes.',
   alternates: { canonical: '/contact' },
 }
 
@@ -28,6 +28,7 @@ export default async function Contact() {
         <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
         <div className="contact-info">
           <h2 style={{ fontSize: '1.5rem' }}>Prefer to talk?</h2>
+          <a className="btn" href="/book-demo"><Icon name="calendar" size={19} /> Book a demo</a>
           <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
           {s.phone && <a className="line" href={`tel:${s.phone}`}><Icon name="phone" size={18} /> {s.phone}</a>}
           {s.email && <a className="line" href={`mailto:${s.email}`}><Icon name="mail" size={18} /> {s.email}</a>}

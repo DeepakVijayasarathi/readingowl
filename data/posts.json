@@ -10,7 +10,7 @@
     "excerpt": "Phonics teaches children how letters and sounds fit together so they can sound out new words. Here is how it works and how to support it at home.",
     "seoTitle": "What Is Phonics? A Simple Guide for Parents",
     "seoDescription": "Learn what phonics is, why it helps children learn to read, and easy ways parents can support phonics practice at home.",
-    "coverImage": "/images/blog/what-is-phonics-realistic.png",
+    "coverImage": "/images/blog/what-is-phonics-realistic.webp",
     "content": "Phonics is a way of teaching reading by connecting letters with the sounds they make. Instead of memorising whole words, children learn to sound out a word and blend the sounds together.\n\n## How phonics works\n\nA child learns that the letter s makes the sound sss, a makes aah and t makes tuh. Then they blend the sounds: s-a-t becomes sat.\n\n## Why it helps\n\n- Children can read new words on their own\n- Spelling becomes easier because they hear each sound\n- Reading confidence grows with every word they decode\n\n## Easy ways to practise at home\n\n- Play I spy using the first sound of an object, not the letter name\n- Sound out short words together, such as cat, dog and sun\n- Read a little every day and point to the words as you go\n\n## Need help?\n\nIf you would like guided, friendly phonics lessons for your child, message us and we will be happy to talk it through."
   },
   {
@@ -24,7 +24,7 @@
     "excerpt": "No special materials needed. These simple games turn letter sounds into playtime.",
     "seoTitle": "5 Easy Phonics Games to Play at Home",
     "seoDescription": "Five simple, low-cost phonics games parents can play at home to help children learn letter sounds and blend words.",
-    "coverImage": "/images/blog/phonics-games-at-home-realistic.png",
+    "coverImage": "/images/blog/phonics-games-at-home-realistic.webp",
     "content": "Children learn best when they are having fun. Here are five simple games that need nothing more than paper and a pen.\n\n## 1. Sound hunt\n\nPick a sound, such as mmm. Ask your child to find things around the house that start with that sound, like mug, mat or monkey toy.\n\n## 2. Build a word\n\nWrite letters on small pieces of paper. Ask your child to put them in order to make a word like pig, then read it aloud together.\n\n## 3. Sound I spy\n\nSay: I spy with my little eye something that starts with sss. Let your child guess.\n\n## 4. Rhyme time\n\nSay a word like cat and take turns finding words that rhyme: hat, mat, sat.\n\n## 5. Tap and blend\n\nFor a word like dog, tap once for each sound: d, o, g. Then slide your finger across and say the whole word.\n\n## Keep it short\n\nFive to ten minutes a day is plenty. Stop while your child is still enjoying it."
   },
   {
@@ -124,5 +124,75 @@
     "seoDescription": "Signs your child is ready to start phonics, from enjoying books to listening for sounds, plus what to do if you are not sure.",
     "coverImage": "",
     "content": "Many children are ready to begin phonics between about 3.5 and 5 years, though every child is different. Look for these signs.\n\n## 6 signs of readiness\n\n- Your child enjoys being read to and handling books\n- They like rhymes, songs and word play\n- They can notice the first sound of a word, such as \"ball starts with b\"\n- They can sit and focus for a short, playful activity\n- They show interest in letters, signs and their own name\n- They are curious about what the words on a page say\n\n## Do not worry if some are missing\n\nReadiness grows with practice. Playing with sounds and sharing books helps build it.\n\n## How to prepare at home\n\n- Read together every day\n- Sing rhymes and play rhyming games\n- Play \"I spy\" with sounds rather than letter names\n\n## Not sure?\n\nThe easiest way to find out is to try a short class. Our programme starts from 3.5 years with [Alphabet Adventure](/classes/alphabet-adventure). You can also [use the quick level guide on our home page](/#find-level) or message us to book a demo."
+  },
+  {
+    "id": "b10",
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "date": "2026-12-04",
+    "published": true,
+    "slug": "how-to-blend-sounds-into-words",
+    "category": "Phonics Tips",
+    "title": "How to Blend Sounds Into Words: Easy Tips for Beginners",
+    "excerpt": "Blending is the skill of pushing sounds together to read a word. These simple steps help beginners get it.",
+    "seoTitle": "How to Teach Blending Sounds to Kids (Easy Tips)",
+    "seoDescription": "Simple, parent-friendly tips for teaching blending: how to say sounds, push them together and practise with easy words.",
+    "coverImage": "",
+    "content": "Blending is the skill of saying each sound in a word and then pushing them together to say the word: c-a-t, cat. It is the key to reading new words.\n\n## Before you start\n\nMake sure your child knows a few letter sounds, such as s, a, t, p, i and n. You can already make many simple words with them: sat, pin, tap, nap.\n\n## Try these steps\n\n- **Say the sounds slowly.** Point to each letter and say its sound: \"s... a... t\".\n- **Smooth the sounds.** Say them closer together: \"sss-aaa-t\".\n- **Say the whole word.** \"sat!\"\n- **Let your child try.** Say the first sound together, then let them finish.\n\n## Use your finger or a ruler\n\nSlide a finger under the letters from left to right. This shows that we read in one direction and helps the sounds flow into a word.\n\n## Keep sounds pure\n\nSay \"mmm\", not \"muh\". Short, clean sounds blend much more easily.\n\n## Common problems\n\n- **Your child says the sounds but cannot say the word:** slow down, say the sounds closer together, and model it again.\n- **Your child guesses from the first letter:** gently point back to each letter, in order.\n\n## Practice little and often\n\nFive happy minutes a day beats one long session. Keep it playful and stop on a success.\n\n## Want expert help?\n\nBlending is a core part of our [Alphabet Adventure level](/classes/alphabet-adventure), taught one-to-one and live. [Book a demo](/contact) to see how it works."
+  },
+  {
+    "id": "b11",
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "date": "2026-12-03",
+    "published": true,
+    "slug": "tricky-words-how-to-teach",
+    "category": "Phonics Tips",
+    "title": "Tricky Words: What They Are and How to Teach Them",
+    "excerpt": "Tricky words do not follow the usual phonics rules. Here is how to teach words like the, said and was.",
+    "seoTitle": "Tricky Words in Phonics: How to Teach Them",
+    "seoDescription": "What tricky words are in phonics, examples like the, was and said, and simple ways to teach them to young readers.",
+    "coverImage": "",
+    "content": "Some of the most common English words do not sound the way their letters suggest. In phonics these are called tricky words.\n\n## Examples of tricky words\n\nthe, was, said, you, they, one, some, come\n\n## Why are they tricky?\n\nPart of each word can be sounded out, but another part breaks the usual rules. In \"said\", the s and d work as expected, but \"ai\" says /e/.\n\n## How to teach them\n\n- **Introduce a few at a time.** Two or three words a week is plenty.\n- **Find the tricky part.** Ask: \"Which part of the word is the surprise?\" and mark it.\n- **Say it, spell it, write it.** Use all three to help the word stick.\n- **Use them in sentences.** Reading real sentences makes tricky words meaningful.\n- **Revisit often.** Short, regular revision beats a long list.\n\n## Do not skip phonics\n\nMost words can be sounded out. Teach children to decode first, and treat tricky words as the exception.\n\n## Learn them in context\n\nTricky words are introduced step by step in every level of our programme, from [Alphabet Adventure](/classes/alphabet-adventure) onwards."
+  },
+  {
+    "id": "b12",
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "date": "2026-12-02",
+    "published": true,
+    "slug": "floss-rule-and-ck-rule",
+    "category": "Spelling Patterns",
+    "title": "The Floss Rule and the CK Rule: Simple Spelling Rules for Kids",
+    "excerpt": "Why is it \"huff\" and \"back\"? Two small rules explain many spellings. Here is how to teach them.",
+    "seoTitle": "Floss Rule and CK Rule in Phonics Explained",
+    "seoDescription": "The floss rule and the ck rule explained simply with examples like huff, bell, back and duck, plus practice ideas for kids.",
+    "coverImage": "",
+    "content": "Two small rules explain the spelling of many common words.\n\n## The floss rule\n\nIn a short word with one short vowel that ends in f, l or s, we usually double the final letter.\n\n- huff, puff, cliff\n- bell, tell, hill\n- miss, kiss, moss\n\nRemember it as \"f, l, s: double it!\". Words like \"bus\" and \"gas\" are exceptions that children learn separately.\n\n## The ck rule\n\nAfter a short vowel at the end of a word, the /k/ sound is usually spelt ck.\n\n- back, sock, duck\n- kick, pick, rock\n\n## How to practise\n\n- **Sort words:** put words with a double ending in one pile and with ck in another.\n- **Say and write:** say the word slowly, count the sounds, then write it.\n- **Spot the pattern in books:** ask your child to find ck or double letters on a page.\n\n## Where it fits\n\nThese rules are taught alongside the magic e rule, blends and digraphs in our [Reading Rangers level](/classes/reading-rangers)."
+  },
+  {
+    "id": "b13",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "date": "2026-12-01",
+    "published": true,
+    "slug": "help-child-who-struggles-to-read",
+    "category": "Parent Guide",
+    "title": "How to Help a Child Who Struggles to Read",
+    "excerpt": "If reading feels hard for your child, a calm routine, sound-first practice and patience can make a big difference.",
+    "seoTitle": "How to Help a Child Who Struggles to Read",
+    "seoDescription": "Practical ways parents can support a child who finds reading hard: build sound skills, keep practice short and know when to ask for help.",
+    "coverImage": "",
+    "content": "Many children find reading hard at first. Here are practical ways to help, without adding pressure.\n\n## Start with sounds\n\nIf words feel hard, go back to the basics: letter sounds and blending. A child who can say the sounds and push them together has a method for any new word.\n\n## Keep practice short and positive\n\nFive to ten happy minutes works better than a long, tense session. End on something your child can do well.\n\n## Read together every day\n\nTake turns reading. You read a page; your child reads a short sentence they can manage. Enjoying stories matters as much as decoding.\n\n## Match books to ability\n\nChoose books where your child can read most of the words. Too-hard books lead to guessing and frustration.\n\n## Celebrate effort\n\nPraise the effort and the strategy (\"you sounded that out!\"), not only the result.\n\n## Check in with a professional if needed\n\nIf your child has real difficulty over time, speak to their teacher or a specialist. Early support helps, and some children need a different kind of help.\n\n## One-to-one support\n\nA structured, one-to-one programme lets a teacher work at exactly your child's pace. [Take a look at our levels](/classes) or message us to book a demo."
+  },
+  {
+    "id": "b14",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "date": "2026-12-12",
+    "published": true,
+    "slug": "how-to-choose-online-phonics-classes",
+    "category": "Parent Guide",
+    "title": "How to Choose the Best Online Phonics Classes for Your Child",
+    "excerpt": "Not all online phonics classes are the same. Use this checklist to compare options before you enrol.",
+    "seoTitle": "How to Choose Online Phonics Classes",
+    "seoDescription": "A simple checklist for choosing online phonics classes: curriculum, one-to-one attention, teacher, practice, progress updates and trial classes.",
+    "coverImage": "",
+    "content": "There are many online phonics classes for kids. Use this checklist to compare them.\n\n## 1. A clear, structured curriculum\n\nAsk what children learn and in what order. Good programmes build step by step: letter sounds, blending, spelling rules, then reading books.\n\n## 2. Group or one-to-one?\n\nOne-to-one classes give your child the teacher's full attention and a pace that suits them. Group classes can be cheaper and sociable. Decide what suits your child.\n\n## 3. Interactive, age-appropriate lessons\n\nYoung children learn through games, pictures and short activities, not long lectures.\n\n## 4. Practice and revision\n\nLook for worksheets, games and regular revision, not only live lessons.\n\n## 5. Parent updates\n\nYou should know how your child is doing. Ask how progress is shared.\n\n## 6. Time zone and flexibility\n\nCheck class timings work for your time zone and routine.\n\n## 7. A trial or demo class\n\nA demo lets you see the teacher and your child's reaction before you commit.\n\n## Our approach\n\nOur programme is structured across [three levels](/classes), taught live and one-to-one, with digital worksheets, games and regular parent updates. [Book a demo](/contact) to try it."
   }
 ]

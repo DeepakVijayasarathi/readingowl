@@ -18,19 +18,19 @@ export async function generateMetadata({ params }) {
     alternates: { canonical: p.canonical || `/blog/${p.slug}` },
     ...(p.noindex ? { robots: { index: false, follow: true } } : {}),
     ...(p.focusKeyword ? { keywords: p.focusKeyword } : {}),
-    openGraph: { type: 'article', title: p.seoTitle || p.title, description: desc, url: `/blog/${p.slug}`, publishedTime: p.date, ...(p.updatedAt ? { modifiedTime: p.updatedAt } : {}), ...(p.coverImage ? { images: [p.coverImage] } : {}) },
+    openGraph: { type: 'article', title: p.seoTitle || p.title, description: desc, url: `/blog/${p.slug}`, publishedTime: p.date, ...(p.updatedAt ? { modifiedTime: p.updatedAt } : {}), ...(p.coverImage ? { images: [p.coverImage.replace(/\.webp$/, '.png')] } : {}) },
   }
 }
 
 export default async function Post({ params }) {
   const [s, p, all] = await Promise.all([getSettings(), getPostBySlug(params.slug), list('posts', { publishedOnly: true })])
   if (!p) notFound()
-  const more = all.filter(x => x.id !== p.id).slice(0, 3)
+  const more = all.filter(x => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3)
   const toc = headings(p.content)
   const url = `${SITE_URL}/blog/${p.slug}`
   const ld = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.seoDescription || p.excerpt,
-    datePublished: p.date, dateModified: (p.updatedAt || p.date || '').slice(0, 10), ...(p.focusKeyword ? { keywords: p.focusKeyword } : {}), articleSection: p.category, image: p.coverImage || `${SITE_URL}/opengraph-image`, mainEntityOfPage: url,
+    datePublished: p.date, dateModified: (p.updatedAt || p.date || '').slice(0, 10), ...(p.focusKeyword ? { keywords: p.focusKeyword } : {}), articleSection: p.category, image: p.coverImage ? SITE_URL + p.coverImage.replace(/\.webp$/, '.png') : `${SITE_URL}/opengraph-image`, mainEntityOfPage: url,
     wordCount: p.content.split(/\s+/).length,
     author: { '@type': 'Organization', name: s.businessName },
     publisher: { '@type': 'Organization', name: s.businessName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo/reading-owl-orange.png` } },
@@ -54,8 +54,8 @@ export default async function Post({ params }) {
           </div>
           <div className="callout">
             <h3>Want help with your child&apos;s reading?</h3>
-            <p>Message us and we&apos;ll tell you about our online phonics classes.</p>
-            <a className="btn" href={waLink(s, `Hi Reading Owl! I read "${p.title}" and would like to book a demo class.`)} target="_blank" rel="noreferrer"><Icon name="calendar" size={19} /> Book a demo</a> <a className="btn wa" href={waLink(s, `Hi Reading Owl! I read "${p.title}" and would like to know more about your classes.`)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
+            <p>Message us and we&apos;ll tell you about our online phonics classes. New to the terms? See our <Link href="/phonics-glossary">phonics glossary</Link>.</p>
+            <a className="btn" href="/book-demo"><Icon name="calendar" size={19} /> Book a demo</a> <a className="btn wa" href={waLink(s, `Hi Reading Owl! I read "${p.title}" and would like to know more about your classes.`)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
           </div>
         </article>
         <aside className="side">

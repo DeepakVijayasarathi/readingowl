@@ -1,5 +1,5 @@
 import { getSettings, list } from '@/lib/db'
-import { waLink, demoLink } from '@/lib/format'
+import { waLink } from '@/lib/format'
 import Header from './Header'
 import Footer from './Footer'
 import FloatingActions from './FloatingActions'
@@ -11,10 +11,10 @@ export default async function Shell({ children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header wa={demoLink(s)} cta="Book a demo" />
+      <Header wa="/book-demo" cta="Book a demo" />
       <main id="main">{children}</main>
       <Footer s={s} programs={programs} />
-      <FloatingActions wa={wa} demo={demoLink(s)} />
+      <FloatingActions wa={wa} demo="/book-demo" />
     </>
   )
 }

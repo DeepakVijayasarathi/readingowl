@@ -12,12 +12,14 @@ import CtaBand from '@/components/CtaBand'
 
 export const dynamic = 'force-dynamic'
 
+const HREFLANG = { 'en-IN': '/online-phonics-classes/india', 'en-SG': '/online-phonics-classes/singapore', 'en-AU': '/online-phonics-classes/australia', 'en-AE': '/online-phonics-classes/dubai', 'en-US': '/online-phonics-classes/usa', 'en-GB': '/online-phonics-classes/uk' }
+
 export function generateMetadata({ params }) {
   const l = getLocation(params.country)
   if (!l) return {}
   const title = `Online Phonics Classes in ${l.name}`
-  const description = `Live online phonics classes for children in ${l.name}. Friendly, structured lessons that help kids learn letter sounds, blend words and read with confidence.`
-  return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}` }, openGraph: { title, description, url: `/online-phonics-classes/${l.slug}` } }
+  const description = `One-to-one live online phonics classes for children in ${l.name}, from age 3.5. Structured lessons that teach letter sounds, blending and independent reading.`
+  return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}`, languages: { ...HREFLANG, 'x-default': '/online-phonics-classes/india' } }, openGraph: { title, description, url: `/online-phonics-classes/${l.slug}` } }
 }
 
 export default async function Country({ params }) {
@@ -62,7 +64,7 @@ export default async function Country({ params }) {
       <section className="sec"><div className="wrap"><h2 className="t">Frequently asked questions</h2><div style={{ marginTop: 30 }}><Faq items={faqs} /></div>
         <p className="center" style={{ marginTop: 30 }}>Also teaching in: {LOCATIONS.filter(x => x.slug !== l.slug).map((x, i) => <span key={x.slug}>{i > 0 && ' · '}<Link className="link" href={`/online-phonics-classes/${x.slug}`}><Flag code={x.code} size={20} />{x.name}</Link></span>)}</p>
       </div></section>
-      <CtaBand demo={demoLink(s)} wa={waLink(s, `Hi Reading Owl! I'm in ${l.name}.`)} cta={s.ctaText} title={`Start phonics from home in ${l.name}`} />
+      <CtaBand demo="/book-demo" wa={waLink(s, `Hi Reading Owl! I'm in ${l.name}.`)} cta={s.ctaText} title={`Start phonics from home in ${l.name}`} />
     </Shell>
   )
 }

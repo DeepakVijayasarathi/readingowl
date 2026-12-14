@@ -42,7 +42,7 @@ export default async function About() {
             <p className="ab-p">Reading Owl was started with the aim of helping children develop strong reading skills through phonics. We believe children should understand how words are formed and how sounds work, instead of depending only on memorisation.</p>
             <p className="ab-p">Our programme introduces concepts step by step. Children begin with letter sounds, move on to blending and word reading, and gradually learn spelling patterns and independent reading. Lessons are interactive, engaging and easy to follow.</p>
           </Reveal>
-          <Reveal delay={120}><img className="feature-img" src="/images/teacher-portrait-v2.png" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards" /></Reveal>
+          <Reveal delay={120}><img className="feature-img" src="/images/teacher-portrait-v2.webp" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards" /></Reveal>
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export default async function About() {
         </div>
       </section>
 
-      <CtaBand demo={demoLink(s)} wa={waLink(s)} cta={s.ctaText} />
+      <CtaBand demo="/book-demo" wa={waLink(s)} cta={s.ctaText} />
     </Shell>
   )
 }

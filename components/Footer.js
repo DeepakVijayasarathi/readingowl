@@ -9,7 +9,7 @@ export default function Footer({ s, programs = [] }) {
     <footer className="ftr">
       <div className="ftr-in">
         <div>
-          <img src="/logo/reading-owl-orange.png" alt="The Reading Owl" height="64" width="75" />
+          <img src="/logo/reading-owl-orange.webp" alt="The Reading Owl" height="64" width="75" />
           <p>{s.heroTitle}. Live online phonics classes for kids.</p>
         </div>
         <nav aria-label="Classes">
@@ -29,6 +29,7 @@ export default function Footer({ s, programs = [] }) {
           {s.facebook && <a href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>}
           {s.youtube && <a href={s.youtube} target="_blank" rel="noreferrer">YouTube</a>}
           <Link className="fl" href="/blog"><Icon name="file" size={17} /> Blog</Link>
+          <Link className="fl" href="/phonics-glossary"><Icon name="book" size={17} /> Phonics glossary</Link>
         </div>
       </div>
       <PoweredBy className="in-ftr" />

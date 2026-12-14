@@ -21,7 +21,7 @@ export default function EnquiryForm({ waBase, cta }) {
     <div className="form done">
       <div className="ok-ico"><Icon name="check" size={36} /></div>
       <h3>Thank you, {f.name}!</h3>
-      <p>We have received your enquiry and will get back to you soon. For a faster reply, message us on WhatsApp.</p>
+      <p>We have received your message and will get back to you soon. For a faster reply, message us on WhatsApp.</p>
       <a className="btn" href={`${waBase}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer"><Icon name="message" size={18} /> {cta}</a>
     </div>
   )
@@ -39,7 +39,7 @@ export default function EnquiryForm({ waBase, cta }) {
       <textarea name="message" aria-label="Message" placeholder="Anything you'd like to tell us? (optional)" rows={3} value={f.message} onChange={set('message')} maxLength={1000} />
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
       {err && <p className="err">{err}</p>}
-      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
       <small>Add a phone number or email so we can reach you.</small>
     </form>
   )
