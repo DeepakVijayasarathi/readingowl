@@ -830,3 +830,26 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .problem-fix svg{flex:none;color:var(--o2)}
 @media(max-width:800px){.problems{grid-template-columns:1fr}}
 .trust{max-width:none;padding-inline:max(4vw,calc((100% - 1100px)/2))}
+/* review form */
+.rate{border:0;padding:0;margin:4px 0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rate legend{float:left;margin-right:12px;font-weight:600;color:var(--navy);padding:0}
+.rate button{background:none;border:0;cursor:pointer;color:#d8c9b8;padding:2px;line-height:0}
+.rate button.on{color:#f5a623}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted);cursor:pointer}
+.consent input{margin-top:.3em;width:auto}
+
+.ftr a.powered{display:flex;width:max-content;max-width:100%;margin:26px auto 0;padding:8px 18px;opacity:1;color:var(--muted)}
+.ftr a.powered:hover{color:var(--muted)}
+.ftr .copy{margin-top:18px}
+
+/* ===== ROLLING REELS ===== */
+.reels-roll{position:relative;max-width:1140px;margin:0 auto}
+.reels-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 6px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reels-track::-webkit-scrollbar{display:none}
+.reels-track.center{justify-content:center}
+.reel-slide{flex:0 0 260px;scroll-snap-align:start}
+.reel-slide .reel{height:100%}
+.reels-nav{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.reels-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:#fff;color:var(--o2);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s}
+.reels-nav button:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+@media(max-width:600px){.reel-slide{flex-basis:72vw;max-width:280px}}
