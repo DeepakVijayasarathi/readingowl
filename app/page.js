@@ -76,6 +76,25 @@ export default async function Home() {
         <div className="marq-t">{marquee.map((l, i) => <span key={i}><Flag code={l.code} size={26} />{l.name}</span>)}</div>
       </div>
 
+      <div className="trust" aria-label="Why families choose Reading Owl">
+        {[['users', '1:1 live classes', 'One teacher, one child'], ['target', '3 structured levels', '105 classes in total'], ['smile', 'From 3.5 years', 'Gentle, playful start'], ['calendar', 'Free demo class', 'No payment needed']].map(([ic, t, d]) => (
+          <div key={t} className="trust-i"><Icon name={ic} size={22} /><span><b>{t}</b><small>{d}</small></span></div>
+        ))}
+      </div>
+
+      <section id="problem" className="sec alt">
+        <div className="wrap">
+          <Reveal><span className="eyebrow">Sound familiar?</span><h2 className="t">When reading feels hard, children lose confidence</h2>
+            <p className="lead">Many bright children struggle, not because they cannot read, but because nobody showed them how letters and sounds fit together.</p></Reveal>
+          <div className="problems">
+            {[['Guessing instead of reading', 'Children who memorise words or guess from pictures get stuck the moment a word is new.', 'c0'], ['Homework time turns into a battle', 'Frustration with reading makes children avoid books, and parents unsure how to help.', 'c3'], ['Spelling seems random', 'English has patterns, but without them every word feels like something to memorise.', 'c4']].map(([t, d, c], i) => (
+              <Reveal key={t} delay={i * 90}><div className={`problem ${c}`}><h3>{t}</h3><p>{d}</p></div></Reveal>
+            ))}
+          </div>
+          <Reveal delay={120}><p className="problem-fix"><Icon name="sparkles" size={22} /> <span><b>Phonics gives them a method.</b> Learn the sounds, blend them into words, and read anything, one step at a time.</span></p></Reveal>
+        </div>
+      </section>
+
       <section id="programs" className="sec">
         <div className="wrap">
           <Reveal><span className="eyebrow">Our classes</span><h2 className="t">A step-by-step journey to independent reading</h2>

@@ -11,6 +11,7 @@ const P = {
   owl: <><circle cx="8.5" cy="10" r="3" /><circle cx="15.5" cy="10" r="3" /><path d="M12 12.4l-1 1.6h2z" fill="currentColor" /><path d="M5 5.5l2.5 2.5M19 5.5L16.5 8" /><path d="M5.5 13c0 4.2 2.9 7 6.5 7s6.5-2.8 6.5-7" /></>,
   image: <><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="m21 16-5-5-8 9" /></>,
   shield: <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="m9 12 2 2 4-4" /></>,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17.5" cy="9" r="2.5" /><path d="M17 14.2c2.6.3 4.5 2.2 4.5 5.3" /></>,
   pencil: <path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z" />,
   target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /></>,
   monitor: <><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
