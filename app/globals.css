@@ -994,3 +994,12 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .hdr .brand b{white-space:nowrap}
 @media(min-width:901px) and (max-width:1180px){.hdr .brand b{font-size:1rem}.hdr .brand img{width:46px;height:auto}}
 @media(min-width:1101px) and (max-width:1240px){.hdr nav a:not(.btn):not(.login-link){padding:8px 9px}.ll-long{display:none}.ll-short{display:inline}}
+
+/* article pages: the 5vw side padding was eating the max width; make the content box itself wide */
+.article-wrap{max-width:calc(1200px + 10vw);grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+.prose{font-size:1.06rem}
+
+/* wide-screen consistency: article text fills its column, split sections match the 1140 content width */
+.article-wrap .prose{max-width:none}
+.split{max-width:1140px}
+.article-wrap{max-width:calc(1140px + 10vw);grid-template-columns:minmax(0,1fr) 290px;gap:52px}
