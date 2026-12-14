@@ -1,12 +1,16 @@
 import './globals.css'
-import { Poppins, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { getSettings } from '@/lib/db'
 import Script from 'next/script'
 import Track from '@/components/Track'
 import { SITE_URL } from '@/lib/format'
 
-const head = Poppins({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-head', display: 'swap' })
-const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const head = localFont({ src: [
+  { path: './fonts/poppins-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  { path: './fonts/poppins-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  { path: './fonts/poppins-latin-700-normal.woff2', weight: '700', style: 'normal' },
+], variable: '--font-head', display: 'swap' })
+const body = localFont({ src: './fonts/inter-latin-wght-normal.woff2', weight: '100 900', variable: '--font-body', display: 'swap' })
 
 export const viewport = { themeColor: '#ff7a1a', width: 'device-width', initialScale: 1 }
 
