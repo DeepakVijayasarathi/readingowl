@@ -1012,3 +1012,14 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
   .burger{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
 }
 .crumbs a{display:inline-block;padding:6px 3px}
+
+/* deep-audit fixes: heading levels keep their look, readable eyebrow labels, comfortable tap targets */
+.pl-card .pl-name{font-size:1.4rem;margin:0}
+.toc .side-h{margin:0 0 8px;font-size:1rem}
+.sidecta .side-h{margin:0;font-size:1.05rem}
+@media (max-width:700px){
+  .eyebrow,.sec .eyebrow{font-size:.75rem}
+  .link,.card .link,.pl-dc,.rv-more,a.line{min-height:44px;display:inline-flex;align-items:center}
+  .pl-dc,.rv-more{min-height:44px}
+}
+.glass-stats span{font-size:.76rem}

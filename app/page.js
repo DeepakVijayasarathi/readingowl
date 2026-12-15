@@ -60,7 +60,7 @@ export default async function Home() {
               <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> <span><span className="hide-m">Enquire on </span>WhatsApp</span></a>
             </div>
             <div className="glass-stats">
-              <div><Icon name="monitor" size={22} /><b>Live classes</b><span>1:1 or small group</span></div>
+              <div><Icon name="monitor" size={22} /><b>Live classes</b><span>One-to-one or small group</span></div>
               <div><Icon name="target" size={22} /><b>3 levels</b><span>105 structured classes</span></div>
               <div><Icon name="globe" size={22} /><b>6 countries</b><span>One global classroom</span></div>
             </div>
@@ -292,7 +292,7 @@ export default async function Home() {
           <Reveal><span className="eyebrow">Why Reading Owl</span><h2 className="t">Why parents choose us</h2></Reveal>
           <div className="bento" style={{ marginTop: 40 }}>
             <div className="bx w2 hl"><div className="ico"><Icon name="target" size={30} /></div><h3>Structured phonics curriculum</h3><p>Children learn how letters and sounds work together, so they can decode unfamiliar words instead of memorising them.</p></div>
-            <div className="bx"><div className="ico"><Icon name="monitor" size={30} /></div><h3>1:1 or small groups</h3><p>One-to-one, or small groups of 2 to 4 children, 2-3 times a week.</p></div>
+            <div className="bx"><div className="ico"><Icon name="monitor" size={30} /></div><h3>One-to-one or small groups</h3><p>One-to-one, or small groups of 2 to 4 children, 2-3 times a week.</p></div>
             <div className="bx"><div className="ico"><Icon name="smile" size={30} /></div><h3>Paced to your child</h3><p>Because classes are small, lessons follow your child&apos;s progress, with regular parent updates.</p></div>
             <div className="bx w2"><div className="ico"><Icon name="globe" size={30} /></div><h3>Global classroom</h3><p>Families across six regions learn with us.</p></div>
             <div className="bx w2"><div className="ico"><Icon name="trend" size={30} /></div><h3>Practice and revision</h3><p>Regular practice with a focus on reading and spelling skills, one step at a time.</p></div>

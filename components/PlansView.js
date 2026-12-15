@@ -82,7 +82,7 @@ export default function PlansView({ plans, rates, markets, initial, demo }) {
           return (
             <article key={p.id} className="pl-card">
               <span className="pl-course">{p.courseName ? p.courseName.charAt(0).toUpperCase() + p.courseName.slice(1) : 'Course'}</span>
-              <h3>{p.name}</h3>
+              <h2 className="pl-name">{p.name}</h2>
               {applied[p.id] ? (
                 <div className="pl-price">
                   <s className="pl-old">{price}</s>

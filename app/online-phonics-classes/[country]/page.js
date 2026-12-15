@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   const l = getLocation(params.country)
   if (!l) return {}
   const title = `Online Phonics Classes in ${l.name}`
-  const description = `Live online phonics classes, one-to-one or in small groups, for children in ${l.name}, from age 3.5. Structured lessons teach sounds, blending and independent reading.`
+  const description = `Live online phonics classes, one-to-one or in small groups, for children in ${l.name}, from age 3.5. Structured lessons build sounds, blending and reading.`
   return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}`, languages: { ...HREFLANG, 'x-default': '/online-phonics-classes/india' } }, openGraph: { title, description, url: `/online-phonics-classes/${l.slug}` } }
 }
 
