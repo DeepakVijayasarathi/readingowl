@@ -11,6 +11,8 @@ const SRC = { organic: 'Organic search', direct: 'Direct', social: 'Social', ref
 export const srcLabel = k => SRC[k] || k
 
 export const delta = (a, b) => (b ? `${a >= b ? '+' : ''}${Math.round(((a - b) / b) * 100)}% vs prior` : 'no prior period')
+const pct = (n, total) => total ? `${Math.round((n / total) * 100)}%` : '0%'
+const csvCell = value => `"${String(value ?? '').replace(/"/g, '""')}"`
 
 export function WorldChoropleth({ countries, selected, onPick }) {
   const by = useMemo(() => Object.fromEntries(countries.map(c => [c.code, c])), [countries])
@@ -46,12 +48,32 @@ export default function Analytics({ leads }) {
   if (err) return <p className="err">{err}</p>
   if (!d) return <p>Loading…</p>
   const conv = d.visitors ? ((d.leads / d.visitors) * 100).toFixed(1) : '0.0'
+  const sourceLeads = Object.fromEntries(d.leadSources.map(x => [x.k, x.v]))
+  const pageLeads = Object.fromEntries(d.leadPages.map(x => [x.k, x.v]))
+  const topPage = d.pages[0]
+  const topCountry = known[0]
+  const topSource = d.sources[0]
+  const insights = [
+    d.leads === 0 ? ['Needs attention', 'No enquiries were recorded in this period. Check the demo form and strengthen calls to action on your most-viewed pages.', 'amber'] : ['Conversion', `${conv}% of tracked visitors became enquiries. Compare this by source and landing page below.`, 'green'],
+    topPage ? ['Top content', `${topPage.k} leads with ${topPage.views} page views from ${topPage.visitors} visitors.`, 'blue'] : ['Content', 'Traffic data will reveal which pages parents value most.', 'gray'],
+    topSource?.k === 'direct' && d.sources.length === 1 ? ['Attribution gap', 'All arrivals are marked direct. Search, social and campaign details appear only when browsers send a referrer or UTM parameters.', 'amber'] : ['Best source', topSource ? `${srcLabel(topSource.k)} brought ${topSource.v} tracked arrivals.` : 'No acquisition source recorded yet.', 'purple'],
+    topCountry ? ['Strongest market', `${countryName(topCountry.code)} generated ${topCountry.visitors} visitors and ${topCountry.leads} enquiries.`, 'teal'] : ['Market', 'Country data appears when your host forwards a trusted country header.', 'gray'],
+  ]
+
+  function exportCsv() {
+    const rows = [['Page', 'Visitors', 'Views', 'Views per visitor', 'Enquiries']]
+    d.pages.forEach(p => rows.push([p.k, p.visitors, p.views, p.visitors ? (p.views / p.visitors).toFixed(1) : 0, pageLeads[p.k] || 0]))
+    rows.push([], ['Country', 'Visitors', 'Views', 'Enquiries'])
+    d.countries.forEach(c => rows.push([countryName(c.code), c.visitors, c.views, c.leads]))
+    const blob = new Blob([rows.map(r => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' })
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `reading-owl-analytics-${days}d.csv`; a.click(); URL.revokeObjectURL(a.href)
+  }
 
   return (
     <div>
       <div className="adm-bar">
         <div className="row">{country && <button className="chip-x" onClick={() => setCountry('')}>Country: {countryName(country)} ✕</button>}</div>
-        <div className="seg" role="group" aria-label="Date range">{[7, 30, 90].map(r => <button key={r} className={days === r ? 'on' : ''} onClick={() => setDays(r)}>{r} days</button>)}</div>
+        <div className="row analytics-actions"><small className="data-fresh">Updated {d.last ? new Date(d.last).toLocaleString() : 'when visits arrive'}</small><button className="btn small ghost" onClick={exportCsv}>Export CSV</button><div className="seg" role="group" aria-label="Date range">{[1, 7, 30, 90, 365].map(r => <button key={r} className={days === r ? 'on' : ''} onClick={() => setDays(r)}>{r === 1 ? 'Today' : r === 365 ? '1 year' : `${r} days`}</button>)}</div></div>
       </div>
       {!d.tracking && <p className="help note">No visits recorded yet. Tracking is switched on for the public website; numbers appear here as real visitors arrive. If every visitor shows as “Unknown” country, make sure your web server passes the visitor IP (<code>X-Forwarded-For</code>).</p>}
       <div className="stats">
@@ -61,10 +83,18 @@ export default function Analytics({ leads }) {
         <Stat label="Enquiries" value={d.leads} sub={`${conv}% visitor → enquiry`} tone={d.leads ? '' : 'hot'} />
         <Stat label="Countries" value={known.length} sub="reached in period" />
       </div>
+      <div className="insight-grid">{insights.map(([title, text, tone]) => <div className={`insight ${tone}`} key={title}><b>{title}</b><p>{text}</p></div>)}</div>
       <div className="cols">
         <Card title="Visitors over time" className="wide">{d.visitors ? <><Bars data={d.series} /><div className="axis"><span>{d.series[0].label.slice(5)}</span><span>{d.series.at(-1).label.slice(5)}</span></div></> : <Empty>No visitors in this period.</Empty>}</Card>
         <Card title="Traffic sources"><HBars data={d.sources.map(s => ({ label: srcLabel(s.k), value: s.v }))} color="var(--t)" /></Card>
       </div>
+
+      <Card title="Acquisition and conversion" action={<small className="muted">How visitors found the website</small>}>
+        {d.sources.length ? <div className="tbl-wrap"><table className="tbl">
+          <thead><tr><th>Source</th><th>Visitors</th><th>Traffic share</th><th>Enquiries</th><th>Conversion</th></tr></thead>
+          <tbody>{d.sources.map(s => { const leads = sourceLeads[s.k] || 0; return <tr key={s.k}><td><b>{srcLabel(s.k)}</b></td><td>{s.v}</td><td>{pct(s.v, d.sources.reduce((a, x) => a + x.v, 0))}</td><td>{leads}</td><td>{s.v ? ((leads / s.v) * 100).toFixed(1) + '%' : '—'}</td></tr> })}</tbody>
+        </table></div> : <Empty>No acquisition data yet.</Empty>}
+      </Card>
 
       <Card title="Visitors by country" action={<small className="muted">Click a country to filter the whole dashboard</small>}>
         {known.length || d.countries.length ? <WorldChoropleth countries={d.countries.filter(c => c.code !== 'ZZ')} selected={country} onPick={setCountry} /> : <Empty>No country data yet.</Empty>}
@@ -100,6 +130,16 @@ export default function Analytics({ leads }) {
           <HBars data={d.devices.map(x => ({ label: x.k, value: x.v }))} color="var(--c-pu)" />
           {d.referrers.length > 0 && <><h5>Referring sites</h5><HBars data={d.referrers.slice(0, 5).map(x => ({ label: x.k, value: x.v }))} color="var(--c-bl)" /></>}
         </Card>
+      </div>
+      <Card title="Page performance" action={<small className="muted">Use this to improve high-traffic, low-conversion pages first</small>}>
+        {d.pages.length ? <div className="tbl-wrap"><table className="tbl">
+          <thead><tr><th>Page</th><th>Visitors</th><th>Views</th><th>Views / visitor</th><th>Traffic share</th><th>Enquiries</th></tr></thead>
+          <tbody>{d.pages.slice(0, 30).map(p => <tr key={p.k}><td><a href={p.k} target="_blank" rel="noreferrer"><b>{p.k}</b></a></td><td>{p.visitors}</td><td>{p.views}</td><td>{p.visitors ? (p.views / p.visitors).toFixed(1) : '—'}</td><td>{pct(p.views, d.pageViews)}</td><td>{pageLeads[p.k] || 0}</td></tr>)}</tbody>
+        </table></div> : <Empty>No page data yet.</Empty>}
+      </Card>
+      <div className="cols">
+        <Card title="Search discovery">{d.engines.length ? <><HBars data={d.engines.map(e => ({ label: e.k, value: e.v }))} /><h5>Organic landing pages</h5><ul className="mini">{d.organicLanding.slice(0, 8).map(x => <li key={x.k}><div><b>{x.k}</b></div><div className="r"><b>{x.v}</b><small>visitors</small></div></li>)}</ul></> : <Empty>No organic search visits recorded yet. Verify Search Console and submit the sitemap.</Empty>}</Card>
+        <Card title="Site health: missing pages">{d.notFound.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Missing URL</th><th>Hits</th><th>Last seen</th></tr></thead><tbody>{d.notFound.map(n => <tr key={n.k}><td><code>{n.k}</code></td><td>{n.v}</td><td>{new Date(n.last).toLocaleString()}</td></tr>)}</tbody></table></div> : <Empty>No 404 visits recorded in this period.</Empty>}</Card>
       </div>
       <p className="help">Privacy-friendly: no cookies, no IP addresses stored (country is looked up on the server and discarded), visitors are counted per day. People using Do Not Track are not counted. Admin visits and bots are excluded.</p>
     </div>
