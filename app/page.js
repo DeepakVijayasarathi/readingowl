@@ -220,8 +220,8 @@ export default async function Home() {
             </div>
           </Reveal>
           <div className="shots" style={{ marginTop: 20, marginBottom: 20 }}>
-            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live online phonics class with the teacher showing a letter card and the child learning" width="1448" height="1086" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
-            <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.webp" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1448" height="1086" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
+            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live online phonics class with the teacher showing a letter card and the child learning" width="1140" height="1050" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
+            <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.webp" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1140" height="1050" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
           </div>
           <div className="feat">
             {FEATURES.map(([ic, t, items], i) => (
@@ -256,8 +256,7 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={120}>
             <div className="phones">
-              <div className="phone p1"><img src="/images/app-home-v2.webp" alt="Parent app home screen showing the next class and a Join class button" width="390" height="844" loading="lazy" /></div>
-              <div className="phone p2"><img src="/images/app-classes-v2.webp" alt="Parent app class schedule with upcoming classes" width="390" height="844" loading="lazy" /></div>
+              <img className="phonics-app-preview" src="/images/phonics-parent-app.webp" alt="Reading Owl parent app: home screen with the next class and a Join class button, and the upcoming classes schedule" width="1140" height="1050" loading="lazy" />
             </div>
           </Reveal>
         </div>
