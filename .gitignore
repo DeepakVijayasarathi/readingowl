@@ -6,3 +6,4 @@ node_modules
 data/leads.json
 *.log
 data/visits.ndjson
+data/uploads/
