@@ -1004,3 +1004,11 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .article-wrap .prose{max-width:none}
 .split{max-width:1140px}
 .article-wrap{max-width:calc(1140px + 10vw);grid-template-columns:minmax(0,1fr) 290px;gap:52px}
+
+/* mobile / tablet menu: solid panel (it was see-through) and comfortable tap targets */
+@media(max-width:1100px){
+  .hdr nav{background:#fff!important;border-radius:0 0 24px 24px;padding:14px 5vw 20px;box-shadow:0 24px 40px -18px rgba(31,42,68,.3);max-height:calc(100vh - 80px);overflow:auto}
+  .hdr nav a:not(.btn):not(.login-link){padding:13px 16px;font-size:1.02rem}
+  .burger{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+}
+.crumbs a{display:inline-block;padding:6px 3px}
