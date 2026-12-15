@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import world from '@/lib/worldall.json'
-import { api, Bars, Card, Empty, HBars, Stat } from './ui'
+import { api, Bars, Card, Empty, HBars, Pill, Stat } from './ui'
 
 const dn = typeof Intl !== 'undefined' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null
 export const countryName = c => (c === 'ZZ' || !c ? 'Unknown' : (() => { try { return dn.of(c) } catch { return c } })())
@@ -81,11 +81,12 @@ export default function Analytics({ leads }) {
         <Stat label="Page views" value={d.pageViews.toLocaleString()} sub={delta(d.pageViews, d.prev.pageViews)} />
         <Stat label="Pages / visitor" value={d.visitors ? (d.pageViews / d.visitors).toFixed(1) : '0'} sub="content depth" />
         <Stat label="Enquiries" value={d.leads} sub={`${conv}% visitor → enquiry`} tone={d.leads ? '' : 'hot'} />
+        <Stat label="Active now" value={d.live} sub="last 5 minutes" tone={d.live ? '' : ''} />
         <Stat label="Countries" value={known.length} sub="reached in period" />
       </div>
       <div className="insight-grid">{insights.map(([title, text, tone]) => <div className={`insight ${tone}`} key={title}><b>{title}</b><p>{text}</p></div>)}</div>
       <div className="cols">
-        <Card title="Visitors over time" className="wide">{d.visitors ? <><Bars data={d.series} /><div className="axis"><span>{d.series[0].label.slice(5)}</span><span>{d.series.at(-1).label.slice(5)}</span></div></> : <Empty>No visitors in this period.</Empty>}</Card>
+        <Card title="Visitors over time" className="wide">{d.visitors ? <><Bars data={d.hours || d.series} /><div className="axis"><span>{d.hours ? '00:00 UTC' : d.series[0].label.slice(5)}</span><span>{d.hours ? '23:00 UTC' : d.series.at(-1).label.slice(5)}</span></div></> : <Empty>No visitors in this period.</Empty>}</Card>
         <Card title="Traffic sources"><HBars data={d.sources.map(s => ({ label: srcLabel(s.k), value: s.v }))} color="var(--t)" /></Card>
       </div>
 
@@ -141,6 +142,14 @@ export default function Analytics({ leads }) {
         <Card title="Search discovery">{d.engines.length ? <><HBars data={d.engines.map(e => ({ label: e.k, value: e.v }))} /><h5>Organic landing pages</h5><ul className="mini">{d.organicLanding.slice(0, 8).map(x => <li key={x.k}><div><b>{x.k}</b></div><div className="r"><b>{x.v}</b><small>visitors</small></div></li>)}</ul></> : <Empty>No organic search visits recorded yet. Verify Search Console and submit the sitemap.</Empty>}</Card>
         <Card title="Site health: missing pages">{d.notFound.length ? <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Missing URL</th><th>Hits</th><th>Last seen</th></tr></thead><tbody>{d.notFound.map(n => <tr key={n.k}><td><code>{n.k}</code></td><td>{n.v}</td><td>{new Date(n.last).toLocaleString()}</td></tr>)}</tbody></table></div> : <Empty>No 404 visits recorded in this period.</Empty>}</Card>
       </div>
+      <Card title="Data quality" action={<small className="muted">How far to trust these numbers</small>}>
+        <ul className="mini">
+          <li><div><b>Tracked page views</b><small>Bots, admin pages and Do Not Track visitors are excluded</small></div><div className="r"><b>{d.quality.events.toLocaleString()}</b></div></li>
+          <li><div><b>Country known</b><small>{d.quality.unknownPct > 30 ? 'Low: the web server is not forwarding a country header (for example cf-ipcountry from Cloudflare)' : 'Healthy'}</small></div><div className="r"><Pill tone={d.quality.unknownPct > 30 ? 'amber' : 'green'}>{100 - d.quality.unknownPct}%</Pill></div></li>
+          <li><div><b>Visitors</b><small>Counted per day, so a returning visitor on another day is counted again</small></div><div className="r"><b>{d.visitors.toLocaleString()}</b></div></li>
+          <li><div><b>Enquiries</b><small>Taken from the enquiries list, so they are exact</small></div><div className="r"><b>{d.leads}</b></div></li>
+        </ul>
+      </Card>
       <p className="help">Privacy-friendly: no cookies, no IP addresses stored (country is looked up on the server and discarded), visitors are counted per day. People using Do Not Track are not counted. Admin visits and bots are excluded.</p>
     </div>
   )

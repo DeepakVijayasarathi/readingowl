@@ -168,3 +168,10 @@
 .tbl td .share { height:22px }
 .tbl td:has(.share) { vertical-align:middle }
 .schedule-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.schedule-guide>div{padding:14px;border-radius:12px;background:#f8fafc}.schedule-guide b,.schedule-guide span{display:block}.schedule-guide span{color:var(--muted);font-size:.86rem;margin-top:3px}@media(max-width:700px){.schedule-guide{grid-template-columns:1fr}}
+
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--ln);border-radius:14px;padding:12px 16px;background:#fff}
+.todo li b{display:block;color:var(--navy)}.todo li p{margin:3px 0 0;color:var(--muted);font-size:.86rem;line-height:1.45}
+.todo li.red{background:#fff5f5;border-color:#fecaca}.todo li.amber{background:#fffbeb;border-color:#fde68a}
+.todo li button{flex:none;white-space:nowrap}
+@media(max-width:650px){.todo li{flex-direction:column;align-items:flex-start}}
