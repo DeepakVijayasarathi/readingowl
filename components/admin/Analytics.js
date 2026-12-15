@@ -73,11 +73,11 @@ export default function Analytics({ leads }) {
     <div>
       <div className="adm-bar">
         <div className="row">{country && <button className="chip-x" onClick={() => setCountry('')}>Country: {countryName(country)} ✕</button>}</div>
-        <div className="row analytics-actions"><small className="data-fresh">Updated {d.last ? new Date(d.last).toLocaleString() : 'when visits arrive'}</small><button className="btn small ghost" onClick={exportCsv}>Export CSV</button><div className="seg" role="group" aria-label="Date range">{[1, 7, 30, 90, 365].map(r => <button key={r} className={days === r ? 'on' : ''} onClick={() => setDays(r)}>{r === 1 ? 'Today' : r === 365 ? '1 year' : `${r} days`}</button>)}</div></div>
+        <div className="row analytics-actions"><small className="data-fresh">Updated {d.last ? new Date(d.last).toLocaleString() : 'when visits arrive'}</small><button className="btn small ghost" onClick={exportCsv}>Export CSV</button><div className="seg" role="group" aria-label="Date range">{[1, 7, 30, 90, 365].map(r => <button key={r} className={days === r ? 'on' : ''} onClick={() => setDays(r)}>{r === 1 ? 'Today (UTC)' : r === 365 ? '1 year' : `${r} days`}</button>)}</div></div>
       </div>
       {!d.tracking && <p className="help note">No visits recorded yet. Tracking is switched on for the public website; numbers appear here as real visitors arrive. If every visitor shows as “Unknown” country, make sure your web server passes the visitor IP (<code>X-Forwarded-For</code>).</p>}
       <div className="stats">
-        <Stat label="Visitors" value={d.visitors.toLocaleString()} sub={delta(d.visitors, d.prev.visitors)} />
+        <Stat label="Visitors" value={d.visitors.toLocaleString()} sub={days > 1 ? `unique per day · ${delta(d.visitors, d.prev.visitors)}` : delta(d.visitors, d.prev.visitors)} />
         <Stat label="Page views" value={d.pageViews.toLocaleString()} sub={delta(d.pageViews, d.prev.pageViews)} />
         <Stat label="Pages / visitor" value={d.visitors ? (d.pageViews / d.visitors).toFixed(1) : '0'} sub="content depth" />
         <Stat label="Enquiries" value={d.leads} sub={`${conv}% visitor → enquiry`} tone={d.leads ? '' : 'hot'} />
