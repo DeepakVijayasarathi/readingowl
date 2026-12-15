@@ -7,11 +7,11 @@ export const dynamic = 'force-dynamic'
 const fields = SETTINGS_FIELDS.filter(f => f.k)
 
 export async function GET() {
-  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await isAuthed())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   return NextResponse.json(await getSettings())
 }
 export async function PUT(req) {
-  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await isAuthed())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const body = await req.json().catch(() => ({}))
   const data = sanitize(fields, body, true)
   if (data.whatsapp) data.whatsapp = data.whatsapp.replace(/\D/g, '')

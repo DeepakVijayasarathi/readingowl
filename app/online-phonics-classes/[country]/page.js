@@ -15,7 +15,8 @@ export const dynamic = 'force-dynamic'
 
 const HREFLANG = { 'en-IN': '/online-phonics-classes/india', 'en-SG': '/online-phonics-classes/singapore', 'en-AU': '/online-phonics-classes/australia', 'en-AE': '/online-phonics-classes/dubai', 'en-US': '/online-phonics-classes/usa', 'en-GB': '/online-phonics-classes/uk' }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params }) {
+  params = await params
   const l = getLocation(params.country)
   if (!l) return {}
   const title = `Online Phonics Classes in ${l.name}`
@@ -24,6 +25,7 @@ export function generateMetadata({ params }) {
 }
 
 export default async function Country({ params }) {
+  params = await params
   const l = getLocation(params.country)
   if (!l) notFound()
   const [s, programs] = await Promise.all([getSettings(), list('programs', { publishedOnly: true })])

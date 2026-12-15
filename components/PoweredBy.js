@@ -5,7 +5,7 @@ import path from 'path'
 export default function PoweredBy({ className = '' }) {
   const hasLogo = fs.existsSync(path.join(process.cwd(), 'public', 'logo', 'meettomanage.png'))
   return (
-    <a className={`powered ${className}`} href="https://meettomanage.cloud/" target="_blank" rel="noopener" aria-label="Powered by Meet to Manage (opens in a new tab)">
+    <a className={`powered ${className}`} href="https://meettomanage.cloud/" target="_blank" rel="noopener">
       <span>Powered by</span>
       {hasLogo
         ? <img src="/logo/meettomanage.png" alt="Meet to Manage" height="28" style={{ height: 28, width: 'auto' }} />

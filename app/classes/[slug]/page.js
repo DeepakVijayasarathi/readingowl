@@ -11,6 +11,7 @@ import CtaBand from '@/components/CtaBand'
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
+  params = await params
   const p = await getProgramBySlug(params.slug)
   if (!p) return {}
   const desc = p.seoDescription || p.description
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Program({ params }) {
+  params = await params
   const [s, p, all] = await Promise.all([getSettings(), getProgramBySlug(params.slug), list('programs', { publishedOnly: true })])
   if (!p) notFound()
   const others = all.filter(x => x.id !== p.id)

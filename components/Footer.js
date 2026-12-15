@@ -13,18 +13,18 @@ export default function Footer({ s, programs = [] }) {
           <p>{s.heroTitle}. Live online phonics classes for kids.</p>
         </div>
         <nav aria-label="Classes">
-          <h4>Classes</h4>
+          <h2 className="ftr-title">Classes</h2>
           {programs.map(p => <Link key={p.id} href={`/classes/${p.slug}`}>{p.name}</Link>)}
           <Link href="/classes">All classes</Link>
           <Link href="/plans">Courses and fees</Link>
           <Link href="/book-demo">Book a demo</Link>
         </nav>
         <nav aria-label="Where we teach">
-          <h4>Where we teach</h4>
+          <h2 className="ftr-title">Where we teach</h2>
           {LOCATIONS.map(l => <Link key={l.slug} className="fl" href={`/online-phonics-classes/${l.slug}`}><Flag code={l.code} size={20} />Phonics in {l.name}</Link>)}
         </nav>
         <div>
-          <h4>Contact</h4>
+          <h2 className="ftr-title">Contact</h2>
           {s.phone && <a className="fl" href={`tel:${s.phone}`}><Icon name="phone" size={17} /> {s.phone}</a>}
           {s.email && <a className="fl" href={`mailto:${s.email}`}><Icon name="mail" size={17} /> {s.email}</a>}
           {s.instagram && <a className="fl" href={s.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> Instagram</a>}

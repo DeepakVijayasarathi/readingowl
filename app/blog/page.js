@@ -14,6 +14,7 @@ export const metadata = {
 const imageFor = p => p?.coverImage || ({ Activities: '/images/blog/phonics-games-at-home-realistic.webp', 'Parent Guide': '/images/reading-growth-story-realistic.webp', 'Spelling Patterns': '/images/why-phonics-realistic.webp' }[p?.category] || '/images/blog/what-is-phonics-realistic.webp')
 
 export default async function Blog({ searchParams }) {
+  searchParams = await searchParams
   const allPosts = await list('posts', { publishedOnly: true })
   const categories = [...new Set(allPosts.map(p => p.category).filter(Boolean))].sort()
   const active = categories.includes(searchParams?.category) ? searchParams.category : ''

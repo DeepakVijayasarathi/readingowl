@@ -14,6 +14,7 @@ export const dynamic = 'force-dynamic'
 const imageFor = p => p?.coverImage || ({ Activities: '/images/blog/phonics-games-at-home-realistic.webp', 'Parent Guide': '/images/reading-growth-story-realistic.webp', 'Spelling Patterns': '/images/why-phonics-realistic.webp' }[p?.category] || '/images/blog/what-is-phonics-realistic.webp')
 
 export async function generateMetadata({ params }) {
+  params = await params
   const p = await getPostBySlug(params.slug)
   if (!p) return {}
   const desc = p.seoDescription || p.excerpt
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Post({ params }) {
+  params = await params
   const [s, p, all] = await Promise.all([getSettings(), getPostBySlug(params.slug), list('posts', { publishedOnly: true })])
   if (!p) notFound()
   const more = all.filter(x => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3)

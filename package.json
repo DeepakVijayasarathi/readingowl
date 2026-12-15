@@ -8,11 +8,10 @@
     "start": "next start"
   },
   "dependencies": {
-    "geoip-country": "^5.0.202612121227",
-    "next": "^14.2.18",
+    "next": "^16.5.1",
     "nodemailer": "^10.6.7",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "d3-geo": "^3.1.2",

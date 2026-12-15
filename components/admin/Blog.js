@@ -7,6 +7,11 @@ import { slugify } from '@/lib/slug'
 
 const F = Object.fromEntries(SCHEMAS.posts.fields.map(f => [f.k, f]))
 const TONE = { good: 'green', warn: 'amber', bad: 'red' }
+const localDateTime = value => {
+  const date = new Date(value)
+  if (!value || Number.isNaN(date.getTime())) return ''
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+}
 
 export function SerpPreview({ title, url, description, site }) {
   const t = title || 'Untitled'
@@ -25,7 +30,7 @@ export function Meter({ value, min, max, label }) {
 }
 
 function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
-  const [p, setP] = useState(() => ({ ...initial, scheduledAt: initial.scheduledAt ? new Date(initial.scheduledAt).toISOString().slice(0, 16) : '' }))
+  const [p, setP] = useState(() => ({ ...initial, scheduledAt: localDateTime(initial.scheduledAt) }))
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const ta = useRef(null)

@@ -17,7 +17,7 @@ export const metadata = {
 
 export default async function Plans() {
   const [s, plans, rates] = await Promise.all([getSettings(), getPlans(), getRates()])
-  const h = headers()
+  const h = await headers()
   const guess = (h.get('cf-ipcountry') || h.get('x-vercel-ip-country') || h.get('x-country-code') || '').toUpperCase()
   const initial = MARKETS.some(m => m.code === guess) ? guess : 'IN'
   return (
