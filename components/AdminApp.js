@@ -13,7 +13,7 @@ import Settings from './admin/Settings'
 
 const NAV = [
   [null, [['dashboard', 'Dashboard', 'trend']]],
-  ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video']]],
+  ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video'], ['products', 'Shop products', 'file']]],
   ['CRM', [['leads', 'Enquiries', 'inbox']]],
   ['Website', [['analytics', 'Analytics', 'globe'], ['seo', 'SEO center', 'target'], ['settings', 'Settings', 'settings']]],
 ]

@@ -15,8 +15,6 @@ module.exports = {
     const cache = value => [{ key: 'Cache-Control', value }]
     return [
       { source: '/(.*)', headers: securityHeaders },
-      // Hashed build files never change, so browsers may keep them for a year.
-      { source: '/_next/static/:path*', headers: cache('public, max-age=31536000, immutable') },
       // Images keep their file name when edited only if replaced in place, so cache for 30 days and refresh quietly after that.
       { source: '/(images|logo|flags)/:path*', headers: cache('public, max-age=2592000, stale-while-revalidate=604800') },
     ]

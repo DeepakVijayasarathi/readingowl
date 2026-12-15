@@ -16,7 +16,7 @@ import Reels from '@/components/Reels'
 import ReviewsRoll from '@/components/ReviewsRoll'
 import Faq from '@/components/Faq'
 import EnquiryForm from '@/components/EnquiryForm'
-import Playground from '@/components/Playground'
+import { SUBJECTS } from '@/lib/subjects'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,11 +31,9 @@ const FEATURES = [
 ]
 
 export default async function Home() {
-  const [s, programs, reelsRaw, reviews, posts, faqs] = await Promise.all([
-    getSettings(), list('programs', { publishedOnly: true }), list('reels', { publishedOnly: true }),
-    list('reviews', { publishedOnly: true }), list('posts', { publishedOnly: true }), list('faqs', { publishedOnly: true }),
+  const [s, programs, reviews, faqs] = await Promise.all([
+    getSettings(), list('programs', { publishedOnly: true }), list('reviews', { publishedOnly: true }), list('faqs', { publishedOnly: true }),
   ])
-  const reels = reelsRaw.map(r => ({ ...r, embed: reelEmbed(r.url) })).filter(r => r.embed)
   const wa = waLink(s)
   const demo = '#book-demo'
   const marquee = [...LOCATIONS, ...LOCATIONS]
@@ -84,6 +82,7 @@ export default async function Home() {
         ))}
       </div>
 
+
       <section id="problem" className="sec alt">
         <div className="wrap">
           <Reveal><span className="eyebrow">Sound familiar?</span><h2 className="t">When reading feels hard, children lose confidence</h2>
@@ -119,192 +118,26 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="subjects" className="sec">
+        <div className="wrap">
+          <Reveal><span className="eyebrow">More than phonics</span><h2 className="t">Four subjects, one friendly classroom</h2>
+            <p className="lead">Phonics is where reading begins. As your child grows, they can carry on with grammar, creative writing and public speaking with the same teachers.</p></Reveal>
+          <div className="grid">
+            {SUBJECTS.map(x => (
+              <Link key={x.id} href={`/subjects#${x.id}`} className="card">
+                <div className="ico"><Icon name={x.icon} size={30} /></div><h3>{x.name}</h3><p>{x.short}</p>
+                <span className="link">Learn more <Icon name="arrow" size={16} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="find-level" className="sec alt">
         <div className="wrap">
           <Reveal><span className="eyebrow">Find your level</span><h2 className="t">Not sure where your child should start?</h2>
             <p className="lead">Answer one quick question and we will suggest a starting level.</p></Reveal>
           <Reveal delay={100}><LevelQuiz waBase={`https://wa.me/${s.whatsapp}`} /></Reveal>
-        </div>
-      </section>
-
-      <section id="book-demo" className="sec">
-        <div className="wrap">
-          <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a live demo class</h2>
-            <p className="lead">Choose a time that suits your family. Your child joins a live demo class and we suggest the right starting level.</p></Reveal>
-          <div className="book-grid">
-            <DemoSide s={s} wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} />
-            <Reveal delay={120}><DemoEmbed wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} /></Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec dark how-section">
-        <div className="wrap">
-          <Reveal><span className="eyebrow" style={{ color: 'var(--y)' }}>Their reading story</span><h2 className="t">From first sounds to a confident reader</h2>
-            <p className="lead">Every child&apos;s journey unfolds one joyful step at a time—with patient, personal guidance in every class.</p></Reveal>
-          <div className="flow">
-            {[
-              ['speaker', 'Discover every sound', 'Your child learns to recognise letters and say their sounds through playful, interactive activities.'],
-              ['sparkles', 'Blend sounds into words', 'With gentle practice, separate sounds begin to click together into words, sentences and little stories.'],
-              ['book', 'Read with confidence', 'Your child grows into a happy, independent reader—ready to explore books and express bright ideas.'],
-            ].map(([ic, t, d], i) => (
-              <Reveal key={t} delay={i * 140} className="flow-item">
-                <div className="flow-card">
-                  <div className="growth-image" aria-hidden="true">
-                    <img src="/images/reading-growth-story-realistic.webp" alt="" loading="lazy" />
-                    <span className="flow-no">Step 0{i + 1}</span>
-                  </div>
-                  <div className="flow-body">
-                    <span className="flow-ico"><Icon name={ic} size={26} /></span>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="story-finish"><Icon name="star" size={18} /> The happy ending: a confident, independent reader</div>
-          <div className="flow-cta">
-            <a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a>
-            <span>or <a href="#contact">send us a message</a></span>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap band rev">
-          <Reveal><img className="feature-img live-class-img" src="/images/live-online-class-realtime.webp" alt="Teacher and child enjoying a real-time online phonics class" loading="lazy" /></Reveal>
-          <Reveal delay={120}>
-            <span className="eyebrow">What we offer</span>
-            <h2 className="t">Personal attention in every class</h2>
-            <ul>
-              <li>Live online classes, one-to-one or in small groups of 2 to 4 children, two to three per week</li><li>Your child gets the teacher&apos;s focused attention</li><li>Digital worksheets</li>
-              <li>Interactive games and activities</li><li>Regular updates to parents</li>
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="teacher" className="sec alt">
-        <div className="wrap band">
-          <Reveal><img className="feature-img teacher-home" src="/images/teacher-portrait-v2.webp" alt="Smiling phonics teacher in a bright home teaching corner with colourful letter cards and books" loading="lazy" /></Reveal>
-          <Reveal delay={120}>
-            <span className="eyebrow">Your child&apos;s teacher</span>
-            <h2 className="t">Patient, personal, at your child&apos;s pace</h2>
-            <p className="ab-p">Classes are one-to-one or in small groups of 2 to 4 children, so lessons move at your child&apos;s pace and no one gets left behind.</p>
-            <ul>
-              <li>Structured phonics curriculum, built step by step</li>
-              <li>Regular practice and revision</li>
-              <li>Focus on reading and spelling skills</li>
-              <li>Regular updates to parents</li>
-            </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Meet the teacher in a demo</a></div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="owl-phonics" className="sec alt">
-        <div className="wrap">
-          <Reveal><span className="eyebrow">Reading Owl Phonics</span><h2 className="t">Reading Owl Phonics: learning that feels like play</h2>
-            <p className="lead">A complete learning experience for your child: live classes, fun games and a parent app, all under the Reading Owl Phonics name.</p></Reveal>
-          <Reveal>
-            <div className="live-head">
-              <span className="ico"><Icon name="monitor" size={28} /></span>
-              <h3>Live online classes</h3>
-              <ul>
-                <li>Join in one tap from a phone, tablet or laptop, with no download and no sign-up.</li>
-                <li>Your child sees the teacher, the whiteboard and shared screens, and can raise a hand and chat.</li>
-                <li>Works smoothly on mobile, with a layout like the video calls you already know.</li>
-                <li>Your child waits in a safe lobby until the teacher lets them in.</li>
-              </ul>
-            </div>
-          </Reveal>
-          <div className="shots" style={{ marginTop: 20, marginBottom: 20 }}>
-            <Reveal><figure className="shot"><img src="/images/classroom-live.webp" alt="Live online phonics class with the teacher showing a letter card and the child learning" width="1140" height="1050" loading="lazy" /><figcaption><b>See and hear the teacher</b> Your child joins live and learns face to face.</figcaption></figure></Reveal>
-            <Reveal delay={120}><figure className="shot"><img src="/images/classroom-board.webp" alt="Live class with an interactive whiteboard where the child blends the sounds c-a-t" width="1140" height="1050" loading="lazy" /><figcaption><b>Interactive whiteboard</b> Blend sounds, draw and play together on a shared board.</figcaption></figure></Reveal>
-          </div>
-          <div className="feat">
-            {FEATURES.map(([ic, t, items], i) => (
-              <Reveal key={t} delay={i * 80}>
-                <div className={`feat-card c${i}`}>
-                  <span className="ico"><Icon name={ic} size={28} /></span>
-                  <h3>{t}</h3>
-                  <ul>{items.map(x => <li key={x}>{x}</li>)}</ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></p>
-        </div>
-      </section>
-
-      <section id="mobile-app" className="sec">
-        <div className="wrap band">
-          <Reveal>
-            <span className="eyebrow">Mobile app</span>
-            <h2 className="t">Everything for your child, in your pocket</h2>
-            <p className="ab-p">See what is next, join class in one tap and keep track of your child&apos;s learning from your phone.</p>
-            <ul>
-              <li>See your child&apos;s next class and join in one tap</li>
-              <li>Class schedule, updates and reminders in one place</li>
-              <li>Progress and certificates your child earns</li>
-              <li>Assignments, learning resources and online fee payment</li>
-              <li>Instant help with doubts between classes</li>
-            </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a><a className="btn ghost" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={19} /> Student login</a></div>
-            <PoweredBy />
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="phones">
-              <img className="phonics-app-preview" src="/images/phonics-parent-app.webp" alt="Reading Owl parent app: home screen with the next class and a Join class button, and the upcoming classes schedule" width="1140" height="1050" loading="lazy" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="reels" className="sec alt">
-        <div className="wrap">
-          <Reveal><span className="eyebrow">Watch &amp; learn</span><h2 className="t">See us in action</h2>
-            <p className="lead">Short reels from our classes and reading tips for parents.</p></Reveal>
-          {reels.length ? <Reels reels={reels} /> : <p className="center"><a className="btn" href={s.instagram} target="_blank" rel="noreferrer">Watch our reels on Instagram</a></p>}
-          <p className="center" style={{ marginTop: 28 }}><a className="link" href={s.instagram} target="_blank" rel="noreferrer">Follow us on Instagram <Icon name="arrow" size={16} /></a></p>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap band">
-          <Reveal>
-            <span className="eyebrow">Why phonics?</span>
-            <h2 className="t">Sounds first, so reading makes sense</h2>
-            <p className="lead" style={{ textAlign: 'left', margin: 0 }}>Phonics shows children how letters and sounds work together to form words. Through our programme, children learn to:</p>
-            <ul>
-              <li>Recognise letters and their sounds</li><li>Blend sounds to read words</li><li>Break words into individual sounds</li>
-              <li>Understand spelling patterns and rules</li><li>Read unfamiliar words independently</li><li>Develop reading accuracy and fluency</li>
-            </ul>
-          </Reveal>
-          <Reveal delay={120}><img className="feature-img" src="/images/why-phonics-realistic.webp" alt="Child sounding out cat with letter tiles" loading="lazy" /></Reveal>
-        </div>
-      </section>
-
-      <section className="sec alt">
-        <div className="wrap">
-          <Reveal><span className="eyebrow">Why Reading Owl</span><h2 className="t">Why parents choose us</h2></Reveal>
-          <div className="bento" style={{ marginTop: 40 }}>
-            <div className="bx w2 hl"><div className="ico"><Icon name="target" size={30} /></div><h3>Structured phonics curriculum</h3><p>Children learn how letters and sounds work together, so they can decode unfamiliar words instead of memorising them.</p></div>
-            <div className="bx"><div className="ico"><Icon name="monitor" size={30} /></div><h3>One-to-one or small groups</h3><p>One-to-one, or small groups of 2 to 4 children, 2-3 times a week.</p></div>
-            <div className="bx"><div className="ico"><Icon name="smile" size={30} /></div><h3>Paced to your child</h3><p>Because classes are small, lessons follow your child&apos;s progress, with regular parent updates.</p></div>
-            <div className="bx w2"><div className="ico"><Icon name="globe" size={30} /></div><h3>Global classroom</h3><p>Families across six regions learn with us.</p></div>
-            <div className="bx w2"><div className="ico"><Icon name="trend" size={30} /></div><h3>Practice and revision</h3><p>Regular practice with a focus on reading and spelling skills, one step at a time.</p></div>
-          </div>
-          <p className="center" style={{ marginTop: 36 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a></p>
-        </div>
-      </section>
-
-      <section id="play" className="sec">
-        <div className="wrap">
-          <Reveal><span className="eyebrow">Try it</span><h2 className="t">Play with phonics right here</h2>
-            <p className="lead">A little taste of how we make learning to read playful. Turn your sound on!</p></Reveal>
-          <Playground />
         </div>
       </section>
 
@@ -318,6 +151,17 @@ export default async function Home() {
         </section>
       )}
 
+      <section id="explore" className="sec">
+        <div className="wrap">
+          <Reveal><span className="eyebrow">Explore more</span><h2 className="t">See how it all works</h2></Reveal>
+          <div className="grid">
+            <Link href="/how-it-works" className="card"><div className="ico"><Icon name="target" size={30} /></div><h3>How it works</h3><p>From your first demo to a confident reader: the steps, the teacher and what each class looks like.</p><span className="link">See how it works <Icon name="arrow" size={16} /></span></Link>
+            <Link href="/app-and-games" className="card"><div className="ico"><Icon name="play" size={30} /></div><h3>App, games and reels</h3><p>The parent app, learning games and short clips from our classes.</p><span className="link">Take a look <Icon name="arrow" size={16} /></span></Link>
+            <Link href="/shop" className="card"><div className="ico"><Icon name="book" size={30} /></div><h3>Story books and worksheets</h3><p>Specially created story books and worksheets to practise at home.</p><span className="link">Visit the shop <Icon name="arrow" size={16} /></span></Link>
+          </div>
+        </div>
+      </section>
+
       <section id="where" className="sec alt">
         <div className="wrap">
           <Reveal><span className="eyebrow">Worldwide</span><h2 className="t">Online phonics classes across the world</h2>
@@ -329,44 +173,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {posts.length > 0 && (
-        <section id="blog" className="sec">
-          <div className="wrap">
-            <Reveal><span className="eyebrow">Parent corner</span><h2 className="t">From our blog</h2>
-              <p className="lead">Reading tips and phonics ideas for parents.</p></Reveal>
-            <div className="grid">
-              {posts.slice(0, 3).map(p => (
-                <Link href={`/blog/${p.slug}`} className="post" key={p.id}>
-                  {p.coverImage ? <img src={p.coverImage} alt="" loading="lazy" /> : <div className="post-ph" aria-hidden="true"><Icon name="book" size={56} /></div>}
-                  <div className="post-b"><span className="tag">{p.category}</span><h3>{p.title}</h3><p>{p.excerpt}</p><small>{fmtDate(p.date)}</small></div>
-                </Link>
-              ))}
-            </div>
-            <p className="center" style={{ marginTop: 28 }}><Link className="link" href="/blog">Read all articles <Icon name="arrow" size={16} /></Link></p>
-          </div>
-        </section>
-      )}
-
       {faqs.length > 0 && (
         <section id="faq" className="sec alt">
           <div className="wrap"><Reveal><span className="eyebrow">FAQ</span><h2 className="t">Questions parents ask</h2></Reveal><div style={{ marginTop: 34 }}><Faq items={faqs} /></div></div>
         </section>
       )}
 
-      <section id="contact" className="sec">
+      <section id="book-demo" className="sec">
         <div className="wrap">
-          <Reveal><span className="eyebrow">Contact us</span><h2 className="t">Get in touch</h2>
-            <p className="lead">Tell us a little about your child and we will get in touch.</p></Reveal>
-          <div className="contact-grid">
-            <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
-            <div className="contact-info">
-              <h3>Prefer to talk?</h3>
-              <a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a>
-              <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
-              {s.phone && <a className="line" href={`tel:${s.phone}`}><Icon name="phone" size={18} /> {s.phone}</a>}
-              {s.email && <a className="line" href={`mailto:${s.email}`}><Icon name="mail" size={18} /> {s.email}</a>}
-              {s.instagram && <a className="line" href={s.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={18} /> Instagram</a>}
-            </div>
+          <Reveal><span className="eyebrow">Book a demo</span><h2 className="t">Meet the teacher in a live demo class</h2>
+            <p className="lead">Choose a time that suits your family. Your child joins a live demo class and we suggest the right starting level.</p></Reveal>
+          <div className="book-grid">
+            <DemoSide s={s} wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} />
+            <Reveal delay={120}><DemoEmbed wa={waLink(s, 'Hi Reading Owl! I would like to book a demo class for my child.')} /></Reveal>
           </div>
         </div>
       </section>

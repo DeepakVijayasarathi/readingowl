@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Icon from '@/components/Icon'
 
-const LINKS = [['/', 'Home'], ['/classes', 'Classes'], ['/plans', 'Courses'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']]
+const LINKS = [['/', 'Home'], ['/classes', 'Classes'], ['/subjects', 'Subjects'], ['/plans', 'Courses'], ['/shop', 'Shop'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']]
 
 const LOGIN = 'https://meettomanage.cloud/login'
 
@@ -26,7 +26,7 @@ export default function Header({ wa, cta }) {
         </Link>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'x' : 'menu'} size={26} /></button>
         <nav aria-label="Main" className={open ? 'open' : ''}>
-          {LINKS.map(([h, t]) => <Link key={h} href={h} className={(act(h) ? 'act' : '') + (h === '/' ? ' nav-home' : '')} onClick={() => setOpen(false)}>{t}</Link>)}
+          {LINKS.map(([h, t]) => <Link key={h} href={h} className={(act(h) ? 'act' : '') + (h === '/' ? ' nav-home' : '') + (h === '/contact' ? ' nav-contact' : '')} onClick={() => setOpen(false)}>{t}</Link>)}
           <Link href="/#find-level" className="level-link" onClick={() => setOpen(false)}><Icon name="sparkles" size={16} /> <span className="ll-long">Find your level</span><span className="ll-short">Find level</span></Link>
           <a className="login-link" href={LOGIN} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><Icon name="user" size={17} /> <span className="ll-long">Student login</span><span className="ll-short">Login</span></a>
           <a className="btn small" href={wa}>{cta}</a>
