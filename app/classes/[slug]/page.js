@@ -27,7 +27,7 @@ export default async function Program({ params }) {
     '@context': 'https://schema.org', '@type': 'Course', name: p.name, description: p.seoDescription || p.description,
     url: `${SITE_URL}/classes/${p.slug}`, provider: { '@type': 'EducationalOrganization', name: s.businessName, url: SITE_URL },
     inLanguage: 'en', educationalLevel: 'Beginner', teaches: 'Phonics, reading and spelling',
-    audience: { '@type': 'PeopleAudience', suggestedMinAge: 3.5 },
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: parseFloat(p.age) || 3.5 },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', instructor: { '@type': 'Organization', name: s.businessName } },
   }
   const toc = headings(p.details)

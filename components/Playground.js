@@ -61,7 +61,7 @@ export default function Playground() {
     setAnswer(letter)
     const isCorrect = letter === correct
     if (isCorrect) setScore(value => value + 1)
-    chime(isCorrect); speak(isCorrect ? `${correct}, ${item.word}. Great job!` : `Try again. ${item.clue}`)
+    chime(isCorrect); speak(isCorrect ? `${item.word}. Great job!` : `Try again. Listen: ${item.word}`)
   }
   function next() {
     if (round === ROUNDS.length - 1) { setFinished(true); return }
@@ -79,7 +79,7 @@ export default function Playground() {
         <div className="game-picture"><img src={`/images/phonics/${item.image}.webp`} alt={item.word} /><strong>{item.clue}</strong></div>
         <button className="listen-btn" onClick={() => speak(item.word)}><Icon name="speaker" size={18} /> Listen</button>
         <div className="answer-grid">{item.options.map(letter => { const state = answer ? letter === correct ? 'correct' : letter === answer ? 'wrong' : 'muted' : ''; return <button key={letter} className={state} onClick={() => choose(letter)}>{letter}</button> })}</div>
-        <div className={`game-feedback ${answer === correct ? 'good' : answer ? 'bad' : ''}`} aria-live="polite">{answer === correct ? `Great! ${correct} makes ${item.word}.` : answer ? `Almost! Listen and look again—the answer is ${correct}.` : 'Choose one letter to complete the word.'}</div>
+        <div className={`game-feedback ${answer === correct ? 'good' : answer ? 'bad' : ''}`} aria-live="polite">{answer === correct ? `Great! You found the first sound in ${item.word}.` : answer ? `Almost! Listen to the word again and think about its first sound.` : 'Choose one letter to complete the word.'}</div>
         {answer && <button className="btn small game-next" onClick={next}>{round === ROUNDS.length - 1 ? 'See my score' : 'Next round'} <Icon name="arrow" size={16} /></button>}
       </div>}
     </div>

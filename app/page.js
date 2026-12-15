@@ -27,7 +27,7 @@ const FEATURES = [
   ['play', 'Learning games', ['Phonics practice through games your child actually wants to play.', 'Teachers celebrate good work live in class.']],
   ['calendar', 'Parent app', ['Class schedule, updates and reminders in one place.', 'Progress and certificates your child earns.', 'Assignments and learning resources.', 'Pay fees online.']],
   ['message', 'Ask a Doubt', ['Your child gets instant help with questions between classes from our built-in assistant.']],
-  ['shield', 'Safe and simple', ['Your own secure Owl Phonics login.', 'Parents, teachers and staff each see only what they need.']],
+  ['shield', 'Safe and simple', ['Your own secure Reading Owl Phonics login.', 'Parents, teachers and staff each see only what they need.']],
 ]
 
 export default async function Home() {
@@ -205,8 +205,8 @@ export default async function Home() {
 
       <section id="owl-phonics" className="sec alt">
         <div className="wrap">
-          <Reveal><span className="eyebrow">Owl Phonics</span><h2 className="t">Owl Phonics: learning that feels like play</h2>
-            <p className="lead">A complete learning experience for your child: live classes, fun games and a parent app, all under the Owl Phonics name.</p></Reveal>
+          <Reveal><span className="eyebrow">Reading Owl Phonics</span><h2 className="t">Reading Owl Phonics: learning that feels like play</h2>
+            <p className="lead">A complete learning experience for your child: live classes, fun games and a parent app, all under the Reading Owl Phonics name.</p></Reveal>
           <Reveal>
             <div className="live-head">
               <span className="ico"><Icon name="monitor" size={28} /></span>

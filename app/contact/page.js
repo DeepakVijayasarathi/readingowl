@@ -33,6 +33,7 @@ export default async function Contact() {
           {s.phone && <a className="line" href={`tel:${s.phone}`}><Icon name="phone" size={18} /> {s.phone}</a>}
           {s.email && <a className="line" href={`mailto:${s.email}`}><Icon name="mail" size={18} /> {s.email}</a>}
           {s.instagram && <a className="line" href={s.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={18} /> Instagram</a>}
+          {s.facebook && <a className="line" href={s.facebook} target="_blank" rel="noreferrer"><Icon name="facebook" size={18} /> Facebook</a>}
         </div>
       </div></div></section>
     </Shell>

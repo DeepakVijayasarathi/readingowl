@@ -1023,3 +1023,11 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
   .pl-dc,.rv-more{min-height:44px}
 }
 .glass-stats span{font-size:.76rem}
+
+/* highlighted "Find your level" shortcut in the main bar */
+.hdr nav a.level-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c5cff,#d6338a);box-shadow:0 6px 16px rgba(124,92,255,.28);white-space:nowrap}
+.hdr nav a.level-link:hover{filter:brightness(1.06);color:#fff}
+@media(max-width:1100px){.hdr nav a.level-link{justify-content:center;padding:12px 14px}}
+@media(min-width:1101px) and (max-width:1240px){.hdr nav a.level-link{padding:8px 10px}}
+/* keep the nav clear of the logo on mid-width desktops: the logo already links home */
+@media(min-width:1101px){.hdr nav a.nav-home{display:none}.ll-long{display:none!important}.ll-short{display:inline!important}.hdr nav a:not(.btn):not(.login-link):not(.level-link){padding:8px 9px}}
