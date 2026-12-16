@@ -37,6 +37,7 @@ function Detail({ lead, onSaved, onDeleted }) {
         {lead.src && <><dt>Found us via</dt><dd>{srcLabel(lead.src)}{lead.eng ? ` (${lead.eng})` : ''}{lead.ref ? ` · ${lead.ref}` : ''}</dd></>}
         {lead.landing && <><dt>Arrived on</dt><dd>{lead.landing}</dd></>}
         {lead.page && <><dt>Enquired on</dt><dd>{lead.page}</dd></>}
+        {lead.intent && <><dt>Interested in</dt><dd>{lead.intent.replaceAll('-', ' ')}</dd></>}
       </dl>
       <h4>Their message</h4>
       <p className="quote">{lead.message || <i>No message left.</i>}</p>
@@ -70,6 +71,7 @@ export default function Enquiries({ leads, reload }) {
     download(`enquiries-${today()}.csv`, toCsv(rows, [
       { l: 'Received', get: r => r.createdAt }, { l: 'Name', get: r => r.name }, { l: 'Phone', get: r => r.phone }, { l: 'Email', get: r => r.email },
       { l: 'Country', get: r => r.country }, { l: 'Child age', get: r => r.childAge }, { l: 'Status', get: r => r.status || 'new' },
+      { l: 'Interest', get: r => r.intent },
       { l: 'Follow-up', get: r => r.followUp }, { l: 'Message', get: r => r.message }, { l: 'Notes', get: r => r.notes },
     ]))
   }

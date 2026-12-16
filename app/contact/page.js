@@ -25,7 +25,7 @@ export default async function Contact() {
         <p>Ask us about classes, timings or which program suits your child.</p>
       </div>
       <section className="sec"><div className="wrap"><div className="contact-grid">
-        <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
+        <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} intent="contact-page" />
         <div className="contact-info">
           <h2 style={{ fontSize: '1.5rem' }}>Prefer to talk?</h2>
           <a className="btn" href="/book-demo"><Icon name="calendar" size={19} /> Book a demo</a>

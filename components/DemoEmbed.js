@@ -13,7 +13,11 @@ export default function DemoEmbed({ wa }) {
       const d = e.data
       if (!d || d.source !== 'meettomanage') return
       if (d.type === 'resize' && frame.current && Number(d.height) > 0) frame.current.style.height = Math.round(d.height) + 'px'
-      if (d.type === 'demo-booked') setBooked(true)
+      if (d.type === 'demo-booked') {
+        setBooked(true)
+        const body = JSON.stringify({ p: location.pathname, a: 'demo_booked' })
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))
+      }
     }
     window.addEventListener('message', onMsg)
     return () => window.removeEventListener('message', onMsg)

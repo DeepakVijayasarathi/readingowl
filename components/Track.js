@@ -16,5 +16,20 @@ export default function Track() {
     const t = setTimeout(() => { navigator.sendBeacon ? navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' })) : fetch('/api/track', { method: 'POST', body, keepalive: true }) }, 300)
     return () => clearTimeout(t)
   }, [path])
+  useEffect(() => {
+    if (!path || path.startsWith('/admin')) return
+    const click = e => {
+      const link = e.target.closest('a')
+      if (!link) return
+      const href = link.getAttribute('href') || ''
+      const action = link.dataset.track || (href.includes('wa.me') ? 'whatsapp_click' : href.includes('book-demo') || href === '#book-demo' ? 'demo_click' : '')
+      if (!action) return
+      const body = JSON.stringify({ p: path, a: action })
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))
+      else fetch('/api/track', { method: 'POST', body, keepalive: true })
+    }
+    document.addEventListener('click', click)
+    return () => document.removeEventListener('click', click)
+  }, [path])
   return null
 }

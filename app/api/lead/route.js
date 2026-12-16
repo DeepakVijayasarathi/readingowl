@@ -14,7 +14,7 @@ export async function POST(req) {
   if (limited('lead:' + ip, 5, 10 * 60 * 1000)) return NextResponse.json({ error: 'Too many requests. Please try later.' }, { status: 429 })
   const b = await req.json().catch(() => ({}))
   if (b.website) return NextResponse.json({ ok: true }) // honeypot
-  const lead = { name: clip(b.name, 100), phone: clip(b.phone, 30), email: clip(b.email, 120), childAge: clip(b.childAge, 30), country: clip(b.country, 60), message: clip(b.message, 1000) }
+  const lead = { name: clip(b.name, 100), phone: clip(b.phone, 30), email: clip(b.email, 120), childAge: clip(b.childAge, 30), country: clip(b.country, 60), message: clip(b.message, 1000), intent: clip(b.intent, 40) }
   if (!lead.name || (!lead.phone && !lead.email)) return NextResponse.json({ error: 'Please add your name and a phone or email.' }, { status: 400 })
 
   // Attribution: which page, which source, which country. No IP is stored.

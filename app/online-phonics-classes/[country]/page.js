@@ -70,7 +70,7 @@ export default async function Country({ params }) {
       <section className="sec alt" id="enquire"><div className="wrap">
         <h2 className="t">Ask about classes in {l.name}</h2>
         <p className="center" style={{ margin: '10px auto 26px', maxWidth: 560, color: 'var(--muted)' }}>Tell us your child&apos;s age and we will suggest a class time in {l.tz.split(' (')[0]}. We reply as soon as we can.</p>
-        <div style={{ maxWidth: 640, margin: '0 auto' }}><EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} defaultCountry={l.name.replace(' & UAE', '')} /></div>
+        <div style={{ maxWidth: 640, margin: '0 auto' }}><EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} defaultCountry={l.name.replace(' & UAE', '')} intent={`country:${l.slug}`} /></div>
       </div></section>
       <CtaBand demo="/book-demo" wa={waLink(s, `Hi Reading Owl! I'm in ${l.name}.`)} cta={s.ctaText} title={`Start phonics from home in ${l.name}`} />
     </Shell>

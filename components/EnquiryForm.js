@@ -8,7 +8,7 @@ function entry() {
   return { page: location.pathname, landing: e.landing || '', ref: e.ref || '', m: e.m || '' }
 }
 
-export default function EnquiryForm({ waBase, cta, defaultCountry = '' }) {
+export default function EnquiryForm({ waBase, cta, defaultCountry = '', intent = 'general' }) {
   const [f, setF] = useState({ name: '', phone: '', email: '', childAge: '', country: defaultCountry, message: '', website: '' })
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
@@ -16,8 +16,9 @@ export default function EnquiryForm({ waBase, cta, defaultCountry = '' }) {
 
   async function submit(e) {
     e.preventDefault()
+    if (!f.phone.trim() && !f.email.trim()) { setErr('Please add a phone number or email so we can reply.'); return }
     setState('sending'); setErr('')
-    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, ...entry() }) })
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, intent, ...entry() }) })
     const d = await r.json().catch(() => ({}))
     if (r.ok) setState('done'); else { setState('idle'); setErr(d.error || 'Something went wrong.') }
   }
@@ -32,21 +33,22 @@ export default function EnquiryForm({ waBase, cta, defaultCountry = '' }) {
     </div>
   )
   return (
-    <form className="form" onSubmit={submit}>
+    <form className="form lead-form" onSubmit={submit}>
+      <div className="lead-form-head"><b>Get a free demo recommendation</b><span>Tell us where to reach you. No payment needed.</span></div>
       <input name="name" autoComplete="name" aria-label="Parent name" placeholder="Parent name *" value={f.name} onChange={set('name')} required maxLength={100} />
       <div className="two">
         <input name="phone" autoComplete="tel" aria-label="Phone or WhatsApp number" placeholder="Phone / WhatsApp" value={f.phone} onChange={set('phone')} maxLength={30} inputMode="tel" />
         <input name="email" autoComplete="email" aria-label="Email" placeholder="Email" type="email" value={f.email} onChange={set('email')} maxLength={120} />
       </div>
-      <div className="two">
-        <input name="childAge" aria-label="Child's age" placeholder="Child's age" value={f.childAge} onChange={set('childAge')} maxLength={30} />
+      <input name="childAge" aria-label="Child's age" placeholder="Child's age (optional)" value={f.childAge} onChange={set('childAge')} maxLength={30} />
+      <details className="lead-more"><summary>Add country or a message (optional)</summary>
         <input name="country" autoComplete="country-name" aria-label="Country" placeholder="Country" value={f.country} onChange={set('country')} maxLength={60} />
-      </div>
-      <textarea name="message" aria-label="Message" placeholder="Anything you'd like to tell us? (optional)" rows={3} value={f.message} onChange={set('message')} maxLength={1000} />
+        <textarea name="message" aria-label="Message" placeholder="What would you like help with?" rows={2} value={f.message} onChange={set('message')} maxLength={1000} />
+      </details>
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
       {err && <p className="err">{err}</p>}
-      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
-      <small>Add a phone number or email so we can reach you.</small>
+      <button className="btn lead-submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request my free demo'}</button>
+      <small className="privacy-note"><Icon name="shield" size={14} /> Add a phone number or email. We only use it to reply.</small>
     </form>
   )
 }

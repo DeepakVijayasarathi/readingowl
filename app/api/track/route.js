@@ -21,6 +21,7 @@ export async function POST(req) {
   const t = Date.now()
   await record({
     t, p, c: countryOf(req.headers), d: deviceOf(ua), v: visitorHash(req.headers, ua, new Date(t).toISOString().slice(0, 10)),
+    ...(b.a && /^(demo_click|whatsapp_click|demo_booked)$/.test(b.a) ? { a: b.a } : {}),
     ...(b.n ? { n: 1 } : {}),
     ...(b.e ? { e: 1, s: src, ...(eng ? { eng } : {}), ...(refHost && src === 'referral' ? { r: refHost.replace(/^www\./, '') } : {}) } : {}),
   }).catch(() => {})

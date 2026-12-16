@@ -74,7 +74,7 @@ export default async function Post({ params }) {
           <div id="enquire" style={{ marginTop: 28 }}>
             <h3 style={{ marginBottom: 6 }}>Get a free callback</h3>
             <p style={{ color: 'var(--muted)', marginBottom: 14 }}>Leave your details and we will message you about a demo class for your child.</p>
-            <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} />
+            <EnquiryForm waBase={`https://wa.me/${s.whatsapp}`} cta={s.ctaText} intent={`blog:${p.slug}`} />
           </div>
         </article>
         <aside className="side">
