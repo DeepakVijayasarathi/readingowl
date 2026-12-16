@@ -147,7 +147,7 @@ export default function Analytics({ leads }) {
       <Card title="Data quality" action={<small className="muted">How far to trust these numbers</small>}>
         <ul className="mini">
           <li><div><b>Tracked page views</b><small>Bots, admin pages and Do Not Track visitors are excluded</small></div><div className="r"><b>{d.quality.events.toLocaleString()}</b></div></li>
-          <li><div><b>Country known</b><small>{d.quality.unknownPct > 30 ? 'Low: the web server is not forwarding a country header (for example cf-ipcountry from Cloudflare)' : 'Healthy'}</small></div><div className="r"><Pill tone={d.quality.unknownPct > 30 ? 'amber' : 'green'}>{100 - d.quality.unknownPct}%</Pill></div></li>
+          <li><div><b>Country known</b><small>{d.quality.unknownPct > 30 ? 'Low: many of these visits were recorded before country lookup was switched on, or came from addresses that could not be matched' : 'Healthy'}</small></div><div className="r"><Pill tone={d.quality.unknownPct > 30 ? 'amber' : 'green'}>{100 - d.quality.unknownPct}%</Pill></div></li>
           <li><div><b>Visitors</b><small>Counted per day, so a returning visitor on another day is counted again</small></div><div className="r"><b>{d.visitors.toLocaleString()}</b></div></li>
           <li><div><b>Enquiries</b><small>Taken from the enquiries list, so they are exact</small></div><div className="r"><b>{d.leads}</b></div></li>
         </ul>

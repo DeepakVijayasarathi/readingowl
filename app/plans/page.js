@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { headers } from 'next/headers'
+import { countryOf } from '@/lib/analytics'
 import { getSettings } from '@/lib/db'
 import { waLink } from '@/lib/format'
 import { JsonLd, breadcrumbLd } from '@/lib/seo'
@@ -20,7 +21,7 @@ export const metadata = {
 export default async function Plans() {
   const [s, plans, rates] = await Promise.all([getSettings(), getPlans(), getRates()])
   const h = await headers()
-  const guess = (h.get('cf-ipcountry') || h.get('x-vercel-ip-country') || h.get('x-country-code') || '').toUpperCase()
+  const guess = countryOf(h)
   const initial = MARKETS.some(m => m.code === guess) ? guess : 'IN'
   return (
     <Shell>

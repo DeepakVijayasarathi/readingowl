@@ -28,7 +28,7 @@ function suggestions({ leads, posts, analytics: a, scored }) {
   const weak = scored.filter(p => p.published && p._s.score < 60)
   if (weak.length) out.push({ p: 3, tone: 'amber', t: `${weak.length} published post${weak.length === 1 ? ' scores' : 's score'} under 60 for SEO`, d: `Start with "${weak.sort((x, y) => x._s.score - y._s.score)[0].title}".`, go: 'posts', cta: 'Improve posts' })
   if (a?.tracking) {
-    if (a.quality?.unknownPct > 30) out.push({ p: 2, tone: 'amber', t: `${a.quality.unknownPct}% of visits have no country`, d: 'Ask your host to pass a country header (Cloudflare cf-ipcountry) so the market numbers are reliable.', go: 'analytics', cta: 'View analytics' })
+    if (a.quality?.unknownPct > 30) out.push({ p: 2, tone: 'amber', t: `${a.quality.unknownPct}% of visits have no country`, d: 'Older visits cannot be looked up again because no IP address is stored. The share should fall as new visits arrive.', go: 'analytics', cta: 'View analytics' })
     if (a.visitors >= 30 && a.leads === 0) out.push({ p: 1, tone: 'red', t: 'Visitors but no enquiries', d: `${a.visitors} visitors in 30 days and none enquired. Check the demo form and put a Book a demo button above the fold on top pages.`, go: 'analytics', cta: 'View analytics' })
     const gap = (a.countries || []).filter(c => c.code !== 'ZZ' && c.visitors >= 10 && c.leads === 0)[0]
     if (gap) out.push({ p: 3, tone: 'purple', t: `${gap.visitors} visitors from ${gap.code} and no enquiries`, d: 'Consider a page or message written for that market, with local timings and fees.', go: 'analytics', cta: 'View analytics' })
