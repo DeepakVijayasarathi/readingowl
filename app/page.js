@@ -43,7 +43,7 @@ export default async function Home() {
 
   return (
     <Shell>
-      <JsonLd data={[orgLd(s), faqLd(faqs), { '@context': 'https://schema.org', '@type': 'WebSite', name: s.businessName, url: SITE_URL }]} />
+      <JsonLd data={[orgLd(s), faqLd(faqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: s.businessName, url: SITE_URL, publisher: { '@id': `${SITE_URL}/#org` }, inLanguage: 'en' }]} />
 
       <div className="hero">
         <div className="blob b1" /><div className="blob b2" />
@@ -136,7 +136,7 @@ export default async function Home() {
       <section id="find-level" className="sec alt">
         <div className="wrap">
           <Reveal><span className="eyebrow">Find your level</span><h2 className="t">Not sure where your child should start?</h2>
-            <p className="lead">Answer one quick question and we will suggest a starting level.</p></Reveal>
+            <p className="lead">Answer one quick question and we will suggest a starting level. <Link href="/free-phonics-assessment">Open the full assessment guide</Link>.</p></Reveal>
           <Reveal delay={100}><LevelQuiz waBase={`https://wa.me/${s.whatsapp}`} /></Reveal>
         </div>
       </section>

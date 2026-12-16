@@ -8,6 +8,7 @@ import { JsonLd, breadcrumbLd, readingTime, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import EnquiryForm from '@/components/EnquiryForm'
 import ReadingProgress from '@/components/ReadingProgress'
+import { relatedPosts } from '@/lib/related'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +33,7 @@ export default async function Post({ params }) {
   params = await params
   const [s, p, all] = await Promise.all([getSettings(), getPostBySlug(params.slug), list('posts', { publishedOnly: true })])
   if (!p) notFound()
-  const more = all.filter(x => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3)
+  const more = relatedPosts(p, all)
   const articleText = [p.content, p.contentAppendix].filter(Boolean).join('\n\n')
   const toc = headings(articleText)
   const faqs = articleFaqs(articleText)
@@ -43,7 +44,8 @@ export default async function Post({ params }) {
     '@id': `${url}#article`, datePublished: p.date, dateModified: (p.updatedAt || p.date || '').slice(0, 10), ...(p.focusKeyword ? { keywords: p.focusKeyword } : {}), articleSection: p.category, image: { '@type': 'ImageObject', url: SITE_URL + cover.replace(/\.webp$/, '.png'), caption: p.title }, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'en',
     wordCount: articleText.split(/\s+/).length,
     author: { '@type': 'Person', name: s.authorName || s.businessName, jobTitle: s.authorRole || 'Phonics educator', url: `${SITE_URL}/about`, ...(s.authorImage ? { image: SITE_URL + s.authorImage } : {}), ...(s.authorQualifications ? { description: s.authorQualifications } : {}) },
-    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: s.businessName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo/reading-owl-orange.png` } },
+    publisher: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#org`, name: s.businessName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo/reading-owl-orange.png` } },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog#blog`, name: 'Phonics & Reading Blog' },
   }
   return (
     <Shell>

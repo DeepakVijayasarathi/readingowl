@@ -5,10 +5,12 @@ import { JsonLd, breadcrumbLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import CtaBand from '@/components/CtaBand'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Phonics Glossary for Parents',
-  description: 'Plain-English definitions of common phonics terms: phoneme, grapheme, blending, segmenting, digraph, consonant blend, tricky words, magic e and more.',
+  title: PAGE_META['/phonics-glossary'].title,
+  description: PAGE_META['/phonics-glossary'].description,
   alternates: { canonical: '/phonics-glossary' },
 }
 

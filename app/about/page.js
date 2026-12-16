@@ -7,10 +7,12 @@ import CtaBand from '@/components/CtaBand'
 import Reveal from '@/components/Reveal'
 import Icon from '@/components/Icon'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'About Our Online Phonics Programme',
-  description: 'Reading Owl is a structured online phonics programme with one-to-one and small-group classes that helps children read English independently, step by step.',
+  title: PAGE_META['/about'].title,
+  description: PAGE_META['/about'].description,
   alternates: { canonical: '/about' },
 }
 

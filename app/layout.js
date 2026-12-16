@@ -24,7 +24,7 @@ export async function generateMetadata() {
     keywords: s.seoKeywords,
     ...(s.googleVerification || s.bingVerification ? { verification: { ...(s.googleVerification ? { google: s.googleVerification } : {}), ...(s.bingVerification ? { other: { 'msvalidate.01': s.bingVerification } } : {}) } } : {}),
     applicationName: s.businessName,
-    alternates: { canonical: '/' },
+    alternates: { canonical: '/', types: { 'application/rss+xml': `${SITE_URL}/feed.xml` } },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
     icons: { icon: '/logo/reading-owl-orange.png', apple: '/logo/reading-owl-orange.png' },
     openGraph: { type: 'website', locale: 'en', siteName: s.businessName, title: s.seoTitle, description: s.seoDescription, url: '/', ...(s.ogImage ? { images: [s.ogImage] } : {}) },

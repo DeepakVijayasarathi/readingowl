@@ -7,10 +7,12 @@ import DemoEmbed from '@/components/DemoEmbed'
 import DemoSide from '@/components/DemoSide'
 import Icon from '@/components/Icon'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Book a Phonics Demo Class',
-  description: 'Book a demo class for your child. Meet the teacher in a live online phonics lesson and get a starting level recommendation.',
+  title: PAGE_META['/book-demo'].title,
+  description: PAGE_META['/book-demo'].description,
   alternates: { canonical: '/book-demo' },
 }
 

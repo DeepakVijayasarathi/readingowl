@@ -4,7 +4,7 @@ import Flag from '@/components/Flag'
 import { notFound } from 'next/navigation'
 import { getSettings, list } from '@/lib/db'
 import { waLink, demoLink, SITE_URL } from '@/lib/format'
-import { LOCATIONS, getLocation } from '@/lib/locations'
+import { LOCATIONS, getLocation, locationMeta } from '@/lib/locations'
 import { JsonLd, breadcrumbLd, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import Faq from '@/components/Faq'
@@ -19,8 +19,7 @@ export async function generateMetadata({ params }) {
   params = await params
   const l = getLocation(params.country)
   if (!l) return {}
-  const title = `Online Phonics Classes in ${l.name}`
-  const description = `Live online phonics classes, one-to-one or in small groups, for children in ${l.name}, from age 3.5. Structured lessons build sounds, blending and reading.`
+  const { title, description } = locationMeta(l)
   return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}`, languages: { ...HREFLANG, 'x-default': '/online-phonics-classes/india' } }, openGraph: { title, description, url: `/online-phonics-classes/${l.slug}` } }
 }
 

@@ -6,10 +6,12 @@ import { JsonLd, breadcrumbLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import EnquiryForm from '@/components/EnquiryForm'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Contact Our Phonics Teachers',
-  description: 'Contact The Reading Owl by WhatsApp, phone, email or our contact form to ask about our online phonics classes.',
+  title: PAGE_META['/contact'].title,
+  description: PAGE_META['/contact'].description,
   alternates: { canonical: '/contact' },
 }
 

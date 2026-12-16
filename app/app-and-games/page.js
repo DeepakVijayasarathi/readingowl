@@ -10,6 +10,8 @@ import Reveal from '@/components/Reveal'
 import Reels from '@/components/Reels'
 import Playground from '@/components/Playground'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 
 const FEATURES = [
@@ -19,8 +21,8 @@ const FEATURES = [
   ['shield', 'Safe and simple', ['Your own secure Reading Owl Phonics login.', 'Parents, teachers and staff each see only what they need.']],
 ]
 export const metadata = {
-  title: 'Parent App, Learning Games and Reels',
-  description: 'Explore the Reading Owl parent app, fun phonics learning games and short clips from our online classes.',
+  title: PAGE_META['/app-and-games'].title,
+  description: PAGE_META['/app-and-games'].description,
   alternates: { canonical: '/app-and-games' },
 }
 

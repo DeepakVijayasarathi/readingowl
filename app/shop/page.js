@@ -7,10 +7,12 @@ import Shell from '@/components/Shell'
 import CtaBand from '@/components/CtaBand'
 import Reveal from '@/components/Reveal'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Story Books and Worksheets for Kids',
-  description: 'Specially created story books and worksheets from Reading Owl to help children practise phonics and reading at home.',
+  title: PAGE_META['/shop'].title,
+  description: PAGE_META['/shop'].description,
   alternates: { canonical: '/shop' },
 }
 

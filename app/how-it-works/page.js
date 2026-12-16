@@ -10,10 +10,12 @@ import Reveal from '@/components/Reveal'
 import Reels from '@/components/Reels'
 import Playground from '@/components/Playground'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'How Online Phonics Classes Work',
-  description: 'See how Reading Owl classes work: a free demo, a structured plan, live one-to-one or small-group lessons and regular updates for parents.',
+  title: PAGE_META['/how-it-works'].title,
+  description: PAGE_META['/how-it-works'].description,
   alternates: { canonical: '/how-it-works' },
 }
 

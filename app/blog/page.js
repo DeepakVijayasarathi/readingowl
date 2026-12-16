@@ -4,14 +4,22 @@ import { fmtDate, SITE_URL } from '@/lib/format'
 import { JsonLd, breadcrumbLd, readingTime } from '@/lib/seo'
 import Shell from '@/components/Shell'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Phonics & Reading Blog for Parents',
-  description: 'Explore practical phonics tips, reading activities and expert guidance to help young children build confidence and learn to read at home.',
+  title: PAGE_META['/blog'].title,
+  description: PAGE_META['/blog'].description,
   alternates: { canonical: '/blog' },
 }
 
 const imageFor = p => p?.coverImage || ({ Activities: '/images/blog/phonics-games-at-home-realistic.webp', 'Parent Guide': '/images/reading-growth-story-realistic.webp', 'Spelling Patterns': '/images/why-phonics-realistic.webp' }[p?.category] || '/images/blog/what-is-phonics-realistic.webp')
+
+const TOPICS = [
+  { title: 'Start with phonics', text: 'Understand the method and know when your child is ready.', links: [['What is phonics?', 'what-is-phonics'], ['Is my child ready?', 'signs-child-ready-for-phonics'], ['Teach a 4-year-old to read', 'teach-4-year-old-to-read']] },
+  { title: 'Build reading skills', text: 'Practical help with blending, tricky words and spelling patterns.', links: [['How to blend sounds', 'how-to-blend-sounds-into-words'], ['Digraphs and blends', 'digraphs-and-blends-for-kids'], ['Teach tricky words', 'tricky-words-how-to-teach']] },
+  { title: 'Get the right support', text: 'Choose the next step when reading is difficult or classes are needed.', links: [['Help a struggling reader', 'help-child-who-struggles-to-read'], ['Choose online classes', 'how-to-choose-online-phonics-classes'], ['One-to-one or small group?', 'one-to-one-online-phonics-classes']] },
+]
 
 export default async function Blog({ searchParams }) {
   searchParams = await searchParams
@@ -20,7 +28,7 @@ export default async function Blog({ searchParams }) {
   const active = categories.includes(searchParams?.category) ? searchParams.category : ''
   const posts = active ? allPosts.filter(p => p.category === active) : allPosts
   const [featured, ...rest] = posts
-  const collectionLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE_URL}/blog#collection`, name: active ? `${active} Articles` : 'Phonics & Reading Blog', description: metadata.description, url: `${SITE_URL}/blog`, inLanguage: 'en', mainEntity: { '@type': 'ItemList', numberOfItems: posts.length, itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/blog/${p.slug}`, name: p.title })) } }
+  const collectionLd = { '@context': 'https://schema.org', '@type': ['Blog', 'CollectionPage'], '@id': `${SITE_URL}/blog#blog`, name: active ? `${active} Articles` : 'Phonics & Reading Blog', description: metadata.description, url: `${SITE_URL}/blog`, isPartOf: { '@id': `${SITE_URL}/#website` }, publisher: { '@id': `${SITE_URL}/#org` }, inLanguage: 'en', mainEntity: { '@type': 'ItemList', numberOfItems: posts.length, itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/blog/${p.slug}`, name: p.title })) } }
   return (
     <Shell>
       <JsonLd data={[breadcrumbLd([['Home', '/'], ['Blog', '/blog']]), collectionLd]} />
@@ -30,6 +38,7 @@ export default async function Blog({ searchParams }) {
         <p>Clear, practical guidance to help your child read with confidence.</p>
       </div>
       <section className="sec"><div className="wrap">
+        {!active && <section className="topic-hub" aria-labelledby="topic-title"><span className="eyebrow">Explore by goal</span><h2 id="topic-title">Parent phonics guides, organised by topic</h2><div className="grid">{TOPICS.map(topic => <div className="card" key={topic.title}><h3>{topic.title}</h3><p>{topic.text}</p><ul>{topic.links.map(([label, slug]) => <li key={slug}><Link href={`/blog/${slug}`}>{label} <span aria-hidden="true">→</span></Link></li>)}</ul></div>)}</div></section>}
         <nav className="blog-cats" aria-label="Blog categories">
           <Link href="/blog" className={!active ? 'active' : ''}>All articles</Link>
           {categories.map(category => <Link key={category} className={active === category ? 'active' : ''} href={`/blog?category=${encodeURIComponent(category)}`}>{category}</Link>)}

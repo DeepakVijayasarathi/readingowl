@@ -8,10 +8,12 @@ import Shell from '@/components/Shell'
 import PlansView from '@/components/PlansView'
 import CtaBand from '@/components/CtaBand'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Courses and Fees | Live Online Phonics',
-  description: 'Plans and fees for Reading Owl live online phonics classes (one-to-one or small group), shown in your local currency.',
+  title: PAGE_META['/plans'].title,
+  description: PAGE_META['/plans'].description,
   alternates: { canonical: '/plans' },
 }
 

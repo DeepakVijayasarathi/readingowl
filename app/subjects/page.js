@@ -8,10 +8,12 @@ import Shell from '@/components/Shell'
 import CtaBand from '@/components/CtaBand'
 import Reveal from '@/components/Reveal'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Phonics, Grammar, Writing and Speaking Classes',
-  description: 'Live online classes for children in phonics, grammar, creative writing and public speaking, one-to-one or in small groups of 2 to 4.',
+  title: PAGE_META['/subjects'].title,
+  description: PAGE_META['/subjects'].description,
   alternates: { canonical: '/subjects' },
 }
 

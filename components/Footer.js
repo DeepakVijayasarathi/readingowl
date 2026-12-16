@@ -16,10 +16,14 @@ export default function Footer({ s, programs = [] }) {
           <h2 className="ftr-title">Classes</h2>
           {programs.map(p => <Link key={p.id} href={`/classes/${p.slug}`}>{p.name}</Link>)}
           <Link href="/classes">All classes</Link>
+          <Link href="/phonics-classes-for/4-year-olds">Phonics for 4 year olds</Link>
+          <Link href="/phonics-classes-for/5-year-olds">Phonics for 5 year olds</Link>
+          <Link href="/phonics-classes-for/6-year-olds">Phonics for 6 year olds</Link>
           <Link href="/subjects">Subjects</Link>
           <Link href="/plans">Courses and fees</Link>
           <Link href="/shop">Story books and worksheets</Link>
           <Link href="/how-it-works">How it works</Link>
+          <Link href="/free-phonics-assessment">Free phonics assessment</Link>
           <Link href="/app-and-games">App, games and reels</Link>
           <Link href="/book-demo">Book a demo</Link>
         </nav>

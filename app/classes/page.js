@@ -7,10 +7,12 @@ import { SITE_URL } from '@/lib/format'
 import Shell from '@/components/Shell'
 import CtaBand from '@/components/CtaBand'
 
+import { PAGE_META } from '@/lib/pageMeta'
+
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Online Phonics Classes for Kids: 3 Levels',
-  description: 'Explore our three-level online phonics programme: Alphabet Adventure, Reading Rangers and Book Buddies. Live classes, one-to-one or small groups, from age 3.5.',
+  title: PAGE_META['/classes'].title,
+  description: PAGE_META['/classes'].description,
   alternates: { canonical: '/classes' },
 }
 
@@ -33,6 +35,9 @@ export default async function Classes() {
             <Link className="link" href={`/classes/${p.slug}`}>See details <Icon name="arrow" size={16} /></Link>
           </article>
         ))}
+      </div></div></section>
+      <section className="sec alt"><div className="wrap"><h2 className="t">Find phonics classes by age</h2><p className="lead">See typical starting skills, age-appropriate goals and a simple activity to try at home.</p><div className="grid" style={{ marginTop: 30 }}>
+        {[4, 5, 6].map(age => <Link className="card" key={age} href={`/phonics-classes-for/${age}-year-olds`}><div className="ico"><Icon name="smile" size={30} /></div><h3>Phonics for {age} year olds</h3><p>What children may be ready to learn and how our live classes support the next step.</p><span className="link">View age guide <Icon name="arrow" size={16} /></span></Link>)}
       </div></div></section>
       <CtaBand demo="/book-demo" wa={waLink(s, 'Hi Reading Owl! Which class is right for my child?')} cta="Ask which class is right" title="Not sure which class fits your child?" text="Message us and we will help you choose." />
     </Shell>
