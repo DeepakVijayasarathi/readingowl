@@ -82,6 +82,7 @@ export default function Analytics({ leads }) {
         <Stat label="Pages / visitor" value={d.visitors ? (d.pageViews / d.visitors).toFixed(1) : '0'} sub="content depth" />
         <Stat label="Enquiries" value={d.leads} sub={`${conv}% visitor → enquiry`} tone={d.leads ? '' : 'hot'} />
         <Stat label="Demo actions" value={(d.actions?.demo_click || 0) + (d.actions?.demo_booked || 0)} sub={`${d.actions?.demo_booked || 0} confirmed in scheduler`} />
+        <Stat label="App download clicks" value={d.actions?.app_click || 0} sub="Download app buttons" />
         <Stat label="WhatsApp clicks" value={d.actions?.whatsapp_click || 0} sub="high-intent conversations" />
         <Stat label="Active now" value={d.live} sub="last 5 minutes" tone={d.live ? '' : ''} />
         <Stat label="Countries" value={known.length} sub="reached in period" />

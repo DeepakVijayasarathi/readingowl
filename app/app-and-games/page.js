@@ -11,6 +11,7 @@ import Reels from '@/components/Reels'
 import Playground from '@/components/Playground'
 
 import { PAGE_META } from '@/lib/pageMeta'
+import { APP_INSTALL } from '@/lib/links'
 
 export const dynamic = 'force-dynamic'
 
@@ -88,7 +89,8 @@ export default async function AppAndGames() {
               <li>Assignments, learning resources and online fee payment</li>
               <li>Instant help with doubts between classes</li>
             </ul>
-            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={demo}><Icon name="calendar" size={19} /> Book a demo</a><a className="btn ghost" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={19} /> Student login</a></div>
+            <p className="ab-p">Add the app to your home screen. It is free and needs no app store. Enrolled families sign in with their Reading Owl student login.</p>
+            <div className="row" style={{ marginTop: 24 }}><a className="btn" href={APP_INSTALL} target="_blank" rel="noopener noreferrer" data-track="app_click"><Icon name="download" size={19} /> Download app</a><a className="btn ghost" href={demo}><Icon name="calendar" size={19} /> Book a demo</a><a className="btn ghost" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={19} /> Student login</a></div>
             <PoweredBy />
           </Reveal>
           <Reveal delay={120}>

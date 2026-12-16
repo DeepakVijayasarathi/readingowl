@@ -3,6 +3,7 @@ import { LOCATIONS } from '@/lib/locations'
 import Icon from '@/components/Icon'
 import Flag from './Flag'
 import PoweredBy from './PoweredBy'
+import { APP_INSTALL } from '@/lib/links'
 
 export default function Footer({ s, programs = [] }) {
   return (
@@ -39,6 +40,7 @@ export default function Footer({ s, programs = [] }) {
           {s.facebook && <a className="fl" href={s.facebook} target="_blank" rel="noreferrer"><Icon name="facebook" size={17} /> Facebook</a>}
           {s.youtube && <a href={s.youtube} target="_blank" rel="noreferrer">YouTube</a>}
           <a className="fl" href="https://meettomanage.cloud/login" target="_blank" rel="noopener noreferrer"><Icon name="user" size={17} /> Student login</a>
+          <a className="fl" href={APP_INSTALL} target="_blank" rel="noopener noreferrer" data-track="app_click"><Icon name="download" size={17} /> Download app</a>
           <Link className="fl" href="/blog"><Icon name="file" size={17} /> Blog</Link>
           <Link className="fl" href="/phonics-glossary"><Icon name="book" size={17} /> Phonics glossary</Link>
         </div>

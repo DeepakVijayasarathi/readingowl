@@ -17,6 +17,7 @@ import ReviewsRoll from '@/components/ReviewsRoll'
 import Faq from '@/components/Faq'
 import EnquiryForm from '@/components/EnquiryForm'
 import { SUBJECTS } from '@/lib/subjects'
+import { APP_INSTALL } from '@/lib/links'
 
 export const dynamic = 'force-dynamic'
 
@@ -159,6 +160,12 @@ export default async function Home() {
             <Link href="/app-and-games" className="card"><div className="ico"><Icon name="play" size={30} /></div><h3>App, games and reels</h3><p>The parent app, learning games and short clips from our classes.</p><span className="link">Take a look <Icon name="arrow" size={16} /></span></Link>
             <Link href="/shop" className="card"><div className="ico"><Icon name="book" size={30} /></div><h3>Story books and worksheets</h3><p>Specially created story books and worksheets to practise at home.</p><span className="link">Visit the shop <Icon name="arrow" size={16} /></span></Link>
           </div>
+          <Reveal>
+            <div className="app-strip">
+              <div><h3>Get the Reading Owl app</h3><p>For enrolled families: join classes and see your schedule from your home screen. Free, no app store needed.</p></div>
+              <a className="btn" href={APP_INSTALL} target="_blank" rel="noopener noreferrer" data-track="app_click"><Icon name="download" size={19} /> Download app</a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
