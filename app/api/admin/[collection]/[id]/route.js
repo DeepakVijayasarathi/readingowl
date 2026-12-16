@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { isAuthed } from '@/lib/auth'
 import { update, remove, COLLECTIONS } from '@/lib/db'
+import { syncLeads } from '@/lib/googleSync'
 import { SCHEMAS, LEAD_FIELDS, sanitize, missingRequired } from '@/lib/schema'
 
 export const dynamic = 'force-dynamic'
@@ -14,6 +15,7 @@ export async function PUT(req, { params }) {
   const miss = missingRequired(schema.fields, data)
   if (miss.length) return NextResponse.json({ error: 'Required: ' + miss.join(', ') }, { status: 400 })
   const item = await update(params.collection, params.id, data)
+  if (item && params.collection === 'leads' && !item.demo) syncLeads([item]).catch(e => console.error('[google sync]', e.message))
   return item ? NextResponse.json(item) : NextResponse.json({ error: 'Not found' }, { status: 404 })
 }
 export async function DELETE(_req, { params }) {

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "b9b08cf6-4951-47e5-8813-85b42a841764",
+    "createdAt": "2026-12-16T11:54:13.103Z",
+    "name": "Phonics Starter Story Book",
+    "type": "Story book",
+    "price": "Rs 299",
+    "description": "Short decodable stories for first blending practice.",
+    "image": "/images/alphabet-adventure.webp",
+    "order": 1,
+    "published": true
+  },
+  {
+    "id": "e4320501-cd7e-44b6-999b-e7c6479cf9b3",
+    "createdAt": "2026-12-16T11:54:13.103Z",
+    "name": "Blending Worksheets Pack",
+    "type": "Worksheet",
+    "price": "Rs 199",
+    "description": "Printable practice for CVC words and digraphs.",
+    "image": "/images/book-buddies.webp",
+    "order": 2,
+    "published": true
+  },
+  {
+    "id": "d265949b-1767-4c28-a16b-617ca9717c4b",
+    "createdAt": "2026-12-16T11:54:13.103Z",
+    "name": "Grammar Basics Workbook",
+    "type": "Worksheet",
+    "price": "Rs 249",
+    "description": "Nouns, verbs and simple sentences with fun tasks.",
+    "image": "/images/reading-rangers.webp",
+    "order": 3,
+    "published": true
+  },
+  {
+    "id": "69f17cbb-963f-4fb3-8d1c-f07975882e6c",
+    "createdAt": "2026-12-16T11:54:13.103Z",
+    "name": "Reading Rangers Bundle",
+    "type": "Bundle",
+    "price": "Rs 649",
+    "description": "Story book and both worksheet packs together.",
+    "image": "/images/reading-growth-story.webp",
+    "order": 4,
+    "published": true
+  }
+]

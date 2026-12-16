@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Icon from '../Icon'
 
 export const api = async (url, method = 'GET', body) => {
   const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined })
@@ -65,8 +66,10 @@ export function Field({ f, value, onChange, hint }) {
   )
 }
 
+// The icon follows from what the tile counts, so pages do not each have to pick one.
+const STAT_ICONS = [[/overdue/i, 'clock'], [/untouched/i, 'sparkles'], [/enrolled|covered$|^published/i, 'check'], [/enquir/i, 'inbox'], [/not covered|need|issue/i, 'target'], [/404/, 'help'], [/post score|seo score/i, 'trend'], [/keyword|search engine/i, 'target'], [/post|indexable/i, 'file'], [/visitor|arrivals/i, 'globe']]
 export const Stat = ({ label, value, sub, tone }) => (
-  <div className={`stat ${tone || ''}`}><span>{label}</span><b>{value}</b>{sub && <small>{sub}</small>}</div>
+  <div className={`stat ${tone || ''}`}><span><i aria-hidden="true"><Icon name={STAT_ICONS.find(([re]) => re.test(label))?.[1] || 'trend'} size={18} /></i>{label}</span><b>{value}</b>{sub && <small>{sub}</small>}</div>
 )
 export const Pill = ({ tone = 'gray', children }) => <span className={`pill ${tone}`}>{children}</span>
 export const Card = ({ title, action, children, className = '' }) => (
@@ -74,24 +77,39 @@ export const Card = ({ title, action, children, className = '' }) => (
 )
 export const Empty = ({ children }) => <p className="empty">{children}</p>
 
-// Bars: [{label, value}] -> accessible SVG bar chart
-export function Bars({ data, height = 150, color = 'var(--o)' }) {
-  const max = Math.max(1, ...data.map(d => d.value))
-  const w = 100 / data.length
+// Bars: [{label, value}] -> column chart with scale, summary and a value on hover or focus
+const shortDate = l => (/^\d{4}-\d\d-\d\d$/.test(l) ? new Date(l + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : l)
+export function Bars({ data, height = 190, color }) {
+  const total = data.reduce((a, d) => a + d.value, 0)
+  const peak = data.reduce((a, d) => (d.value > a.value ? d : a), data[0] || { value: 0, label: '' })
+  // Four equal steps, so every gridline is a whole number.
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2500, 5000, 10000].find(n => n * 4 >= peak.value) || Math.ceil(peak.value / 4)
+  const max = step * 4
+  const every = Math.max(1, Math.ceil(data.length / 6))
   return (
-    <svg viewBox={`0 0 100 ${height / 3}`} preserveAspectRatio="none" className="bars" role="img" aria-label={`Bar chart: ${data.map(d => `${d.label} ${d.value}`).join(', ')}`} style={{ height }}>
-      {data.map((d, i) => {
-        const h = (d.value / max) * (height / 3 - 4)
-        return <rect key={i} x={i * w + w * 0.15} y={height / 3 - h} width={w * 0.7} height={Math.max(h, d.value ? 0.6 : 0.25)} rx="0.6" fill={d.value ? color : '#f1e4d6'}><title>{d.label}: {d.value}</title></rect>
-      })}
-    </svg>
+    <figure className="chart">
+      <dl className="chart-sum">{[['Total', total.toLocaleString()], ['Average', data.length ? (total / data.length).toFixed(1) : 0], ['Busiest', peak.value ? `${shortDate(peak.label)} · ${peak.value}` : '—']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div className="chart-body" style={{ height }} role="img" aria-label={`Column chart: ${data.map(d => `${d.label} ${d.value}`).join(', ')}`}>
+        <div className="chart-y">{[4, 3, 2, 1, 0].map(n => <span key={n}>{n * step}</span>)}</div>
+        <div className="chart-plot">
+          <div className="chart-grid">{[4, 3, 2, 1, 0].map(n => <i key={n} />)}</div>
+          <div className={`chart-cols ${data.length > 45 ? 'dense' : ''}`}>{data.map((d, i) => (
+            <div key={i} className={`chart-col ${i < data.length / 6 ? 'first' : i > data.length * 5 / 6 ? 'last' : ''}`}>
+              {d.value > 0 && <u className={d === peak ? 'top' : ''} style={{ height: `${(d.value / max) * 100}%`, background: color }} />}
+              <span><b>{d.value}</b>{shortDate(d.label)}</span>
+            </div>
+          ))}</div>
+        </div>
+      </div>
+      <div className="chart-x" aria-hidden="true">{data.map((d, i) => <span key={i}>{(data.length - 1 - i) % every === 0 ? <em>{shortDate(d.label)}</em> : null}</span>)}</div>
+    </figure>
   )
 }
 
 export function HBars({ data, color = 'var(--o)' }) {
   const max = Math.max(1, ...data.map(d => d.value))
   if (!data.length) return <Empty>No data yet.</Empty>
-  return <ul className="hbars">{data.map(d => <li key={d.label}><span title={d.label}>{d.label}</span><i><u style={{ width: `${(d.value / max) * 100}%`, background: color }} /></i><b>{d.value}</b></li>)}</ul>
+  return <ul className="hbars">{data.map(d => <li key={d.label}><span title={d.label}>{d.icon}{d.label}</span><i><u style={{ width: `${(d.value / max) * 100}%`, background: d.color || color }} /></i><b>{d.value}</b></li>)}</ul>
 }
 
 export function Ring({ value, size = 64 }) {
@@ -110,13 +128,16 @@ export function Drawer({ open, onClose, title, children }) {
   useEffect(() => {
     if (!open) return
     const k = e => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+    window.addEventListener('keydown', k)
+    const before = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', k); document.documentElement.style.overflow = before }
   }, [open, onClose])
   if (!open) return null
   return (
     <div className="drawer-bg" onClick={onClose}>
       <aside className="drawer" role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
-        <header><h3>{title}</h3><button className="x" onClick={onClose} aria-label="Close">×</button></header>
+        <header><h3>{title}</h3><button type="button" className="x" onClick={onClose} aria-label="Close"><Icon name="x" size={18} /></button></header>
         <div className="drawer-body">{children}</div>
       </aside>
     </div>

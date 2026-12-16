@@ -1,12 +1,50 @@
 'use client'
-import { useMemo, useState } from 'react'
-import { Bars, Card, Empty, HBars, Pill, Ring, Stat, ago, day } from './ui'
+import { useEffect, useMemo, useState } from 'react'
+import Icon from '../Icon'
+import { api, fmt, Bars, Card, Empty, Pill, Ring, ago, day } from './ui'
 import { LEAD_STATUSES } from '@/lib/schema'
 import { scorePost, grade } from '@/lib/seoScore'
 import { STATUS_TONE } from './Enquiries'
+import Brand from './Brand'
+import { srcLabel } from './Analytics'
 
 const DAY = 864e5
 const ONE_DAY = 864e5
+const RANGES = [[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']]
+const pct = (n, of) => (of ? `${Math.round((n / of) * 1000) / 10}%` : '—')
+
+function Kpi({ label, value, sub, icon, tone, series, onClick }) {
+  const top = Math.max(1, ...(series || [0]))
+  const points = series?.length > 1 ? series.map((v, i) => `${(i / (series.length - 1)) * 100},${28 - (v / top) * 26}`).join(' ') : ''
+  return (
+    <button type="button" className={`kpi ${tone}`} onClick={onClick}>
+      <i><Icon name={icon} size={20} /></i>
+      <span>{label}</span><b>{value}</b><small>{sub}</small>
+      {points && <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points={points} /></svg>}
+    </button>
+  )
+}
+function Tile({ label, value, sub, icon, warm, delta }) {
+  return (
+    <div className="ktile">
+      <i className={warm ? 'warm' : ''}><Icon name={icon} size={20} /></i>
+      <span>{label}</span><b>{value}</b>
+      <small>{delta !== undefined && delta !== null && <em className={delta < 0 ? 'down' : 'up'}>{delta < 0 ? '↘' : '↗'} {Math.abs(delta)}%</em>}{sub}</small>
+    </div>
+  )
+}
+function Health({ actions = {}, saved }) {
+  const failed = actions.form_fail || 0
+  const [title, text] = failed ? ['Submission failures detected', `${failed} form ${failed === 1 ? 'request has' : 'requests have'} failed. Check the server logs.`]
+    : actions.form_seen ? ['Forms are working', 'No failed submissions in this period.'] : ['Waiting for data', 'Counts appear once visitors see an enquiry form.']
+  return (
+    <section className={`health ${failed ? 'bad' : ''}`}>
+      <i className="health-ico"><Icon name={failed ? 'help' : 'shield'} size={20} /></i>
+      <div><h3>Tracking health · {title}</h3><p>{text}</p></div>
+      <dl>{[['Form seen', actions.form_seen], ['Form starts', actions.form_start], ['Attempts', actions.form_attempt], ['Failures', failed], ['Saved enquiries', saved], ['WhatsApp opens', actions.whatsapp_click]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || 0}</dd></div>)}</dl>
+    </section>
+  )
+}
 // Turns the live data into a short, prioritised to-do list. Every item is computed, nothing is invented.
 function suggestions({ leads, posts, analytics: a, scored }) {
   const out = [], now = Date.now()
@@ -41,6 +79,20 @@ function suggestions({ leads, posts, analytics: a, scored }) {
 export default function Dashboard({ leads, posts, settings, analytics, goto }) {
   const [range, setRange] = useState(30)
   const suffix = ` | ${settings.businessName}`
+  const [stats, setStats] = useState(range === analytics?.days ? analytics : null)
+  useEffect(() => {
+    let live = true
+    setStats(null)
+    api(`/api/admin/analytics?days=${range}`).then(x => live && setStats(x)).catch(() => {})
+    return () => { live = false }
+  }, [range, analytics])
+  const [brief, setBrief] = useState('')
+  const [briefing, setBriefing] = useState(false)
+  async function getBrief() {
+    setBriefing(true)
+    try { setBrief((await api('/api/admin/ai', 'POST', { task: 'brief' })).text) } catch (e) { setBrief(e.message) }
+    setBriefing(false)
+  }
   const d = useMemo(() => {
     // Whole UTC days, matching the Analytics tab, so both screens give the same enquiry totals.
     const now = Date.now(), from = Math.floor(now / DAY) * DAY - (range - 1) * DAY, prev = from - range * DAY
@@ -52,7 +104,7 @@ export default function Dashboard({ leads, posts, settings, analytics, goto }) {
     const delta = before.length ? Math.round(((cur.length - before.length) / before.length) * 100) : null
     const today = day(new Date())
     return { cur, delta, buckets, countries: by('country'), ages: by('childAge'), due: leads.filter(l => l.followUp && l.followUp <= today && !['enrolled', 'lost'].includes(l.status)).length,
-      funnel: LEAD_STATUSES.map(s => ({ label: s, value: leads.filter(l => (l.status || 'new') === s).length })) }
+      funnel: LEAD_STATUSES.map((s, i) => ({ label: s, color: ['#f97316', '#3b82f6', '#8b5cf6', '#10b981', '#94a3b8'][i], value: leads.filter(l => (l.status || 'new') === s).length })) }
   }, [leads, range])
 
   const scored = useMemo(() => posts.map(p => ({ ...p, _s: scorePost(p, suffix) })), [posts, suffix])
@@ -61,35 +113,81 @@ export default function Dashboard({ leads, posts, settings, analytics, goto }) {
   const todo = useMemo(() => suggestions({ leads, posts, analytics, scored }), [leads, posts, analytics, scored])
   const fresh = leads.filter(l => (l.status || 'new') === 'new').length
   const tone = { good: 'green', warn: 'amber', bad: 'red' }
-  const sub = d.delta === null ? 'no prior period' : `${d.delta >= 0 ? '+' : ''}${d.delta}% vs prior ${range}d`
+  const sub = d.delta === null ? 'no prior period' : `${d.delta >= 0 ? '+' : ''}${d.delta}% vs prior`
+  const enrolled = d.cur.filter(l => l.status === 'enrolled').length
+  const v = stats?.visitors, num = x => (stats ? x.toLocaleString() : '…')
+  const viewsDelta = stats?.prev?.pageViews ? Math.round(((stats.pageViews - stats.prev.pageViews) / stats.prev.pageViews) * 100) : null
+
+  const hour = new Date().getHours()
+  const stage = k => d.cur.filter(l => (l.status || 'new') === k).length
+  // Each step counts everyone who got at least that far.
+  const funnel = [['Enquiries', d.cur.length], ['Contacted', stage('contacted') + stage('demo booked') + enrolled], ['Demo booked', stage('demo booked') + enrolled], ['Enrolled', enrolled]]
+  const sources = Object.entries(d.cur.reduce((a, l) => { const k = l.src || 'direct'; (a[k] ||= { n: 0, won: 0 }).n++; if (l.status === 'enrolled') a[k].won++; return a }, {})).sort((a, b) => b[1].n - a[1].n).slice(0, 5)
 
   return (
-    <div>
-      <div className="adm-bar"><div /><div className="seg" role="group" aria-label="Date range">{[7, 30, 90].map(r => <button key={r} className={range === r ? 'on' : ''} onClick={() => setRange(r)}>{r} days</button>)}</div></div>
-      <div className="stats">
-        <Stat label="Enquiries" value={d.cur.length} sub={sub} />
-        <Stat label="New · not contacted" value={fresh} tone={fresh ? 'hot' : ''} sub={fresh ? 'reply to these first' : 'all caught up'} />
-        <Stat label="Follow-ups due" value={d.due} tone={d.due ? 'hot' : ''} sub="today or overdue" />
-        <Stat label="Published posts" value={posts.filter(p => p.published).length} sub={`${posts.filter(p => !p.published).length} drafts`} />
+    <div className="dash">
+      <header className="dash-hello">
+        <div><h2>{hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'} 👋</h2><p>{fresh ? `${fresh} parents are waiting for a reply and ${d.due} follow-ups are due.` : `You are up to date. ${d.due} follow-ups are due.`}</p></div>
+        <div className="row">
+          <button type="button" className="btn small" onClick={() => goto('queue')}>Open today’s queue</button>
+          <button type="button" className="btn small ghost" disabled={briefing} onClick={getBrief}>{briefing ? 'Thinking…' : '✦ AI briefing'}</button>
+        </div>
+        {brief && <p className="ai-out">{brief}</p>}
+      </header>
+      <div className="range">
+        <p>{fmt(Date.now() - (range - 1) * DAY)} – {fmt(Date.now())}</p>
+        <div className="seg" role="group" aria-label="Date range">{RANGES.map(([n, l]) => <button key={n} className={range === n ? 'on' : ''} onClick={() => setRange(n)}>{l}</button>)}</div>
       </div>
-      <Card title="Suggested next steps" action={<small className="muted">Worked out from your live data</small>}>
-        {todo.length ? <ul className="todo">{todo.map(x => <li key={x.t} className={x.tone}><div><b>{x.t}</b><p>{x.d}</p></div><button type="button" className="btn small ghost" onClick={() => goto(x.go)}>{x.cta}</button></li>)}</ul> : <Empty>Nothing needs attention. You are all caught up.</Empty>}
-      </Card>
+      <div className="dash-kpis">
+        <Kpi tone="violet" icon="users" label="Unique visitors" value={num(v || 0)} sub="people reached" series={stats?.series?.map(x => x.value)} onClick={() => goto('analytics')} />
+        <Kpi tone="pink" icon="inbox" label="Demo requests" value={d.cur.length} sub={sub} series={d.buckets.map(x => x.value)} onClick={() => goto('leads')} />
+        <Kpi tone="orange" icon="target" label="Visitor to demo" value={stats ? pct(d.cur.length, v) : '…'} sub="acquisition conversion" onClick={() => goto('ads')} />
+        <Kpi tone="green" icon="check" label="Demo to enrolled" value={pct(enrolled, d.cur.length)} sub={`${enrolled} enrolled`} onClick={() => goto('pipeline')} />
+      </div>
       <div className="cols">
-        <Card title="Enquiries over time" className="wide">
-          {d.cur.length ? <><Bars data={d.buckets} /><div className="axis"><span>{d.buckets[0].label.slice(5)}</span><span>{d.buckets[d.buckets.length - 1].label.slice(5)}</span></div></> : <Empty>No enquiries in the last {range} days.</Empty>}
+        <Card title="Enquiries over time">{d.cur.length ? <Bars data={d.buckets} /> : <Empty>No enquiries in the last {range} days.</Empty>}</Card>
+        <Card title="Conversion funnel">
+          <ol className="funnel">{funnel.map(([label, value], i) => <li key={label} className={`f${i}`}><div><span>{label}</span><b>{value}</b></div><i style={{ width: `${d.cur.length ? Math.max(6, (value / d.cur.length) * 100) : 6}%` }} /><small>{i ? `${pct(value, d.cur.length)} of enquiries` : 'all in this period'}</small></li>)}</ol>
         </Card>
-        <Card title="Pipeline"><HBars data={d.funnel} /></Card>
       </div>
-      <div className="cols three">
-        <Card title="Recent enquiries" action={<button className="link-btn" onClick={() => goto('leads')}>View all →</button>}>
-          {!leads.length ? <Empty>None yet.</Empty> : <ul className="mini">{leads.slice(0, 5).map(l => (
-            <li key={l.id}><div><b>{l.name}</b><small>{[l.country, l.childAge && `child ${l.childAge}`].filter(Boolean).join(' · ') || l.phone}</small></div><div className="r"><Pill tone={STATUS_TONE[l.status || 'new']}>{l.status || 'new'}</Pill><small>{ago(l.createdAt)}</small></div></li>))}</ul>}
+      <div className="cols">
+        <Card title="Suggested next steps" action={<small className="muted">From your live data</small>}>
+          {todo.length ? <ul className="todo">{todo.slice(0, 4).map(x => <li key={x.t} className={x.tone}><div><b>{x.t}</b><p>{x.d}</p></div><button type="button" className="btn small ghost" onClick={() => goto(x.go)}>{x.cta}</button></li>)}</ul> : <Empty>Nothing needs attention. You are all caught up.</Empty>}
         </Card>
-        <Card title="Where enquiries come from"><HBars data={d.countries} color="var(--t)" /></Card>
+        <Card title="Top channels" action={<button className="link-btn" onClick={() => goto('ads')}>Ads strategy →</button>}>
+          {!sources.length ? <Empty>No enquiries yet.</Empty> : <ul className="chan">{sources.map(([k, c]) => <li key={k}><i><Brand name={k} size={20} /></i><div><b>{srcLabel(k)}</b><small>{pct(c.won, c.n)} enrolled</small></div><strong>{c.n}</strong></li>)}</ul>}
+        </Card>
+      </div>
+      <h2 className="sec-h">How visitors interact</h2>
+      <div className="ktiles">
+        <Tile label="Page views" icon="globe" value={num(stats?.pageViews || 0)} delta={viewsDelta} sub={viewsDelta === null ? 'pages opened' : 'vs prev. period'} />
+        <Tile label="Demo button clicks" icon="target" warm value={num(stats?.actions?.demo_click || 0)} sub="interest in a demo" />
+        <Tile label="Pages / visitor" icon="trend" value={stats ? (v ? (stats.pageViews / v).toFixed(1) : '0') : '…'} sub="content depth" />
+        <Tile label="WhatsApp click rate" icon="message" warm value={stats ? pct(stats.actions?.whatsapp_click || 0, v) : '…'} sub="clicks per visitor" />
+      </div>
+      <Health actions={stats?.actions} saved={d.cur.length} />
+      <div className="cols three dx-row">
+        <Card title="Recent enquiries" action={<button className="link-btn" onClick={() => goto('leads')}>View all →</button>}>
+          {!leads.length ? <Empty>None yet.</Empty> : <ul className="dx-list">{leads.slice(0, 5).map(l => (
+            <li key={l.id}>
+              <span className="dx-av">{String(l.name || '?').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()}</span>
+              <div className="dx-main"><b>{l.name}</b><small>{[l.country, l.childAge && `Age ${l.childAge}`, ago(l.createdAt)].filter(Boolean).join(' · ')}</small></div>
+              <Pill tone={STATUS_TONE[l.status || 'new']}>{l.status || 'new'}</Pill>
+            </li>))}</ul>}
+        </Card>
+        <Card title="Where enquiries come from">
+          {!d.countries.length ? <Empty>None yet.</Empty> : <ul className="dx-geo">{d.countries.map(c => {
+            const share = Math.round((c.value / d.countries.reduce((n, x) => n + x.value, 0)) * 100)
+            return <li key={c.label}><div><span>{c.label}</span><b>{c.value}<small>{share}%</small></b></div><i><u style={{ width: `${share}%` }} /></i></li>
+          })}</ul>}
+        </Card>
         <Card title="Blog SEO" action={<button className="link-btn" onClick={() => goto('posts')}>Blog →</button>}>
-          <div className="ringrow"><Ring value={avg} /><small>Average score across {posts.length} posts ({grade(avg) === 'good' ? 'healthy' : 'room to improve'})</small></div>
-          {weakest.length > 0 && <><h5>Weakest published posts</h5><ul className="mini">{weakest.map(p => <li key={p.id}><div><b>{p.title}</b></div><Pill tone={tone[grade(p._s.score)]}>{p._s.score}</Pill></li>)}</ul></>}
+          <div className="dx-score">
+            <Ring value={avg} size={76} />
+            <div><b>Average score</b><small>{posts.length} posts · {posts.filter(p => !p.published).length} drafts</small></div>
+          </div>
+          {weakest.length > 0 && <><h5 className="dx-sub">Improve these first</h5><ul className="dx-list dx-posts">{weakest.slice(0, 3).map(p => (
+            <li key={p.id}><div className="dx-main"><b title={p.title}>{p.title}</b></div><Pill tone={tone[grade(p._s.score)]}>{p._s.score}</Pill></li>))}</ul></>}
         </Card>
       </div>
     </div>

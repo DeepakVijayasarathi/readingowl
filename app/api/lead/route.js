@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server'
-import { create, getSettings } from '@/lib/db'
+import { intake } from '@/lib/intake'
 import { limited } from '@/lib/auth'
 import { classify, clientIp, countryOf } from '@/lib/analytics'
-import { notifyLead } from '@/lib/notify'
-import { SITE_URL } from '@/lib/format'
 
 export const dynamic = 'force-dynamic'
 const clip = (v, n) => String(v ?? '').trim().slice(0, n)
@@ -27,10 +25,8 @@ export async function POST(req) {
     page: path(b.page), landing: path(b.landing), src: b.landing || refHost ? src : 'direct', ...(eng ? { eng } : {}),
     ...(refHost && src === 'referral' ? { ref: refHost.replace(/^www\./, '') } : {}), ...(geo !== 'ZZ' ? { geo } : {}),
   })
-  const saved = await create('leads', lead)
-  const settings = await getSettings()
   let geoName = ''
   try { if (geo !== 'ZZ') geoName = new Intl.DisplayNames(['en'], { type: 'region' }).of(geo) } catch {}
-  notifyLead({ ...lead, geoName }, settings, SITE_URL).catch(() => {})
+  const saved = await intake(lead, { geoName })
   return NextResponse.json({ ok: true, id: saved.id })
 }

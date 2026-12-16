@@ -34,6 +34,8 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const ta = useRef(null)
+  const [thinking, setThinking] = useState('')
+  const [titles, setTitles] = useState([])
   const slug = p.slug || slugify(p.title || '')
   const suffix = ` | ${settings.businessName}`
   const result = useMemo(() => scorePost({ ...p, slug }, suffix), [p, slug, suffix])
@@ -46,6 +48,18 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
     const sel = value.slice(a, b) || 'text'
     set('content', value.slice(0, a) + before + sel + after + value.slice(b))
     setTimeout(() => { el.focus(); el.setSelectionRange(a + before.length, a + before.length + sel.length) }, 0)
+  }
+
+  async function ai(task) {
+    if (task === 'draft' && p.content?.trim() && !confirm('Replace the current article with an AI draft?')) return
+    if (task === 'improve' && !confirm('Replace the article with the improved version? Read it before publishing.')) return
+    setMsg(''); setThinking(task)
+    try {
+      const r = await api('/api/admin/ai', 'POST', { task, title: p.title, keyword: p.focusKeyword, content: p.content })
+      if (task === 'titles') setTitles(r.text.split('\n').map(t => t.replace(/^[-*\d.\s"]+|"$/g, '').trim()).filter(Boolean).slice(0, 5))
+      else setP(x => ({ ...x, ...(task === 'draft' || task === 'improve' ? { content: r.text } : task === 'faq' ? { contentAppendix: [x.contentAppendix, r.text].filter(Boolean).join('\n\n') } : r.fields) }))
+    } catch (e) { setMsg(e.message) }
+    setThinking('')
   }
 
   async function save(publish) {
@@ -71,6 +85,14 @@ function Editor({ initial, settings, siteUrl, onClose, onSaved }) {
           <button className="btn small ghost" disabled={busy} onClick={() => save(false)}>Save as draft</button>
           <button className="btn small" disabled={busy} onClick={() => save(true)}>{p.scheduledAt && new Date(p.scheduledAt) > new Date() ? 'Schedule post' : p.published ? 'Update' : 'Publish now'}</button>
         </div>
+      </div>
+      <div className="ai-bar">
+        <div><b>✦ AI writing assistant</b><small>Add a title first. Check every fact before publishing.</small></div>
+        <div className="row">
+          <button type="button" className="btn small" disabled={!!thinking || !p.title?.trim()} onClick={() => ai('draft')}>{thinking === 'draft' ? 'Writing…' : 'Write draft'}</button>
+          {[['titles', 'Suggest titles'], ['improve', 'Improve writing'], ['faq', 'Add FAQs'], ['seo', 'Fill SEO fields']].map(([k, l]) => <button key={k} type="button" className="btn small ghost" disabled={!!thinking || !(k === 'improve' ? p.content?.trim() : p.title?.trim())} onClick={() => ai(k)}>{thinking === k ? 'Thinking…' : l}</button>)}
+        </div>
+        {titles.length > 0 && <div className="ai-picks">{titles.map(t => <button type="button" key={t} onClick={() => { set('title', t); setTitles([]) }}>{t}</button>)}</div>}
       </div>
       <div className="editor-grid">
         <div className="adm-form">

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
 
 function entry() {
@@ -8,19 +8,29 @@ function entry() {
   return { page: location.pathname, landing: e.landing || '', ref: e.ref || '', m: e.m || '' }
 }
 
+// Anonymous form-health counters for the admin dashboard. Same opt-outs as page tracking.
+function count(a) {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return
+  navigator.sendBeacon?.('/api/track', new Blob([JSON.stringify({ p: location.pathname, a })], { type: 'application/json' }))
+}
+
 export default function EnquiryForm({ waBase, cta, defaultCountry = '', intent = 'general' }) {
   const [f, setF] = useState({ name: '', phone: '', email: '', childAge: '', country: defaultCountry, message: '', website: '' })
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
   const set = k => e => setF({ ...f, [k]: e.target.value })
+  const seen = useRef(false), started = useRef(false)
+  useEffect(() => { if (!seen.current) { seen.current = true; count('form_seen') } }, [])
+  const start = () => { if (!started.current) { started.current = true; count('form_start') } }
 
   async function submit(e) {
     e.preventDefault()
     if (!f.phone.trim() && !f.email.trim()) { setErr('Please add a phone number or email so we can reply.'); return }
     setState('sending'); setErr('')
-    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, intent, ...entry() }) })
+    count('form_attempt')
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, intent, ...entry() }) }).catch(() => ({ ok: false, json: async () => ({ error: 'Network error. Please try again.' }) }))
     const d = await r.json().catch(() => ({}))
-    if (r.ok) setState('done'); else { setState('idle'); setErr(d.error || 'Something went wrong.') }
+    if (r.ok) setState('done'); else { count('form_fail'); setState('idle'); setErr(d.error || 'Something went wrong.') }
   }
   const text = `Hi Reading Owl! I'm ${f.name || 'a parent'}${f.childAge ? `, my child is ${f.childAge}` : ''}${f.country ? ` (from ${f.country})` : ''}. I would like to know more about your phonics classes.`
 
@@ -33,7 +43,7 @@ export default function EnquiryForm({ waBase, cta, defaultCountry = '', intent =
     </div>
   )
   return (
-    <form className="form lead-form" onSubmit={submit}>
+    <form className="form lead-form" onSubmit={submit} onFocus={start}>
       <div className="lead-form-head"><b>Get a free demo recommendation</b><span>Tell us where to reach you. No payment needed.</span></div>
       <input name="name" autoComplete="name" aria-label="Parent name" placeholder="Parent name *" value={f.name} onChange={set('name')} required maxLength={100} />
       <div className="two">

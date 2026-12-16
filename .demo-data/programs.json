@@ -1,0 +1,44 @@
+[
+  {
+    "id": "p1",
+    "createdAt": "2026-12-14T00:00:01.000Z",
+    "icon": "book",
+    "name": "Level 1: Alphabet Adventure",
+    "slug": "alphabet-adventure",
+    "age": "3.5+",
+    "order": 1,
+    "published": true,
+    "description": "The first step towards reading: letter sounds, blending and simple words and sentences. 30 classes.",
+    "seoTitle": "Level 1 Online Phonics for Kids",
+    "seoDescription": "Level 1 phonics for children from 3.5 years. Learn all 26 letter sounds, blending, tricky words and simple sentences in 30 live online classes.",
+    "details": "Building the foundation of reading. This level introduces children to the alphabet and its sounds, then shows them how to combine sounds and read simple words.\n\n## What children will learn\n\n- Recognition of all 26 letters and their sounds\n- Reading simple 2-3 letter words\n- Introduction to blending\n- Tricky words\n- Reading simple sentences\n\n## Examples\n\nWords: in, at, on, cat, sit, sun.\n\n- Sam sat in the mud.\n- The cat sat in the tub.\n\n## Outcome\n\nChildren begin reading simple words and sentences independently.\n\n## Class details\n\n- Total classes: 30\n- Live online classes (one-to-one or small group of 2 to 4)\n- Digital worksheets\n- Interactive games and activities\n- Regular parent updates"
+  },
+  {
+    "id": "p2",
+    "createdAt": "2026-12-14T00:00:02.000Z",
+    "icon": "target",
+    "name": "Level 2: Reading Rangers",
+    "slug": "reading-rangers",
+    "age": "4.5+",
+    "order": 2,
+    "published": true,
+    "description": "Blends, digraphs, vowel patterns and spelling rules, leading to longer words and short stories. 40 classes.",
+    "seoTitle": "Level 2 Online Phonics for Kids",
+    "seoDescription": "Level 2 phonics: short and long vowels, magic E, blends, digraphs and reading short stories in 40 live online classes.",
+    "details": "Developing stronger reading skills. Children move towards more complex words and learn different phonics rules and spelling patterns.\n\n## What children will learn\n\n- Difference between short and long vowel sounds\n- CCVC and CVCC words\n- Magic E rule\n- Floss rule\n- CK rule\n- Consonant blends\n- Digraphs\n- Blending and segmenting\n- Reading and writing words up to 6-8 letters\n- Tricky words\n- Reading short stories\n\n## Outcome\n\nChildren develop stronger decoding skills and begin reading longer words, sentences and paragraphs with greater confidence and fluency.\n\n## Class details\n\n- Total classes: 40\n- Live online classes (one-to-one or small group of 2 to 4)\n- Digital worksheets\n- Interactive games and activities\n- Regular parent updates"
+  },
+  {
+    "id": "p3",
+    "createdAt": "2026-12-14T00:00:03.000Z",
+    "icon": "sparkles",
+    "name": "Level 3: Book Buddies",
+    "slug": "book-buddies",
+    "age": "5.5+",
+    "order": 3,
+    "published": true,
+    "description": "Advanced spelling patterns and the confidence to read age-appropriate books independently. 35 classes.",
+    "seoTitle": "Level 3 Online Phonics for Kids",
+    "seoDescription": "Level 3 phonics: 42+ letter sounds, advanced spelling rules and independent reading of age-appropriate books in 35 live online classes.",
+    "details": "Becoming independent readers. This level focuses on advanced spelling patterns and helps children apply their phonics knowledge while reading books.\n\n## What children will learn\n\n- 42+ letter sounds\n- Advanced spelling rules\n- Alternative spellings\n- Reading and writing words up to 8-10 letters\n- Understanding different spelling patterns and exceptions\n- Reading age-appropriate books independently\n\n## Understanding English spelling patterns\n\n- Why does match have a 't' in the middle?\n- Why is fridge spelt with 'dge'?\n- How many ways can we write the long 'a' sound?\n- Why do city and cat have different sounds for the letter c?\n- Why does g sound different in go and giraffe?\n\n## Outcome\n\nChildren develop the confidence to read age-appropriate books independently, with stronger reading and comprehension skills.\n\n## Class details\n\n- Total classes: 35\n- Live online classes (one-to-one or small group of 2 to 4)\n- Digital worksheets\n- Interactive games and activities\n- Regular parent updates"
+  }
+]
