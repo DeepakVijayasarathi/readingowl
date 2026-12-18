@@ -1035,7 +1035,7 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:1100px){.hdr nav a.level-link{justify-content:center;padding:12px 14px}}
 @media(min-width:1101px) and (max-width:1240px){.hdr nav a.level-link{padding:8px 10px}}
 /* keep the nav clear of the logo on mid-width desktops: the logo already links home */
-@media(min-width:1101px){.hdr nav a.nav-home{display:none}.ll-long{display:none!important}.ll-short{display:inline!important}.hdr nav a:not(.btn):not(.login-link):not(.level-link){padding:8px 9px}}
+@media(min-width:1101px){.ll-long{display:none!important}.ll-short{display:inline!important}.hdr nav a:not(.btn):not(.login-link):not(.level-link){padding:8px 9px}}
 
 /* shop */
 .shop-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -1044,18 +1044,40 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .shop-card .btn{margin-top:auto}
 .shop-price{font-weight:800;color:var(--navy);font-size:1.15rem}
 .shop-soon{max-width:640px;margin:0 auto;text-align:center;display:grid;gap:14px;justify-items:center}
-@media(min-width:1101px){.hdr nav a.nav-contact{display:none}}
+
 
 /* Download app links */
 .hdr nav a.app-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--bd);background:#fff;color:var(--navy);white-space:nowrap}
 .hdr nav a.app-link:hover{border-color:var(--o2);background:#fff;color:var(--o2)}
-@media(min-width:1101px){.hdr nav a.app-link:not(.btn){padding:8px 10px;min-width:40px}.al-text{display:none}}
+@media(min-width:1101px){.hdr nav a.app-link:not(.btn){padding:8px 12px}}
 @media(max-width:1100px){.hdr nav a.app-link{padding:12px 14px}}
-.app-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;padding:26px 30px;border-radius:24px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
-.app-strip h3{margin:0 0 6px}
-.app-strip p{margin:0;color:var(--muted);max-width:640px}
-@media(max-width:700px){.app-strip{flex-direction:column;text-align:center;padding:24px 20px}}
 /* The desktop header has no room for the app icon on narrow laptops; footer and pages still link to it */
-@media(min-width:1101px) and (max-width:1239px){.hdr nav a.app-link:not(.btn){display:none}}
+
 @media(min-width:1101px) and (max-width:1199px){.hdr nav a:not(.btn):not(.login-link):not(.level-link){padding:8px 5px!important}.hdr nav{gap:4px}}
 @media(max-width:1100px){.hdr nav.open{max-height:calc(100dvh - 160px);overflow-y:auto}.hdr nav a:not(.btn){padding-top:10px!important;padding-bottom:10px!important;flex-shrink:0}.hdr nav .btn{flex-shrink:0}}
+
+/* Highlighted "Find your level" section */
+.find-hi .find-panel{position:relative;padding:56px 5vw 60px;border-radius:40px;color:#fff;background:radial-gradient(600px 300px at 90% 0,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,#6a45f0,#c02d84);box-shadow:0 40px 80px -34px rgba(124,58,237,.65)}
+.find-hi h2.t{color:#fff}
+.find-hi .lead{color:#fff}
+.find-hi .lead a{color:#ffe27a;font-weight:700}
+.find-hi .eyebrow{background:#fff;color:#5b34d6;border-color:#fff}
+.find-hi .quiz{color:var(--ink);box-shadow:0 30px 60px -24px rgba(30,10,70,.55)}
+@media(max-width:700px){.find-hi{padding-left:12px;padding-right:12px}.find-hi .find-panel{padding:34px 14px;border-radius:28px}}
+/* Home "Explore more": six cards in even rows */
+#explore .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#explore .grid{grid-template-columns:1fr}}
+
+/* App download and web login */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:36px auto 0}
+.access>.rv{display:flex}
+.access-card{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:36px 28px;border-radius:28px;color:#fff;box-shadow:0 30px 60px -30px rgba(31,42,68,.55)}
+.access-card.app{background:linear-gradient(135deg,#c94f08,#a83c00)}
+.access-card.web{background:linear-gradient(135deg,#2b3a5e,#1f2a44)}
+.access-card .ico{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18)}
+.access-card h3{color:#fff;margin:0;font-size:1.35rem}
+.access-card p{margin:0 0 8px;color:#fff;flex:1}
+.access-card .btn{background:#fff;color:var(--navy);box-shadow:0 12px 26px -10px rgba(0,0,0,.4)}
+@media(max-width:700px){.access{grid-template-columns:1fr}}
+.access-card .ico,.access-card .ico svg{color:#fff!important;box-shadow:none}
