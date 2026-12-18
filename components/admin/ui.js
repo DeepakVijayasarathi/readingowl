@@ -50,8 +50,39 @@ function ImageField({ f, id, value, onChange, hint }) {
   )
 }
 
+function PdfField({ f, id, value, onChange, hint }) {
+  const [busy, setBusy] = useState(false), [err, setErr] = useState('')
+  async function pick(e) {
+    const file = e.target.files?.[0]; e.target.value = ''
+    if (!file) return
+    setBusy(true); setErr('')
+    try {
+      const fd = new FormData(); fd.append('file', file); fd.append('as', 'pdf')
+      const r = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+      const d = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(d.error || (r.status === 413 ? 'File is too large for the server.' : 'Upload failed'))
+      onChange(d.url)
+    } catch (x) { setErr(x.message) } finally { setBusy(false) }
+  }
+  return (
+    <div className="fld">
+      <label htmlFor={id}>{f.l}</label>
+      <div className="row">
+        <label className="btn small ghost img-btn">{busy ? 'Uploading…' : value ? 'Replace PDF' : 'Upload PDF'}<input type="file" accept="application/pdf,.pdf" onChange={pick} disabled={busy} hidden /></label>
+        {value && <a className="btn small ghost" href={value} target="_blank" rel="noreferrer">View PDF</a>}
+        {value && <button type="button" className="btn small ghost" onClick={() => onChange('')}>Remove</button>}
+      </div>
+      <input id={id} type="text" placeholder="or paste a PDF address" value={value ?? ''} onChange={e => onChange(e.target.value)} />
+      <small>PDF up to 5 MB. Upload only a few sample pages, not the whole book.</small>
+      {err && <small className="err">{err}</small>}
+      {hint}
+    </div>
+  )
+}
+
 export function Field({ f, value, onChange, hint }) {
   const id = 'f_' + f.k
+  if (f.t === 'pdf') return <PdfField f={f} id={id} value={value} onChange={onChange} hint={hint} />
   if (f.t === 'image') return <ImageField f={f} id={id} value={value} onChange={onChange} hint={hint} />
   if (f.t === 'bool') return <label className="chk"><input type="checkbox" checked={!!value} onChange={e => onChange(e.target.checked)} /> {f.l}</label>
   return (

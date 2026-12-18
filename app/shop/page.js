@@ -38,6 +38,7 @@ export default async function Shop() {
                   <h3>{p.name}</h3>
                   {p.description && <p>{p.description}</p>}
                   {p.price && <p className="shop-price">{p.price}</p>}
+                  {p.sample && <a className="btn ghost small shop-sample" href={p.sample} target="_blank" rel="noreferrer"><Icon name="book" size={17} /> Read sample (PDF)</a>}
                   <a className="btn wa small" href={ask(`Hi Reading Owl! I would like to order "${p.name}".`)} target="_blank" rel="noreferrer"><Icon name="message" size={17} /> Enquire on WhatsApp</a>
                 </article>
               ))}

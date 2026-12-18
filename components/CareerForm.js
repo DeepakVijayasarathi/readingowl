@@ -4,7 +4,7 @@ import Icon from '@/components/Icon'
 
 const MAX = 5 * 1024 * 1024
 
-export default function CareerForm() {
+export default function CareerForm({ role = '' }) {
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
 
@@ -36,7 +36,7 @@ export default function CareerForm() {
         <input name="phone" autoComplete="tel" inputMode="tel" aria-label="Phone or WhatsApp number" placeholder="Phone / WhatsApp *" required maxLength={30} />
         <input name="email" type="email" autoComplete="email" aria-label="Email" placeholder="Email *" required maxLength={120} />
       </div>
-      <input name="role" aria-label="Role you are interested in" placeholder="Role, e.g. phonics teacher" maxLength={80} />
+      <input name="role" defaultValue={role} aria-label="Role you are interested in" placeholder="Role, e.g. phonics teacher" maxLength={80} />
       <textarea name="message" aria-label="About you" placeholder="Tell us about your experience" rows={4} maxLength={2000} />
       <label className="file-field">
         <span><b>Resume *</b><small>PDF or Word, up to 5 MB</small></span>
