@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import Icon from '@/components/Icon'
 import { APP_INSTALL } from '@/lib/links'
 
-const LINKS = [['/', 'Home'], ['/about', 'About'], ['/plans', 'Courses'], ['/blog', 'Blog']]
+const LINKS = [['/', 'Home'], ['/about', 'About'], ['/plans', 'Courses'], ['/shop', 'Shop'], ['/blog', 'Blog']]
 
 const LOGIN = 'https://meettomanage.cloud/login'
 

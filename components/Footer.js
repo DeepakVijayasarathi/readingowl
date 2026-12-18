@@ -43,6 +43,7 @@ export default function Footer({ s, programs = [] }) {
           <a className="fl" href={APP_INSTALL} target="_blank" rel="noopener noreferrer" data-track="app_click"><Icon name="download" size={17} /> Download app</a>
           <Link className="fl" href="/blog"><Icon name="file" size={17} /> Blog</Link>
           <Link className="fl" href="/phonics-glossary"><Icon name="book" size={17} /> Phonics glossary</Link>
+          <Link className="fl" href="/careers"><Icon name="users" size={17} /> Careers</Link>
         </div>
       </div>
       <PoweredBy className="in-ftr" />

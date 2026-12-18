@@ -3,6 +3,8 @@ import { waLink } from '@/lib/format'
 import Header from './Header'
 import Footer from './Footer'
 import FloatingActions from './FloatingActions'
+import PromoPopup from './PromoPopup'
+import MagicCursor from './MagicCursor'
 
 // Wraps every public page. Pass `settings` if the page already loaded them.
 export default async function Shell({ children }) {
@@ -15,6 +17,8 @@ export default async function Shell({ children }) {
       <main id="main">{children}</main>
       <Footer s={s} programs={programs} />
       <FloatingActions wa={wa} demo="/book-demo" />
+      <PromoPopup wa={wa} />
+      <MagicCursor />
     </>
   )
 }

@@ -7,3 +7,5 @@ data/leads.json
 *.log
 data/visits.ndjson
 data/uploads/
+data/applications.json
+data/resumes/
