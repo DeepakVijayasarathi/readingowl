@@ -8,16 +8,22 @@ const OPTIONS = [
   { id: 'l3', label: 'Reads short stories', sub: 'Reads short stories but struggles with longer words and spelling patterns, like "match", "fridge" or "giraffe".', slug: 'book-buddies', level: 'Level 3: Book Buddies' },
 ]
 
-export default function LevelQuiz({ waBase }) {
+export default function LevelQuiz({ waBase, source = 'assessment' }) {
   const [sel, setSel] = useState(null)
   const o = OPTIONS.find(x => x.id === sel)
   const msg = o ? encodeURIComponent(`Hi Reading Owl! I would like to book a demo class. My child seems to be at ${o.level}.`) : ''
+  const choose = id => {
+    setSel(id)
+    const body = JSON.stringify({ p: location.pathname, a: `quiz_${id}`, q: source })
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))
+    else fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {})
+  }
   return (
     <div className="quiz">
       <p className="quiz-q">Where is your child with reading right now?</p>
       <div className="quiz-opts" role="radiogroup" aria-label="Your child's reading level">
         {OPTIONS.map(x => (
-          <button key={x.id} type="button" role="radio" aria-checked={sel === x.id} className={`quiz-opt ${sel === x.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>
+          <button key={x.id} type="button" role="radio" aria-checked={sel === x.id} className={`quiz-opt ${sel === x.id ? 'on' : ''}`} onClick={() => choose(x.id)}>
             <span className="quiz-dot" aria-hidden="true">{sel === x.id && <Icon name="check" size={14} />}</span>
             <span><b>{x.label}</b><small>{x.sub}</small></span>
           </button>
