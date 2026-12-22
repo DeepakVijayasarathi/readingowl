@@ -23,7 +23,7 @@ export default function Header({ wa, cta }) {
     <header className={`hdr ${scrolled ? 'scrolled' : ''}`}>
       <div className="hdr-in">
         <Link href="/" className="brand" aria-label="The Reading Owl home">
-          <img src="/logo/reading-owl-orange.webp" alt="" width="58" height="50" /><b>The Reading Owl</b>
+          <img src="/logo/reading-owl-orange-sm.webp" alt="" width="58" height="50" /><b>The Reading Owl</b>
         </Link>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'x' : 'menu'} size={26} /></button>
         <nav aria-label="Main" className={open ? 'open' : ''}>

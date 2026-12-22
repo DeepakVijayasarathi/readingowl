@@ -182,3 +182,6 @@
 .img-up>div{flex:1;min-width:240px;display:grid;gap:8px;justify-items:start}
 .img-up>div input[type=text]{width:100%}
 .img-btn{cursor:pointer}
+
+.adm .burger{width:auto;flex:none;padding:8px;border-radius:10px}
+.adm aside .foot{position:sticky;bottom:0;background:#fff}

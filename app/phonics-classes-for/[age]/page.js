@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
   const page = getAgePage((await params).age)
   if (!page) return {}
   const canonical = `/phonics-classes-for/${page.slug}`
-  return { title: page.title, description: page.description, alternates: { canonical }, openGraph: { title: page.title, description: page.description, url: canonical } }
+  return { title: page.title, description: page.description, alternates: { canonical }, openGraph: { images: ['/opengraph-image'], title: page.title, description: page.description, url: canonical } }
 }
 
 export default async function AgePage({ params }) {
@@ -39,7 +39,7 @@ export default async function AgePage({ params }) {
       <div className="panel"><ul className="checks">{page.ready.map(item => <li key={item}>{item}</li>)}</ul></div>
     </div></section>
     <section className="sec alt"><div className="wrap"><span className="eyebrow">Age-appropriate goals</span><h2 className="t">What children can work towards</h2><div className="grid" style={{ marginTop: 32 }}>{page.learn.map((item, i) => <article className="card" key={item}><div className="ico"><Icon name={['speaker', 'target', 'pencil', 'book'][i]} size={28} /></div><h3>{item}</h3></article>)}</div></div></section>
-    <section className="sec"><div className="wrap" style={{ maxWidth: 820 }}><span className="eyebrow">Try this at home</span><h2 className="t" style={{ textAlign: 'left' }}>A short phonics activity for age {page.age}</h2><div className="proof-note"><Icon name="sparkles" size={25} /><p>{page.practice}</p></div><p>For more guidance, read <Link className="link" href="/blog/how-to-blend-sounds-into-words">how to blend sounds into words</Link>, explore our <Link className="link" href="/phonics-glossary">phonics glossary</Link>, or compare the <Link className="link" href="/classes">three class levels</Link>.</p></div></section>
+    <section className="sec"><div className="wrap" style={{ maxWidth: 820 }}><span className="eyebrow">Try this at home</span><h2 className="t" style={{ textAlign: 'left' }}>A short phonics activity for age {page.age}</h2><div className="proof-note"><Icon name="sparkles" size={25} /><p>{page.practice}</p></div><p>For more guidance, read <Link className="link" href="/blog/beginner-phonics-and-blending-guide">how to blend sounds into words</Link>, explore our <Link className="link" href="/phonics-glossary">phonics glossary</Link>, or compare the <Link className="link" href="/classes">three class levels</Link>.</p></div></section>
     <section className="sec alt"><div className="wrap"><h2 className="t">Questions parents of {page.age}-year-olds ask</h2><div style={{ maxWidth: 820, margin: '32px auto 0' }}><Faq items={faqs} /></div><p className="center" style={{ marginTop: 28 }}>Classes by age: {AGE_PAGES.map((item, i) => <span key={item.slug}>{i > 0 && ' · '}<Link className="link" href={`/phonics-classes-for/${item.slug}`}>Age {item.age}</Link></span>)}</p></div></section>
     <CtaBand demo="/book-demo" wa={waLink(settings, message)} cta="Ask about this age" title={`Find the right starting point for your ${page.age}-year-old`} text="Meet the teacher in a free live demo and receive a starting-level recommendation." />
   </Shell>

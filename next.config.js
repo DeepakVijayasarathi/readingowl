@@ -11,6 +11,12 @@ module.exports = {
   poweredByHeader: false,
   distDir: process.env.NEXT_DIST_DIR || '.next',
   serverExternalPackages: ['nodemailer'],
+  async redirects() {
+    return [
+      { source: '/online-phonics-classes', destination: '/where-we-teach', permanent: true },
+      { source: '/phonics-classes-for', destination: '/classes', permanent: true },
+    ]
+  },
   async headers() {
     const cache = value => [{ key: 'Cache-Control', value }]
     return [

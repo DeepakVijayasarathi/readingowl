@@ -43,7 +43,7 @@ export default function CareerForm({ role = '' }) {
         <input name="resume" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
       </label>
       <label className="consent"><input name="consent" type="checkbox" value="yes" required /> <span>I agree that Reading Owl may keep my details and resume to contact me about work.</span></label>
-      <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" />
+      <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" aria-label="Leave empty" name="website" />
       {err && <p className="err" role="alert">{err}</p>}
       <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send application'}</button>
     </form>

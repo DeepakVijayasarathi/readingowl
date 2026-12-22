@@ -3,13 +3,13 @@ import map from '@/lib/worldmap.json'
 import { LOCATIONS } from '@/lib/locations'
 
 // Label placement per marker: [dx, dy, text-anchor]
-const LABEL = { india: [0, 26, 'middle'], singapore: [12, 5, 'start'], australia: [0, 30, 'middle'], dubai: [-6, -16, 'middle'], usa: [0, 30, 'middle'], uk: [0, -16, 'middle'] }
+const LABEL = { india: [0, 26, 'middle'], singapore: [12, 5, 'start'], australia: [0, 30, 'middle'], dubai: [-14, -14, 'end'], usa: [0, 30, 'middle'], uk: [0, -16, 'middle'] }
 
 // Server-rendered SVG: every country is a real link to its landing page (good for SEO and no-JS).
 export default function WorldMap() {
   return (
     <div className="map-wrap">
-      <svg className="map" viewBox="0 30 960 450" role="img" aria-label="World map showing the countries we teach in: India, Singapore, Australia, Dubai and UAE, USA and the United Kingdom">
+      <svg className="map" viewBox="0 40 960 400" role="img" aria-label="World map showing the countries we teach in: India, Singapore, Australia, Dubai and UAE, USA and the United Kingdom">
         <path className="land" d={map.land} />
         {LOCATIONS.map(l => map.countries[l.slug] && (
           <Link key={l.slug} href={`/online-phonics-classes/${l.slug}`} aria-label={`Online phonics classes in ${l.name}`}>

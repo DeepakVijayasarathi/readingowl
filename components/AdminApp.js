@@ -14,8 +14,8 @@ import Settings from './admin/Settings'
 
 const NAV = [
   [null, [['dashboard', 'Dashboard', 'trend']]],
-  ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video'], ['products', 'Shop products', 'file']]],
-  ['CRM', [['leads', 'Enquiries', 'inbox'], ['jobs', 'Job openings', 'file'], ['applications', 'Job applications', 'users']]],
+  ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video'], ['products', 'Shop products', 'book']]],
+  ['CRM', [['leads', 'Enquiries', 'inbox'], ['jobs', 'Job openings', 'target'], ['applications', 'Job applications', 'users']]],
   ['Website', [['analytics', 'Analytics', 'globe'], ['seo', 'SEO center', 'target'], ['settings', 'Settings', 'settings']]],
 ]
 const TITLES = { dashboard: ['Dashboard', 'Enquiries, content and search performance at a glance.'], leads: ['Enquiries', 'Everyone who filled in the website form. Click a row for details and follow-up.'],

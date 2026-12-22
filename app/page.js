@@ -75,12 +75,12 @@ export default async function Home() {
       <section id="programs" className="sec">
         <div className="wrap">
           <Reveal><span className="eyebrow">Our classes</span><h2 className="t">A step-by-step journey to independent reading</h2>
-            <p className="lead">Three levels, each building on the last: Alphabet Adventure (30 classes), Reading Rangers (40) and Book Buddies (35). Time per level varies with your child&apos;s pace.</p></Reveal>
+            <p className="lead">Our online phonics classes for kids come in three levels, each building on the last: Alphabet Adventure (30 classes), Reading Rangers (40) and Book Buddies (35). Time per level varies with your child&apos;s pace.</p></Reveal>
           <div className="grid">
             {programs.map((p, i) => (
               <Reveal key={p.id} delay={i * 100}>
                 <article className="card" style={{ height: '100%' }}>
-                  <img className="feature-img sm" src={`/images/${p.slug}-realistic.webp`} alt={`${p.name} phonics programme`} loading="lazy" />
+                  <img className="feature-img sm" src={`/images/${p.slug}-realistic.webp`} alt={`${p.name} phonics programme`} width="1280" height="720" loading="lazy" />
                   <div className="ico"><Icon name={p.icon} size={30} /></div>
                   <h3>{p.name}</h3>
                   {p.age && <span className="tag">Ages {p.age}</span>}

@@ -45,8 +45,8 @@ export default function EnquiryForm({ waBase, cta, defaultCountry = '', intent =
         <input name="country" autoComplete="country-name" aria-label="Country" placeholder="Country" value={f.country} onChange={set('country')} maxLength={60} />
         <textarea name="message" aria-label="Message" placeholder="What would you like help with?" rows={2} value={f.message} onChange={set('message')} maxLength={1000} />
       </details>
-      <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
-      {err && <p className="err">{err}</p>}
+      <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" aria-label="Leave empty" name="website" value={f.website} onChange={set('website')} />
+      {err && <p className="err" role="alert">{err}</p>}
       <button className="btn lead-submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request my free demo'}</button>
       <small className="privacy-note"><Icon name="shield" size={14} /> Add a phone number or email. We only use it to reply.</small>
     </form>

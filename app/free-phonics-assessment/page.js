@@ -13,7 +13,7 @@ export const metadata = {
   title: 'Free Phonics Assessment for Kids Online',
   description: 'Try a free online phonics starting-level check for your child. Identify a likely learning stage and book a live demo for a teacher recommendation.',
   alternates: { canonical: '/free-phonics-assessment' },
-  openGraph: { title: 'Free Phonics Assessment for Kids', description: 'Answer one simple question to find a likely phonics starting level for your child.', url: '/free-phonics-assessment' },
+  openGraph: { images: ['/opengraph-image'], title: 'Free Phonics Assessment for Kids', description: 'Answer one simple question to find a likely phonics starting level for your child.', url: '/free-phonics-assessment' },
 }
 
 const FAQS = [
@@ -33,7 +33,7 @@ export default async function AssessmentPage() {
     <section className="sec"><div className="wrap" style={{ maxWidth: 860 }}><LevelQuiz waBase={`https://wa.me/${settings.whatsapp}`} /><p className="assessment-note"><Icon name="shield" size={20} /><span><b>A helpful guide, not a diagnosis.</b> Children&apos;s skills can vary within a level. A live teacher observation is the best way to confirm where to begin.</span></p></div></section>
     <section className="sec alt"><div className="wrap"><span className="eyebrow">What the check considers</span><h2 className="t">Three stages of early reading development</h2><div className="grid" style={{ marginTop: 32 }}>
       <article className="card"><div className="ico"><Icon name="speaker" size={28} /></div><h3>Letter sounds</h3><p>Recognising letters and saying the sounds they commonly represent.</p><Link className="link" href="/classes/alphabet-adventure">Explore the beginner level →</Link></article>
-      <article className="card"><div className="ico"><Icon name="target" size={28} /></div><h3>Blending words</h3><p>Joining individual sounds smoothly to decode unfamiliar words.</p><Link className="link" href="/blog/how-to-blend-sounds-into-words">Read the blending guide →</Link></article>
+      <article className="card"><div className="ico"><Icon name="target" size={28} /></div><h3>Blending words</h3><p>Joining individual sounds smoothly to decode unfamiliar words.</p><Link className="link" href="/blog/beginner-phonics-and-blending-guide">Read the blending guide →</Link></article>
       <article className="card"><div className="ico"><Icon name="book" size={28} /></div><h3>Reading patterns</h3><p>Using digraphs, vowel patterns and spelling knowledge in connected text.</p><Link className="link" href="/classes/book-buddies">Explore advanced phonics →</Link></article>
     </div></div></section>
     <section className="sec"><div className="wrap" style={{ maxWidth: 860 }}><h2 className="t">Phonics assessment questions parents ask</h2><div style={{ marginTop: 30 }}><Faq items={FAQS} /></div></div></section>

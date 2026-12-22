@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Shell from '@/components/Shell'
 
-export const metadata = { title: 'Page not found', robots: { index: false, follow: false } }
+export const metadata = { title: 'Page not found', alternates: {}, robots: { index: false, follow: false } }
 
 export default function NotFound() {
   return (

@@ -21,12 +21,11 @@ export async function generateMetadata() {
     metadataBase: new URL(SITE_URL),
     title: { default: s.seoTitle, template: `%s | ${s.businessName}` },
     description: s.seoDescription,
-    keywords: s.seoKeywords,
     ...(s.googleVerification || s.bingVerification ? { verification: { ...(s.googleVerification ? { google: s.googleVerification } : {}), ...(s.bingVerification ? { other: { 'msvalidate.01': s.bingVerification } } : {}) } } : {}),
     applicationName: s.businessName,
     alternates: { canonical: '/', types: { 'application/rss+xml': `${SITE_URL}/feed.xml` } },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
-    icons: { icon: '/logo/reading-owl-orange.png', apple: '/logo/reading-owl-orange.png' },
+    icons: { icon: [{ url: '/logo/icon-48.png', sizes: '48x48', type: 'image/png' }, { url: '/logo/icon-512.png', sizes: '512x512', type: 'image/png' }], apple: '/logo/icon-180.png' },
     openGraph: { type: 'website', locale: 'en', siteName: s.businessName, title: s.seoTitle, description: s.seoDescription, url: '/', ...(s.ogImage ? { images: [s.ogImage] } : {}) },
     twitter: { card: 'summary_large_image', title: s.seoTitle, description: s.seoDescription, ...(s.twitterHandle ? { site: s.twitterHandle } : {}) },
   }

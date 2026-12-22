@@ -37,7 +37,7 @@ export default async function Classes() {
         ))}
       </div></div></section>
       <section className="sec alt"><div className="wrap"><h2 className="t">Find phonics classes by age</h2><p className="lead">See typical starting skills, age-appropriate goals and a simple activity to try at home.</p><div className="grid" style={{ marginTop: 30 }}>
-        {[4, 5, 6].map(age => <Link className="card" key={age} href={`/phonics-classes-for/${age}-year-olds`}><div className="ico"><Icon name="smile" size={30} /></div><h3>Phonics for {age} year olds</h3><p>What children may be ready to learn and how our live classes support the next step.</p><span className="link">View age guide <Icon name="arrow" size={16} /></span></Link>)}
+        {[[4, 'smile', 'Playful sound games, rhymes and first blending for children who are curious about letters.'], [5, 'pencil', 'Secure letter sounds, blending and early spelling so simple books start to open up.'], [6, 'book', 'Vowel patterns, fluent reading and spelling for children who guess at longer words.']].map(([age, ic, txt]) => <Link className="card" key={age} href={`/phonics-classes-for/${age}-year-olds`}><div className="ico"><Icon name={ic} size={30} /></div><h3>Phonics for {age} year olds</h3><p>{txt}</p><span className="link">View age guide <Icon name="arrow" size={16} /></span></Link>)}
       </div></div></section>
       <CtaBand demo="/book-demo" wa={waLink(s, 'Hi Reading Owl! Which class is right for my child?')} cta="Ask which class is right" title="Not sure which class fits your child?" text="Message us and we will help you choose." />
     </Shell>

@@ -10,7 +10,7 @@ function Reel({ r, active, onPlay }) {
           <iframe src={r.embed} title={r.caption || 'Instagram reel'} loading="lazy" allowFullScreen scrolling="no" />
         ) : (
           <button className="reel-play" onClick={onPlay} aria-label={`Play reel ${r.caption || ''}`}>
-            <img src={r.thumb || '/logo/reading-owl-orange.webp'} alt="" className={r.thumb ? 'reel-thumb' : ''} />
+            <img src={r.thumb || '/logo/reading-owl-orange.webp'} alt="" className={r.thumb ? 'reel-thumb' : ''} width="360" height="640" />
             <span className="play"><Icon name="play" size={26} /></span>
             <small>Tap to watch</small>
           </button>

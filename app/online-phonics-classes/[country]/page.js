@@ -4,7 +4,7 @@ import Flag from '@/components/Flag'
 import { notFound } from 'next/navigation'
 import { getSettings, list } from '@/lib/db'
 import { waLink, demoLink, SITE_URL } from '@/lib/format'
-import { LOCATIONS, getLocation, locationMeta } from '@/lib/locations'
+import { LOCATIONS, getLocation, locationMeta, placeOf } from '@/lib/locations'
 import { JsonLd, breadcrumbLd, faqLd } from '@/lib/seo'
 import Shell from '@/components/Shell'
 import Faq from '@/components/Faq'
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   const l = getLocation(params.country)
   if (!l) return {}
   const { title, description } = locationMeta(l)
-  return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}`, languages: { ...HREFLANG, 'x-default': '/online-phonics-classes/india' } }, openGraph: { title, description, url: `/online-phonics-classes/${l.slug}` } }
+  return { title, description, alternates: { canonical: `/online-phonics-classes/${l.slug}`, languages: { ...HREFLANG, 'x-default': '/where-we-teach' } }, openGraph: { images: ['/opengraph-image'], title, description, url: `/online-phonics-classes/${l.slug}` } }
 }
 
 export default async function Country({ params }) {
@@ -31,7 +31,7 @@ export default async function Country({ params }) {
   const faqs = l.faq.map(([question, answer], i) => ({ id: 'q' + i, question, answer }))
   const url = `/online-phonics-classes/${l.slug}`
   const svc = {
-    '@context': 'https://schema.org', '@type': 'Service', name: `Online phonics classes in ${l.name}`, serviceType: 'Online phonics classes',
+    '@context': 'https://schema.org', '@type': 'Service', name: `Online phonics classes in ${placeOf(l)}`, serviceType: 'Online phonics classes',
     provider: { '@type': 'EducationalOrganization', name: s.businessName, url: SITE_URL }, areaServed: l.name, url: SITE_URL + url,
   }
   return (
@@ -40,7 +40,7 @@ export default async function Country({ params }) {
       <div className="page-hero">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Online phonics classes › {l.name}</nav>
         <div className="hero-flag"><Flag code={l.code} name={l.name} size={72} /></div>
-        <h1>Online Phonics Classes in {l.name}</h1>
+        <h1>Online Phonics Classes in {placeOf(l)}</h1>
         <p>{l.intro}</p>
         <div className="row" style={{ justifyContent: 'center', marginTop: 24 }}>
           <a className="btn wa" href={waLink(s, `Hi Reading Owl! I'm in ${l.name} and would like to know about your phonics classes.`)} target="_blank" rel="noreferrer"><Icon name="message" size={19} /> {s.ctaText}</a>
