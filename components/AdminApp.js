@@ -11,15 +11,19 @@ import Seo from './admin/Seo'
 import Analytics from './admin/Analytics'
 import Collection from './admin/Collection'
 import Settings from './admin/Settings'
+import Media from './admin/Media'
+import System from './admin/System'
 
 const NAV = [
   [null, [['dashboard', 'Dashboard', 'trend']]],
   ['Content', [['posts', 'Blog posts', 'file'], ['programs', 'Programs', 'book'], ['faqs', 'FAQs', 'help'], ['reviews', 'Reviews', 'star-o'], ['reels', 'Instagram reels', 'video'], ['products', 'Shop products', 'book']]],
   ['CRM', [['leads', 'Enquiries', 'inbox'], ['jobs', 'Job openings', 'target'], ['applications', 'Job applications', 'users']]],
-  ['Website', [['analytics', 'Analytics', 'globe'], ['seo', 'SEO center', 'target'], ['settings', 'Settings', 'settings']]],
+  ['Website', [['analytics', 'Analytics', 'globe'], ['seo', 'SEO center', 'target'], ['media', 'Media library', 'image'], ['system', 'Backups & system', 'database'], ['settings', 'Settings', 'settings']]],
 ]
 const TITLES = { dashboard: ['Dashboard', 'Enquiries, content and search performance at a glance.'], leads: ['Enquiries', 'Everyone who filled in the website form. Click a row for details and follow-up.'],
   applications: ['Job applications', 'People who applied on the Careers page. Click a row to review their resume.'],
+  media: ['Media library', 'Every image and PDF uploaded to the website.'],
+  system: ['Backups & system', 'Download or restore your data, check site health and review activity.'],
   analytics: ['Analytics', 'Who visits your website, from which countries and how they found you.'],
   posts: ['Blog', 'Write, score and publish articles.'], seo: ['SEO center', 'Audit every page, fix issues and manage search tools.'], settings: ['Settings', 'Homepage text, contact details and social links.'] }
 
@@ -77,6 +81,8 @@ export default function AdminApp({ schemas, settingsFields, siteUrl, staticPages
           : tab === 'applications' ? <Applications items={data.applications} reload={load} />
           : tab === 'posts' ? <Blog posts={data.posts} settings={data.settings} siteUrl={siteUrl} reload={load} analytics={data.analytics} preset={preset} clearPreset={() => setPreset(null)} />
           : tab === 'seo' ? <Seo {...data} staticPages={staticPages} locations={locations} siteUrl={siteUrl} seoFields={seoFields} reloadSettings={load} goto={go} startDraft={d => { setPreset(d); go('posts') }} />
+          : tab === 'media' ? <Media />
+          : tab === 'system' ? <System />
           : tab === 'settings' ? <Settings fields={generalFields} title="Website settings" onSaved={load} />
           : schemas[tab] ? <Collection key={tab} name={tab} schema={schemas[tab]} /> : <p>Not found.</p>
         )}

@@ -1,0 +1,17 @@
+.sy-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:0 0 6px }
+.sy-facts div { background:#fbf8f4; border:1px solid var(--ln,#eadfd2); border-radius:12px; padding:8px 12px; min-width:0 }
+.sy-facts dt { font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; color:#8a7f74 }
+.sy-facts dd { margin:0; font-weight:700; overflow-wrap:anywhere }
+.sy-checks { list-style:none; margin:0; padding:0; display:grid; gap:6px }
+.sy-scroll { overflow-x:auto }
+.sy-table { width:100%; border-collapse:collapse; font-size:.88rem }
+.sy-table th,.sy-table td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--ln,#eadfd2); white-space:nowrap }
+.sy-table th { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:#8a7f74 }
+.sy-wrap { flex-wrap:wrap }
+.sy .btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none }
+.sy-ok { color:#17703f; font-weight:600 }
+.sy-plan { margin-top:14px; padding:12px; border:1px solid var(--ln,#eadfd2); border-radius:12px; background:#fffaf4 }
+.sy-log { list-style:none; margin:0; padding:0; max-height:420px; overflow:auto }
+.sy-log li { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid var(--ln,#eadfd2); font-size:.88rem }
+.sy-log time { color:#8a7f74; font-size:.8rem; white-space:nowrap }
+@media (max-width:480px) { .sy-log li { grid-template-columns:auto 1fr } .sy-log time { grid-column:1 / -1 } }

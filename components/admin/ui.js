@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 export const api = async (url, method = 'GET', body) => {
   const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined })
   const d = await r.json().catch(() => ({}))
-  if (!r.ok) throw new Error(d.error || 'Request failed')
+  if (!r.ok) { const e = new Error(d.error || 'Request failed'); if (d.fields) e.fields = d.fields; throw e }
   return d
 }
 
@@ -18,7 +18,7 @@ export const ago = d => {
   const n = Math.round(h / 24); return n < 30 ? `${n}d ago` : fmt(d)
 }
 
-function ImageField({ f, id, value, onChange, hint }) {
+function ImageField({ f, id, value, onChange, hint, error, onPickImage }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState('')
   async function pick(e) {
     const file = e.target.files?.[0]; e.target.value = ''
@@ -36,13 +36,15 @@ function ImageField({ f, id, value, onChange, hint }) {
     <div className="fld">
       <label htmlFor={id}>{f.l}</label>
       <div className="img-up">
-        {value ? <img src={value} alt="" /> : <span className="img-none">No image</span>}
+        {value ? <img src={value} alt={`Preview: ${f.l}`} onError={e => { e.currentTarget.style.opacity = .3 }} onLoad={e => { e.currentTarget.style.opacity = '' }} /> : <span className="img-none">No image</span>}
         <div>
           <label className="btn small ghost img-btn">{busy ? 'Uploading…' : value ? 'Replace image' : 'Upload image'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={pick} disabled={busy} hidden /></label>
+          {onPickImage && <button type="button" className="btn small ghost" onClick={() => onPickImage(onChange, value)}>Choose from library</button>}
           {value && <button type="button" className="btn small ghost" onClick={() => onChange('')}>Remove</button>}
-          <input id={id} type="text" placeholder="or paste an image address" value={value ?? ''} onChange={e => onChange(e.target.value)} />
+          <input id={id} type="text" aria-invalid={error ? true : undefined} placeholder="or paste an image address" value={value ?? ''} onChange={e => onChange(e.target.value)} />
           <small>JPG, PNG, WebP or GIF, up to 5 MB.</small>
-          {err && <small className="err">{err}</small>}
+          {err && <small className="err" role="alert">{err}</small>}
+          {error && <small className="err" role="alert">{error}</small>}
         </div>
       </div>
       {hint}
@@ -50,7 +52,7 @@ function ImageField({ f, id, value, onChange, hint }) {
   )
 }
 
-function PdfField({ f, id, value, onChange, hint }) {
+function PdfField({ f, id, value, onChange, hint, error }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState('')
   async function pick(e) {
     const file = e.target.files?.[0]; e.target.value = ''
@@ -74,23 +76,31 @@ function PdfField({ f, id, value, onChange, hint }) {
       </div>
       <input id={id} type="text" placeholder="or paste a PDF address" value={value ?? ''} onChange={e => onChange(e.target.value)} />
       <small>PDF up to 5 MB. Upload only a few sample pages, not the whole book.</small>
-      {err && <small className="err">{err}</small>}
+      {err && <small className="err" role="alert">{err}</small>}
+      {error && <small className="err" role="alert">{error}</small>}
       {hint}
     </div>
   )
 }
 
-export function Field({ f, value, onChange, hint }) {
+export function Field({ f, value, onChange, hint, error, onPickImage }) {
   const id = 'f_' + f.k
-  if (f.t === 'pdf') return <PdfField f={f} id={id} value={value} onChange={onChange} hint={hint} />
-  if (f.t === 'image') return <ImageField f={f} id={id} value={value} onChange={onChange} hint={hint} />
+  if (f.t === 'pdf') return <PdfField f={f} id={id} value={value} onChange={onChange} hint={hint} error={error} />
+  if (f.t === 'image') return <ImageField f={f} id={id} value={value} onChange={onChange} hint={hint} error={error} onPickImage={onPickImage} />
   if (f.t === 'bool') return <label className="chk"><input type="checkbox" checked={!!value} onChange={e => onChange(e.target.checked)} /> {f.l}</label>
+  const len = String(value ?? '').length
+  const over = f.max && len > f.max
+  const desc = [f.help && id + '_h', f.max && id + '_c', error && id + '_e'].filter(Boolean).join(' ') || undefined
+  const common = { id, 'aria-invalid': error ? true : undefined, 'aria-required': f.req ? true : undefined, 'aria-describedby': desc }
   return (
     <div className="fld">
-      <label htmlFor={id}>{f.l}{f.req && ' *'}</label>
-      {f.t === 'textarea' ? <textarea id={id} rows={f.big ? 16 : 4} value={value ?? ''} onChange={e => onChange(e.target.value)} />
-        : f.t === 'select' ? <select id={id} value={value ?? ''} onChange={e => onChange(e.target.value)}>{f.opts.map(o => <option key={o}>{o}</option>)}</select>
-        : <input id={id} type={f.t === 'number' ? 'number' : f.t === 'date' ? 'date' : f.t === 'datetime-local' ? 'datetime-local' : f.t === 'url' ? 'url' : 'text'} placeholder={f.ph || ''} value={value ?? ''} onChange={e => onChange(e.target.value)} />}
+      <label htmlFor={id}>{f.l}{f.req && <span className="req" title="Required"> *</span>}</label>
+      {f.t === 'textarea' ? <textarea {...common} rows={f.big ? 16 : 4} value={value ?? ''} onChange={e => onChange(e.target.value)} />
+        : f.t === 'select' ? <select {...common} value={value ?? ''} onChange={e => onChange(e.target.value)}>{f.opts.map(o => <option key={o}>{o}</option>)}</select>
+        : <input {...common} type={f.t === 'number' ? 'number' : f.t === 'date' ? 'date' : f.t === 'datetime-local' ? 'datetime-local' : f.t === 'url' ? 'url' : 'text'} min={f.t === 'number' ? f.min : undefined} max={f.t === 'number' ? f.max : undefined} placeholder={f.ph || ''} value={value ?? ''} onChange={e => onChange(e.target.value)} />}
+      {f.help && <small id={id + '_h'} className="hint">{f.help}</small>}
+      {f.max && f.t !== 'number' ? <small id={id + '_c'} className={`hint ctr${over ? ' over' : ''}`}>{len}/{f.max}</small> : null}
+      {error && <small id={id + '_e'} className="err" role="alert">{error}</small>}
       {hint}
     </div>
   )

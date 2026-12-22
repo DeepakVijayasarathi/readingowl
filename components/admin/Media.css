@@ -1,0 +1,37 @@
+.mm .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.mm-drop { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; padding:22px 14px; margin-bottom:18px; border:2px dashed #e3d3c0; border-radius:16px; background:#fffaf4; color:#6b5f52; cursor:pointer }
+.mm-drop:hover,.mm-drop.over,.mm-drop:focus-visible { border-color:var(--o,#f08a24); background:#fff2e2; outline:none }
+.mm-drop small { color:#8a7f74 }
+.mm-errs { margin:8px 0 0; padding-left:18px; color:#a8261d; font-size:.85rem }
+.mm-tools { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px }
+.mm-tools select { max-width:100%; padding:8px 10px }
+.mm-search { position:relative; display:flex; align-items:center; flex:1 1 200px; min-width:0; margin:0 0 10px }
+.mm-tools .mm-search { margin:0 }
+.mm-search svg { position:absolute; left:10px; color:#8a7f74; pointer-events:none }
+.mm-search input { width:100%; padding:8px 10px 8px 32px }
+.mm-total { font-size:.85rem; color:#6b5f52 }
+.mm-msg { min-height:1.2em; margin:0 0 8px; font-size:.86rem; color:#17703f }
+.mm-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px }
+.mm-item { display:flex; flex-direction:column; border:1px solid var(--ln,#eadfd2); border-radius:14px; overflow:hidden; background:#fff; min-width:0 }
+.mm-thumb { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; background:#f6efe6; padding:0; border:0; cursor:pointer; width:100% }
+.mm-thumb img { width:100%; height:100%; object-fit:cover }
+.mm-pdf { display:flex; flex-direction:column; align-items:center; gap:2px; color:#a8261d }
+.mm-meta { display:flex; flex-direction:column; gap:3px; padding:10px 12px 4px; min-width:0; flex:1 }
+.mm-meta small { color:#8a7f74 }
+.mm-name { font-size:.82rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; word-break:break-all }
+.mm-meta .pill { white-space:normal; margin:0 }
+.mm-acts { display:flex; gap:6px; padding:8px 12px 12px; flex-wrap:wrap }
+.mm-acts .btn { display:inline-flex; align-items:center; gap:5px }
+.adm .mm-del { color:#a8261d }
+.adm .mm-danger { background:#d64545; color:#fff }
+.mm-bg { position:fixed; inset:0; z-index:80; background:rgba(31,42,68,.45); display:flex; align-items:center; justify-content:center; padding:14px }
+.mm-modal { background:#fff; border-radius:16px; padding:18px 20px; width:min(440px,100%); max-height:90vh; overflow:auto; outline:none }
+.mm-modal.wide { width:min(820px,100%) }
+.mm-modal header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px }
+.mm-x { background:none; border:0; cursor:pointer; padding:6px; border-radius:50%; color:inherit }
+.mm-x:hover { background:#f3ece3 }
+.mm-foot { display:flex; justify-content:flex-end; gap:8px; margin-top:14px }
+.mm-pick { grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:10px }
+.mm-pick .mm-thumb { border-radius:10px; overflow:hidden; aspect-ratio:1 }
+.mm-pick .mm-thumb:hover,.mm-pick .mm-thumb:focus-visible { outline:3px solid var(--o,#f08a24) }
+@media (max-width:480px) { .mm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .mm-acts .btn { flex:1 1 100%; justify-content:center } .mm-pick { grid-template-columns:repeat(3,minmax(0,1fr)) } }

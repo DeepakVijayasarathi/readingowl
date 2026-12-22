@@ -1,0 +1,47 @@
+.crm-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px }
+.crm-seg { display:inline-flex; border:1.5px solid var(--ln); border-radius:99px; overflow:hidden; background:#fff }
+.crm-seg button { border:0; background:#fff; padding:6px 14px; font-weight:700; font-size:.85rem; color:var(--ink); display:inline-flex; align-items:center; gap:6px; cursor:pointer }
+.crm-seg button.on { background:var(--navy); color:#fff }
+.crm-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end }
+.crm-filters .grow { flex:1; min-width:200px }
+.crm-filters label { display:block; font-size:.74rem; font-weight:700; color:#8a7f74; margin-bottom:2px }
+.crm-filters select,.crm-filters input { width:auto !important; min-width:0 }
+.crm-filters input[type=search] { width:100% !important }
+.crm-badge { display:inline-flex; align-items:center; gap:6px; background:#fde0df; color:#a8261d; border-radius:99px; padding:3px 12px; font-weight:700; font-size:.82rem; border:0; cursor:pointer }
+.crm-badge.soft { background:#fff0cc; color:#8a5a00 }
+.crm-badge:focus-visible,.crm-card:focus-visible,.crm-seg button:focus-visible { outline:2px solid var(--navy); outline-offset:2px }
+.crm-bulk { display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#fff7ec; border:1px solid var(--ln); border-radius:12px; padding:8px 12px; margin-bottom:12px }
+.crm-bulk b { margin-right:auto }
+.crm-bulk select { width:auto !important }
+.crm-chk { width:18px; height:18px; accent-color:var(--navy); cursor:pointer }
+.tbl td.crm-c,.tbl th.crm-c { width:34px; padding-right:0 }
+.crm-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:3px }
+.crm-tag { background:#eef2f9; color:#33415f; border-radius:6px; padding:0 7px; font-size:.72rem; font-weight:700 }
+.crm-board { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(230px,1fr); gap:12px; overflow-x:auto; padding-bottom:8px; align-items:start }
+.crm-col { background:var(--bg); border:1px solid var(--ln); border-radius:14px; padding:10px; min-height:140px; display:flex; flex-direction:column; gap:8px }
+.crm-col.over { background:#fff3e3; border-color:var(--o) }
+.crm-col h4 { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; text-transform:capitalize; margin:0 2px 2px }
+.crm-col h4 i { font-style:normal; background:#fff; border:1px solid var(--ln); border-radius:99px; padding:0 9px; font-size:.78rem }
+.crm-card { background:#fff; border:1px solid var(--ln); border-radius:12px; padding:10px 12px; cursor:grab; display:flex; flex-direction:column; gap:4px; text-align:left }
+.crm-card.drag { opacity:.4 }
+.crm-card .nm { font-weight:700; background:none; border:0; padding:0; text-align:left; color:var(--navy); font:inherit; font-weight:700; cursor:pointer }
+.crm-card small { color:var(--muted) }
+.crm-card select { width:100% !important; padding:5px 8px !important; font-size:.82rem }
+.crm-card .top { display:flex; justify-content:space-between; gap:8px; align-items:center }
+.crm-col .none { color:var(--muted); font-size:.82rem; text-align:center; padding:12px 0 }
+.crm-act { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px }
+.crm-tl { list-style:none; margin:0; padding:0 0 0 14px; border-left:2px solid var(--ln) }
+.crm-tl li { position:relative; padding:0 0 12px 12px; font-size:.9rem; word-break:break-word; white-space:pre-wrap }
+.crm-tl li::before { content:''; position:absolute; left:-20px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--o); border:2px solid #fff }
+.crm-tl li.status::before { background:var(--navy) } .crm-tl li.note::before { background:#22a559 } .crm-tl li.followup::before { background:#e6a100 }
+.crm-tl small { display:block; color:var(--muted); font-size:.75rem }
+.crm-tagedit { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+.crm-tagedit .crm-tag { display:inline-flex; align-items:center; gap:4px; padding:2px 4px 2px 9px; font-size:.8rem }
+.crm-tagedit .crm-tag button { border:0; background:none; cursor:pointer; font-weight:800; color:#33415f; padding:0 4px }
+.crm-tagedit input { flex:1; min-width:120px; width:auto !important }
+@media (max-width:640px) {
+  .crm-board { grid-auto-columns:82% ; scroll-snap-type:x proximity }
+  .crm-col { scroll-snap-align:start }
+  .crm-filters > div { flex:1 1 140px }
+  .crm-filters select,.crm-filters input[type=date] { width:100% !important }
+}

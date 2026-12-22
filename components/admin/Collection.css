@@ -1,0 +1,51 @@
+.cm .sr-only,.cm-form .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cm-search{position:relative;flex:1;max-width:340px;min-width:0}
+.cm-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted,#8a7f74);pointer-events:none}
+.cm-search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--ln,#eadfd2);border-radius:10px;font:inherit;background:#fff}
+.cm-status{min-height:1.2em;color:#1b7f46;font-weight:600;margin:4px 0}
+.cm-count{color:var(--muted,#8a7f74);font-size:.84rem;margin:2px 0 8px}
+.cm-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:10px;background:#fff6e0;border:1px solid #f1dca0;border-radius:12px}
+.cm-bulk b{margin-right:6px}
+.cm-bulk .btn,.cm-actions .btn,.adm-bar .btn.small{display:inline-flex;align-items:center;gap:6px}
+.cm-wrap{overflow-x:auto;background:var(--card,#fff);border:1px solid var(--ln,#eadfd2);border-radius:12px}
+.cm-tbl{width:100%;border-collapse:collapse;min-width:0}
+.cm-tbl th,.cm-tbl td{padding:9px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--ln,#eadfd2)}
+.cm-tbl tbody tr:last-child td{border-bottom:0}
+.cm-tbl th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:#8a7f74;white-space:nowrap}
+.cm-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;font-weight:700}
+.cm-sort:hover{color:#1f2a44}
+.cm-sort:focus-visible,.cm-ib:focus-visible,.cm-sw:focus-visible,.cm-search input:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.cm-tbl tr.is-sel{background:#fffaf0}
+.cm-tbl tr.is-drag{opacity:.45}
+.cm-tbl tr.is-over td{box-shadow:inset 0 2px 0 #f97316}
+.cm-tbl tr[draggable=true] .cm-grip{cursor:grab}
+.cm-c-sel{width:34px}.cm-c-move{white-space:nowrap;width:1%}.cm-c-ord{width:56px;text-align:center!important}.cm-c-pub{width:70px}.cm-c-act{white-space:nowrap;text-align:right!important;width:1%}.cm-c-upd{white-space:nowrap;color:var(--muted,#8a7f74);font-size:.84rem}
+.cm-grip{display:inline-flex;vertical-align:middle;color:#8a7f74;margin-right:2px;padding:4px 0}
+.cm-grip.off{opacity:.3}
+.cm-ib{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid transparent;border-radius:8px;background:transparent;color:#1f2a44;cursor:pointer;padding:0}
+.cm-ib:hover:not(:disabled){background:#f5ebdf}.cm-ib.danger{color:#c0392b}.cm-ib.danger:hover:not(:disabled){background:#fde0df}
+.cm-ib:disabled{opacity:.3;cursor:not-allowed}
+.cm-title{display:flex;align-items:center;gap:10px;min-width:0}
+.cm-title b{word-break:break-word}.cm-title small{display:block;color:var(--muted,#8a7f74);word-break:break-all}
+.cm-hid{margin-left:6px}
+.cm-thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--ln,#eadfd2);flex:none;background:#fff}
+.cm-thumb.none{display:inline-flex;align-items:center;justify-content:center;color:#b8aa9a}
+.cm-sw{position:relative;width:40px;height:22px;border-radius:99px;border:0;background:#cfc6bb;cursor:pointer;padding:0;transition:background .15s}
+.cm-sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.cm-sw.on{background:#22a559}.cm-sw.on i{transform:translateX(18px)}.cm-sw:disabled{opacity:.6;cursor:wait}
+.cm-form .req,.cm .req{color:#c0392b}
+.cm-reqnote{font-size:.82rem;color:var(--muted,#8a7f74);margin:0}
+.cm-dirty{font-size:.8rem;font-weight:600;color:#8a5a00}
+.fld .ctr{text-align:right}.fld .ctr.over{color:#c0392b;font-weight:700}
+.fld [aria-invalid=true]{border-color:#c0392b!important}
+.fld small.err{display:block;margin-top:3px;font-size:.8rem}
+@media (max-width:640px){
+  .cm-c-upd,.cm-c-ord{display:none}
+  .cm-tbl th,.cm-tbl td{padding:8px 6px}
+  .cm-c-act{white-space:normal}
+  .cm-ib{width:34px;height:34px}
+  .adm-bar{flex-wrap:wrap}.cm-search{max-width:none}
+}
+.adm .cm-search input{padding-left:36px}
+.cm{min-width:0;max-width:100%}.cm-wrap{max-width:100%}.cm-tbl td{overflow-wrap:anywhere}.cm-tbl td.cm-c-act,.cm-tbl td:first-child{overflow-wrap:normal}
+.cm-wrap{position:relative}.cm-tbl th,.cm-tbl td{position:relative}
